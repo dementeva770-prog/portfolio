@@ -65,7 +65,7 @@
   function routes(){
     const node=(key,text,kind='')=>`<div class="mi-node ${kind}" data-node="${key}">${text}</div>`;
     const branch=(label,action)=>`<b>${label}</b><span>${action}</span>`;
-    return `<div class="mi-intents">${paths.map(([task,quote],i)=>`<div class="mi-job"><h3>${icon(i?'search':'books')}${task}</h3><blockquote>${quote}</blockquote></div>`).join('')}</div>
+    return `<div class="mi-intents">${paths.map(([task,quote])=>`<div class="mi-job"><h3>${task}</h3><blockquote>${quote}</blockquote></div>`).join('')}</div>
       <h3 class="nova-subhead">Как сотрудник выбирает книгу</h3>
       <div class="mi-map">
         <svg class="mi-wires" aria-hidden="true"></svg>
@@ -156,7 +156,7 @@
 
   const triplet=(items,cls)=>`<div class="mi-triple ${cls}">${items.join(arrow)}</div>`;
   const issueMap=()=>`<div class="mi-audit">${changes.map(row=>triplet(row.map((s,i)=>`<div><b>${['Проблема','Решение','Зачем'][i]}</b><p>${s}</p></div>`),'mi-row')).join('')}</div>`;
-  const process=()=>triplet(['2 UX-концепта','3 визуальные версии','Интерактивные прототипы'].map((s,i)=>`<div>${icon(['grid','pen','cursor'][i])}${s}</div>`),'mi-process');
+  const process=()=>triplet(['2 UX-концепта','3 визуальные версии','Интерактивные прототипы'].map(s=>`<div>${s}</div>`),'mi-process');
   const results=()=>`<dl class="nova-results">
     <div><dt>нашли книгу в прототипе. В старой версии — 6 из 10</dt><dd>8 из 10</dd></div>
     <div><dt>на поиск в прототипе. В старой версии — 15 минут</dt><dd>1 мин</dd></div>

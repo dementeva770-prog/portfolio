@@ -1,0 +1,19 @@
+/* Text-only JTBD cards: equal insets and alignment with their descriptions. */
+.mif .mi-job h3 {
+  display:block;
+  margin:0;
+  text-align:left;
+  line-height:1.25;
+  text-wrap:wrap;
+}
+.mif .mi-job blockquote {margin:12px 0 0;text-align:left}
+.mif .mi-process > div {
+  min-height:clamp(86px,7vw,104px);
+  padding:clamp(16px,2vw,24px) clamp(10px,1.25vw,16px);
+  line-height:1.3;
+  text-align:center;
+  text-wrap:wrap;
+}
+@media (max-width:760px) {
+  .mif .mi-process > div {min-height:64px;padding:16px}
+}
