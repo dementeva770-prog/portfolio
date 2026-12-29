@@ -125,9 +125,9 @@ window.PORTFOLIO = {
       "title": "Концепт: трекер воды",
       "demo": "concepts/01-water/index.html",
       "phones": [
-        "assets/concepts/water-1.jpg",
-        "assets/concepts/water-2.jpg",
-        "assets/concepts/water-3.jpg"
+        "assets/concepts/water-1.fast.webp",
+        "assets/concepts/water-2.fast.webp",
+        "assets/concepts/water-3.fast.webp"
       ],
       "color": "#c6e6ea",
       "colorSoft": "#e0f0f2",
@@ -142,8 +142,8 @@ window.PORTFOLIO = {
       "title": "Концепт: Wink",
       "demo": "concepts/02-wink/index.html",
       "phones": [
-        "assets/concepts/wink-1.jpg",
-        "assets/concepts/wink-2.jpg"
+        "assets/concepts/wink-1.fast.webp",
+        "assets/concepts/wink-2.fast.webp"
       ],
       "color": "#dfedb6",
       "colorSoft": "#eff5da",
@@ -159,8 +159,8 @@ window.PORTFOLIO = {
       "demo": "concepts/03-moss/index.html",
       "phones": [
         "assets/concepts/moss-1.jpg",
-        "assets/concepts/moss-2.jpg",
-        "assets/concepts/moss-3.jpg"
+        "assets/concepts/moss-2.fast.webp",
+        "assets/concepts/moss-3.fast.webp"
       ],
       "color": "#d8e3ce",
       "colorSoft": "#e9efe3",
@@ -175,9 +175,9 @@ window.PORTFOLIO = {
       "title": "Концепт: приложение для бега",
       "demo": "concepts/04-running/index.html",
       "phones": [
-        "assets/concepts/running-1.jpg",
-        "assets/concepts/running-2.jpg",
-        "assets/concepts/running-3.jpg"
+        "assets/concepts/running-1.fast.webp",
+        "assets/concepts/running-2.fast.webp",
+        "assets/concepts/running-3.fast.webp"
       ],
       "color": "#f0dad0",
       "colorSoft": "#f8ede8",
@@ -191,7 +191,7 @@ window.PORTFOLIO = {
     {
       "title": "Концепт: дашборд магазина",
       "demo": "concepts/05-dashboard/index.html",
-      "site": "assets/concepts/dashboard.jpg",
+      "site": "assets/concepts/dashboard.fast.webp",
       "color": "#c3d6f6",
       "colorSoft": "#e4ecfb",
       "pattern": "stripes",
@@ -204,7 +204,7 @@ window.PORTFOLIO = {
     {
       "title": "Концепт: сайт «Формула кожи»",
       "demo": "concepts/06-skin/index.html",
-      "site": "assets/concepts/skin.jpg",
+      "site": "assets/concepts/skin.fast.webp",
       "color": "#cfdbe3",
       "colorSoft": "#eaf0f4",
       "pattern": "waves",
@@ -218,9 +218,9 @@ window.PORTFOLIO = {
       "title": "Концепт: умный дом",
       "demo": "concepts/07-home/index.html",
       "phones": [
-        "assets/concepts/home-1.jpg",
-        "assets/concepts/home-2.jpg",
-        "assets/concepts/home-3.jpg"
+        "assets/concepts/home-1.fast.webp",
+        "assets/concepts/home-2.fast.webp",
+        "assets/concepts/home-3.fast.webp"
       ],
       "color": "#ecd2bd",
       "colorSoft": "#f7ece3",
@@ -245,7 +245,7 @@ window.PORTFOLIO = {
       "colorSoft": "#eef2ff",
       "pattern": "rays",
       "cover": "",
-      "coverArtwork": "assets/autobet/cover.png",
+      "coverArtwork": "assets/autobet/cover.fast.webp",
       "summary": "В панели видны текущая и следующая ставки, а счётчик показывает, сколько раундов осталось",
       "results": [
         {

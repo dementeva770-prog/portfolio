@@ -92,7 +92,7 @@
     }).join("");
 
   const cover = (c, { big = false, showResult = true } = {}) => {
-    if (c.id === "mif") return window.mifCover(halftone(c.pattern), !big && showResult ? `<span class="sticker sticker--mif"><b>8 из 10</b><small>участников нашли книгу в прототипе</small></span>` : "");
+    if (c.id === "mif") return window.mifCover(halftone(c.pattern), !big && showResult ? `<span class="sticker sticker--mif"><b>8 из 10</b><small>участников нашли книгу в прототипе</small></span>` : "", big);
     if (c.presentationPending) return `<div class="cover cover--pending${big ? " cover--big" : ""}" style="--c1:${esc(c.color)};--c2:${esc(c.colorSoft)}">
       ${big ? `<div class="pending-content"><strong>Кейс в процессе оформления</strong></div>` : `${halftone(c.pattern)}<span class="sticker sticker--pending"><b>Кейс в процессе оформления</b></span>`}</div>`;
     if (c.coverKind === "screen") return `<div class="cover cover--screen${big ? " cover--big" : ""}" style="--c1:${esc(c.color)};--c2:${esc(c.colorSoft)}">
@@ -126,7 +126,7 @@
     return `<button type="button" class="shot" id="work-${s.id}" data-shot="${i}" aria-haspopup="dialog" aria-label="${esc(s.title)}. Открыть прототип">
       <span class="shot-inner" style="${groupStyle}">
         <span class="shot-ph" aria-hidden="true">
-          ${sources.map(src=>`<img class="${s.site?'shot-site':'shot-phone'}" src="${esc(src)}" width="${w}" height="${h}" alt="" draggable="false" decoding="async">`).join("")}
+          ${sources.map(src=>`<img class="${s.site?'shot-site':'shot-phone'}" src="${esc(src)}" width="${w}" height="${h}" alt="" draggable="false" loading="lazy" decoding="async" fetchpriority="low">`).join("")}
         </span>
         <span class="shot-caption"><span class="shot-title">${esc(s.title.replace(/^Концепт: /,'').replace(/^./,ch=>ch.toUpperCase()))}</span>
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
@@ -384,6 +384,7 @@
   // ---------- главная ----------
   // Пружинит только большой бейдж, сама прокрутка остаётся нативной.
   function initCover(cover, pass) {
+    if (matchMedia("(max-width: 720px)").matches) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = t => Math.min(1, Math.max(0, t));
     const rim = $(".pass-punches", pass);
@@ -519,9 +520,9 @@
               </g>
             </svg>
             <div class="badge" id="badge" aria-label="Бейдж: можно потянуть мышкой">
-              <img class="badge-img badge-img--base" src="assets/badge.webp?v=56" width="580" height="1266" alt="Бейдж: ${esc(B.title || "Продуктовый дизайнер")}, ${esc(P.fullName || P.name)}" draggable="false">
-              <img class="badge-img badge-img--jewelry" src="assets/badge-jewelry.png?v=159" width="849" height="1852" alt="" aria-hidden="true" draggable="false">
-              <img class="badge-img badge-img--star" src="assets/badge-star.png?v=160" width="849" height="1852" alt="" aria-hidden="true" draggable="false">
+              <img class="badge-img badge-img--base" src="assets/badge.fast.webp?v=165" width="580" height="1266" fetchpriority="high" decoding="async" alt="Бейдж: ${esc(B.title || "Продуктовый дизайнер")}, ${esc(P.fullName || P.name)}" draggable="false">
+              <img class="badge-img badge-img--jewelry" src="assets/badge-jewelry.fast.webp?v=165" width="849" height="1852" decoding="async" alt="" aria-hidden="true" draggable="false">
+              <img class="badge-img badge-img--star" src="assets/badge-star.fast.webp?v=165" width="849" height="1852" decoding="async" alt="" aria-hidden="true" draggable="false">
             </div>
           </div>
         </section>
@@ -587,14 +588,14 @@
             <div class="about-fun">
               <div class="pet pet--corgi" data-pet="corgi">
                 <span class="pet-say"></span>
-                <img src="assets/corgi.png" alt="Корги с бейджем" draggable="false">
+                <img src="assets/corgi.fast.webp" loading="lazy" decoding="async" width="347" height="540" alt="Корги с бейджем" draggable="false">
               </div>
               <div class="pills" aria-label="Обо мне коротко">
                 ${P.pills.map(pill).join("")}
               </div>
               <div class="pet pet--cat" data-pet="cat">
                 <span class="pet-say"></span>
-                <img src="assets/cat.png" alt="Кот с бейджем и телефоном" draggable="false">
+                <img src="assets/cat.fast.webp" loading="lazy" decoding="async" width="386" height="540" alt="Кот с бейджем и телефоном" draggable="false">
               </div>
             </div>
           </div>
@@ -943,9 +944,11 @@
 
   function renderAutobetCase(c, back) {
     const nav = [['problem','Продуктовая проблема'],['solutions','Решения'],['impact','Результаты']];
+    const imageDimensions={"setup":[1002,1090],"audit-rounds":[222,365],"d3":[334,150],"win-a":[510,226],"d1":[334,150],"double":[1530,342],"m1":[194,319],"m3":[614,319],"qa":[536,304],"benchmark":[2055,1001],"after":[1530,1812],"sum":[1530,342],"lost":[1530,1470],"coefficient":[1530,342],"desktop":[2600,1630],"live":[1002,1090],"loss-a":[510,226],"flow-2":[2080,1165],"win-b":[510,226],"win":[1002,1090],"m2":[194,319],"mobile":[876,2076],"field1":[1530,333],"old":[510,238],"loss-b":[510,226],"before":[1530,1812],"series":[1530,342],"audit-web":[525,236],"flow-1":[2080,1566],"audit-settings":[222,365],"field2":[1530,333],"d2":[334,150],"new":[510,238],"won":[1530,1470]};
     const pic = (key,title) => {
-      const url='assets/whiteout/'+key+'.png';
-      return `<button class="nova-picture" type="button" aria-label="Увеличить изображение. ${title}" data-study-title="${title}" data-study-image="${url}" aria-haspopup="dialog"><img decoding="async" src="${url}" alt="${title}"></button>`;
+      const url='assets/whiteout/'+key+'.fast.webp';
+      const [w,h]=imageDimensions[key];
+      return `<button class="nova-picture" type="button" aria-label="Увеличить изображение. ${title}" data-study-title="${title}" data-study-image="${url}" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="${url}" width="${w}" height="${h}" alt="${title}"></button>`;
     };
     const fig=(key,title,desc=title)=>`<figure>${pic(key,title)}<figcaption>${desc}</figcaption></figure>`;
     const sec=(id,name,body)=>`<section class="nova-section" id="${id}"><h2>${name}</h2>${body}</section>`;
@@ -1317,7 +1320,7 @@
 
   function initReveal() {
     const els = $$(".reveal, [data-count]");
-    if (!("IntersectionObserver" in window) || reduceMotion) {
+    if (!("IntersectionObserver" in window) || reduceMotion || matchMedia("(max-width: 720px)").matches) {
       els.forEach((el) => el.classList.add("is-in"));
       return;
     }
@@ -1328,7 +1331,8 @@
         if (en.target.dataset.count) countUp(en.target);
         io.unobserve(en.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+    document.documentElement.classList.add("reveal-ready");
     els.forEach((el) => io.observe(el));
   }
 

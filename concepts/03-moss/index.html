@@ -316,9 +316,9 @@ img{display:block;max-width:none}
             </g>
             <path class="pop" style="--t:1.5s;transform-origin:218px 241px" d="M204 246L222 254M214 228L232 236" stroke="#1e2921" stroke-width="2" stroke-linecap="round" fill="none"/>
           </svg>
-          <div class="mk found-mk pop" style="--t:1.2s"><img src="assets/afterrain.jpg" alt=""></div>
+          <div class="mk found-mk pop" style="--t:1.2s"><img src="assets/afterrain.fast.webp" alt=""></div>
           <div class="me pop" id="me" style="--t:.9s"></div>
-          <div class="mk next-mk pop" style="--t:1.4s"><img src="assets/fern.jpg" alt=""></div>
+          <div class="mk next-mk pop" style="--t:1.4s"><img src="assets/fern.fast.webp" alt=""></div>
           <div class="dist pop" id="dist" style="--t:1.6s">80 М</div>
         </div>
       </div>
@@ -343,7 +343,7 @@ img{display:block;max-width:none}
           <div class="sum"><b id="cnt">2 из 5</b><small>Найдено на пути</small></div>
           <div class="tiles" id="tiles">
             <span class="tile"><img src="assets/find1.png" alt=""></span>
-            <span class="tile"><img src="assets/afterrain.jpg" alt=""></span>
+            <span class="tile"><img src="assets/afterrain.fast.webp" alt=""></span>
             <span class="tile cur">3</span><span class="tile">4</span><span class="tile">5</span>
           </div>
         </div>
@@ -353,7 +353,7 @@ img{display:block;max-width:none}
         </div>
       </div>
       <div class="scan" id="scan" aria-label="Определение растения">
-        <img src="assets/fern.jpg" alt="">
+        <img src="assets/fern.fast.webp" alt="">
         <div class="shade"></div>
         <div class="scan-top"><button class="mapbtn" id="scanClose" aria-label="Закрыть"><img src="assets/close.svg" alt=""></button><p id="scanTxt">Наведите на растение</p><span style="width:44px"></span></div>
         <div class="frame"><b></b><b></b><b></b><b></b><i></i></div>
@@ -386,9 +386,9 @@ img{display:block;max-width:none}
         <div class="fh rise" style="--t:.7s"><h3 class="h">Найдено сегодня</h3><button>Все <img src="assets/arrow-r.svg" alt=""></button></div>
         <div class="gal">
           <span class="ph pop" style="--t:.8s"><img src="assets/find1.png" alt=""><span class="new">Новое</span></span>
-          <span class="ph pop" style="--t:.86s"><img src="assets/afterrain.jpg" alt=""></span>
-          <span class="ph pop" style="--t:.92s"><img src="assets/fern.jpg" alt=""></span>
-          <span class="ph pop" style="--t:.98s"><img src="assets/find4.jpg" alt=""></span>
+          <span class="ph pop" style="--t:.86s"><img src="assets/afterrain.fast.webp" alt=""></span>
+          <span class="ph pop" style="--t:.92s"><img src="assets/fern.fast.webp" alt=""></span>
+          <span class="ph pop" style="--t:.98s"><img src="assets/find4.fast.webp" alt=""></span>
           <span class="more pop" style="--t:1.04s">+3</span>
         </div>
         <div class="trail rise" style="--t:1.1s">
@@ -435,10 +435,10 @@ img{display:block;max-width:none}
 
   /* --- Подборки и колода маршрутов --- */
   const ROUTES = [
-    { story: 'Папоротники', img: 'fern.jpg', t: 'Папоротники', km: '2,8 км', lvl: 'Лёгкий', tag: 'На выходных', photo: 'hero.jpg', bg: '#2b5b3f', d: 'Тенистый круг вдоль Кедрового ручья: мшистые берега, деревянный мостик и папоротники по пояс', f: '2,8 км, 45 мин, 5 находок' },
-    { story: 'Грибы', img: 'mushrooms.jpg', t: 'Грибной лог', km: '3,4 км', lvl: 'Средний', tag: 'Сезон грибов', photo: 'mushrooms.jpg', bg: '#5b4a2f', d: 'Старый лес в низине: поваленные стволы, опята и тёплый запах прелой листвы', f: '3,4 км, 70 мин, 6 находок' },
-    { story: 'Новая тропа', img: 'newtrail.jpg', t: 'Каскады', km: '4,1 км', lvl: 'Средний', tag: 'Новая тропа', photo: 'newtrail.jpg', bg: '#2f4f55', d: 'Свежая разметка вдоль порогов: шум воды, каменные ступени и смотровая над ущельем', f: '4,1 км, 85 мин, 7 находок' },
-    { story: 'После дождя', img: 'afterrain.jpg', t: 'Мхи у ручья', km: '1,6 км', lvl: 'Лёгкий', tag: 'После дождя', photo: 'afterrain.jpg', bg: '#3d5a2c', d: 'Короткий маршрут вдоль воды: влажные камни, яркий мох и тихие заводи', f: '1,6 км, 30 мин, 3 находки' }
+    { story: 'Папоротники', img: 'fern.fast.webp', t: 'Папоротники', km: '2,8 км', lvl: 'Лёгкий', tag: 'На выходных', photo: 'hero.fast.webp', bg: '#2b5b3f', d: 'Тенистый круг вдоль Кедрового ручья: мшистые берега, деревянный мостик и папоротники по пояс', f: '2,8 км, 45 мин, 5 находок' },
+    { story: 'Грибы', img: 'mushrooms.fast.webp', t: 'Грибной лог', km: '3,4 км', lvl: 'Средний', tag: 'Сезон грибов', photo: 'mushrooms.fast.webp', bg: '#5b4a2f', d: 'Старый лес в низине: поваленные стволы, опята и тёплый запах прелой листвы', f: '3,4 км, 70 мин, 6 находок' },
+    { story: 'Новая тропа', img: 'newtrail.fast.webp', t: 'Каскады', km: '4,1 км', lvl: 'Средний', tag: 'Новая тропа', photo: 'newtrail.fast.webp', bg: '#2f4f55', d: 'Свежая разметка вдоль порогов: шум воды, каменные ступени и смотровая над ущельем', f: '4,1 км, 85 мин, 7 находок' },
+    { story: 'После дождя', img: 'afterrain.fast.webp', t: 'Мхи у ручья', km: '1,6 км', lvl: 'Лёгкий', tag: 'После дождя', photo: 'afterrain.fast.webp', bg: '#3d5a2c', d: 'Короткий маршрут вдоль воды: влажные камни, яркий мох и тихие заводи', f: '1,6 км, 30 мин, 3 находки' }
   ];
   const stories = $('#stories');
   ROUTES.forEach((r, i) => {
@@ -590,7 +590,7 @@ img{display:block;max-width:none}
   $('#addFind').addEventListener('click', () => {
     closeScan(); found = true;
     const t = $$('.tile', $('#tiles'))[2];
-    t.classList.remove('cur'); t.classList.add('got'); t.innerHTML = '<img src="assets/fern.jpg" alt="">';
+    t.classList.remove('cur'); t.classList.add('got'); t.innerHTML = '<img src="assets/fern.fast.webp" alt="">';
     $$('.tile', $('#tiles'))[3].classList.add('cur');
     $('#cnt').textContent = '3 из 5';
     $('#nextTtl').innerHTML = 'Находка <em>засчитана</em>';

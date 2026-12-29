@@ -670,8 +670,9 @@ body[data-page="case"] .prose p, body[data-page="case"] .prose li { max-width: n
 .toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .45s var(--ease); }
 
 /* ---------- scroll reveal ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--t-slow) var(--ease) var(--d, 0ms), transform var(--t-slow) var(--ease) var(--d, 0ms); }
-.reveal.is-in { opacity: 1; transform: none; }
+.reveal { opacity: 1; transform:none; }
+html.reveal-ready .reveal:not(.is-in) { opacity: 0; transform: translateY(14px); transition: opacity var(--t-slow) var(--ease) var(--d, 0ms), transform var(--t-slow) var(--ease) var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity var(--t-slow) var(--ease) var(--d, 0ms), transform var(--t-slow) var(--ease) var(--d, 0ms); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
@@ -856,7 +857,7 @@ body[data-page="case"] .case-autobet { max-width: 1264px; }
 .nova-sky { position: relative; display: flex; align-items: center; padding: 0 6cqw; gap: 2.2cqw; height: 21cqw; overflow: hidden; isolation: isolate; }
 .nova-sky::before, .nova-sky::after { position: absolute; content: ""; inset: 0; z-index: -1; }
 .nova-sky::before {
-  background-image: url("assets/whiteout/desktop.png");
+  background-image: url("assets/whiteout/desktop.fast.webp");
   background-size: 160cqw auto;
   background-position: -3.2cqw -18.4cqw;
 }
@@ -1682,7 +1683,7 @@ body[data-page="home"] {overflow-x:clip; --contact-overlap:clamp(68px,12svh,144p
   inset:calc(var(--pass-width)*-.151) calc(var(--pass-width)*-.011) 0;
   border:solid transparent;
   border-width:calc(var(--pass-width)*.25) calc(var(--pass-width)*.0625) calc(var(--pass-width)*.0625);
-  border-image:url("assets/project-sleeve.png") 384 96 96 stretch;
+  border-image:url("assets/project-sleeve.fast.webp") 384 96 96 stretch;
   opacity:calc(.46 * var(--rim-opacity,1));
 }
 /* Вся область перекрытия сохраняет одну степень размытия, независимо от положения шва. */
@@ -1759,7 +1760,7 @@ body[data-page="home"] {overflow-x:clip; --contact-overlap:clamp(68px,12svh,144p
 .pass-punches::before,.pass-punches::after {
   content:""; position:absolute; top:48%; transform:translate(-50%,-50%);
   width:calc(var(--pass-width)*.043); aspect-ratio:1; border-radius:50%;
-  background: white url("assets/badge.webp?v=56") no-repeat;
+  background: white url("assets/badge.fast.webp?v=165") no-repeat;
   background-size:1115.385% auto;
   mask-image:radial-gradient(circle closest-side, #000 76%, transparent 100%);
 }
@@ -2019,3 +2020,16 @@ body[data-page=case] main .case-nav a {border-width:0 0 0 2px}
 #cases .sticker--mif{left:6%;bottom:10%;max-width:48%}
 #cases .case-card--unpublished {cursor:default}
 #cases .case-card--unpublished:hover .sticker {rotate:-5deg;scale:1}
+
+/* v165: predictable, light scrolling on phones. Interactive prototype motion is unchanged. */
+@media (max-width:720px) {
+  html.reveal-ready .reveal, .reveal {opacity:1;transform:none;transition:none}
+  .intro-track::after,.work-track::after,.profile-track::after {display:none!important}
+  .intro-screen,.project-pass,.profile-pass {position:relative!important;top:auto!important;translate:none!important}
+  .work-track,.profile-track,.contact-pass {margin-top:0!important}
+  .pass-film {height:100%;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.92)}
+  .profile-pass .pass-film {background:rgba(255,255,255,.93)}
+  :is(.profile-pass,.project-pass)::after {background:linear-gradient(117deg,#f8faff22,transparent 55%,#e0e7f022)}
+  #cases .case-card:last-child {min-height:0}
+  body[data-page] .topbar.notch {-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);--glass:rgb(242 245 249 / 89%)}
+}

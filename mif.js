@@ -13,14 +13,14 @@
     search: [680,367,'Поиск по названию, автору или теме'],
     detail: [680,393,'Карточка книги «Гибкое сознание»']
   };
-  function img(key, hero=false) {
+  function img(key, hero=false, preview=false) {
     const [w,h,alt]=sources[key];
-    const format = key==='new-home' || key==='desktop' ? 'png' : 'webp';
-    return `<img src="assets/mif/${key}.${format}" width="${w}" height="${h}" alt="${alt}" ${hero?'fetchpriority="high"':'loading="lazy"'}>`;
+    const filename = preview ? key+'-preview.fast.webp' : key + ((key==='new-home'||key==='desktop') ? '.fast.webp' : '.webp');
+    return `<img src="assets/mif/${filename}" decoding="async" width="${w}" height="${h}" alt="${alt}" ${hero?'fetchpriority="high"':'loading="lazy"'}>`;
   }
-  window.mifCover = (shapes, sticker = "") => `<div class="cover mi-cover">
-    ${shapes}<span class="mi-monitor">${img('desktop')}</span>
-    <span class="mi-phone">${img('mobile')}</span>${sticker}</div>`;
+  window.mifCover = (shapes, sticker = "", full=false) => `<div class="cover mi-cover">
+    ${shapes}<span class="mi-monitor">${img('desktop',false,!full)}</span>
+    <span class="mi-phone">${img('mobile',false,!full)}</span>${sticker}</div>`;
   function mock(key, caption, cls='') {
     const media=key==='shelf'
       ? `<picture><source media="(max-width:620px)" srcset="assets/mif/books.webp" width="350" height="438">${img(key)}</picture>`
