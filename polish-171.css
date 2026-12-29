@@ -1,0 +1,39 @@
+/* Avoid inconsistent line balancing around the decorative SVG accents in WebKit. */
+[data-page="home"] :is(.h2,.contacts-h) {
+  text-wrap: wrap;
+  white-space: normal;
+  word-break: normal;
+}
+@media (min-width: 901px) {
+  [data-page="home"] :is(.h2,.contacts-h) {
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  #ui .gallery-head > .h2 {flex: 0 0 auto; min-width: max-content}
+  #ui .gallery-head > .shots-nav {flex: 0 0 auto}
+}
+/* All eight cover cards share one clipping radius and a single white rim. */
+#cases .case-art .cover {border-radius:var(--r-lg);overflow:hidden}
+#cases .case-art .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: clamp(3px,.4vw,6px) solid #fdfdfd;
+  border-radius: inherit;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+/* Crop only the baked-in white rim and rounded corners of the first image.
+   The shared CSS frame above defines its final shape. */
+#cases #work-first-transaction .cover--artwork > img {
+  transform:scale(1.04);
+  transform-origin:center;
+}
+
+/* Align project covers with the shared section heading, preserving their size. */
+#cases #all-projects .case-art {justify-self:start}
+@media (max-width:900px) {
+  #cases #all-projects .case-body {justify-self:start}
+}
