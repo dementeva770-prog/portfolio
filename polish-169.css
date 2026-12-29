@@ -1,0 +1,26 @@
+/* Avoid inconsistent line balancing around the decorative SVG accents in WebKit. */
+[data-page="home"] :is(.h2,.contacts-h) {
+  text-wrap: wrap;
+  white-space: normal;
+  word-break: normal;
+}
+@media (min-width: 901px) {
+  [data-page="home"] :is(.h2,.contacts-h) {
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  #ui .gallery-head > .h2 {flex: 0 0 auto; min-width: max-content}
+  #ui .gallery-head > .shots-nav {flex: 0 0 auto}
+}
+/* Match the narrow white rim built into the first case's artwork.
+   Paint above the cover rather than resizing or changing the artwork. */
+#cases .cover--pending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: clamp(3px,.4vw,6px) solid #fdfdfd;
+  border-radius: inherit;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+}
