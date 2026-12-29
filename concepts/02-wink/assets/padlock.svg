@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62.3333" height="73.6667" viewBox="0 0 62.3333 73.6667" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Illustration / Padlock / Geometry">
+<path id="Illustration / Padlock / Path 01" d="M14.6667 33.3333V20.5C14.6667 16.1239 16.4051 11.9271 19.4994 8.83274C22.5938 5.73839 26.7906 4 31.1667 4C35.5427 4 39.7396 5.73839 42.8339 8.83274C45.9283 11.9271 47.6667 16.1239 47.6667 20.5V33.3333" stroke-width="8" stroke-linecap="round" stroke="url(#paint0_linear_0_19)"/>
+<path id="Illustration / Padlock / Path 02" d="M9.58179 31.585V18.7516C9.58179 14.3756 11.8633 10.1787 15.9244 7.08437C19.9856 3.99002 25.4937 2.25163 31.237 2.25163C36.9803 2.25163 42.4884 3.99002 46.5495 7.08437C50.6107 10.1787 52.8922 14.3756 52.8922 18.7516V31.585" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<g id="Illustration / Padlock / Path 03">
+<use xlink:href="#stroke0_0_19" fill="url(#paint1_linear_0_19)"/>
+<mask id="stroke1_0_19" fill="white">
+<use xlink:href="#stroke0_0_19"/>
+</mask>
+<path d="M14.6667 27.8333H47.6667C55.7668 27.8333 62.3333 34.3998 62.3333 42.5V59C62.3333 67.1002 55.7668 73.6667 47.6667 73.6667H14.6667C6.56649 73.6667 2.46744e-06 67.1002 2.46744e-06 59V42.5C2.46744e-06 34.3998 6.56649 27.8333 14.6667 27.8333Z" stroke-width="8" stroke="white" mask="url(#stroke1_0_19)"/>
+</g>
+<path id="Illustration / Padlock / Path 04" opacity="0.35" d="M53.1667 31.5H9.16667C7.14162 31.5 5.5 33.1416 5.5 35.1667C5.5 37.1917 7.14162 38.8333 9.16667 38.8333H53.1667C55.1917 38.8333 56.8333 37.1917 56.8333 35.1667C56.8333 33.1416 55.1917 31.5 53.1667 31.5Z" fill="white"/>
+<path id="Illustration / Padlock / Path 05" d="M31.1667 54.4167C34.7105 54.4167 37.5833 51.5438 37.5833 48C37.5833 44.4562 34.7105 41.5833 31.1667 41.5833C27.6228 41.5833 24.75 44.4562 24.75 48C24.75 51.5438 27.6228 54.4167 31.1667 54.4167Z" fill="#7A2A05"/>
+<path id="Illustration / Padlock / Path 06" d="M33.9167 52.5833C33.9167 51.0646 32.6855 49.8333 31.1667 49.8333C29.6479 49.8333 28.4167 51.0646 28.4167 52.5833V59.9167C28.4167 61.4355 29.6479 62.6667 31.1667 62.6667C32.6855 62.6667 33.9167 61.4355 33.9167 59.9167V52.5833Z" fill="#7A2A05"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_19" x1="14.6667" y1="4" x2="43.7977" y2="36.7724" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE29A"/>
+<stop offset="1" stop-color="#E7861C"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_19" x1="2.46744e-06" y1="27.8333" x2="2.46744e-06" y2="73.6667" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC24A"/>
+<stop offset="0.55" stop-color="#FF8A1F"/>
+<stop offset="1" stop-color="#E0520E"/>
+</linearGradient>
+<path id="stroke0_0_19" d="M47.6667 27.8333H14.6667C6.56649 27.8333 2.46744e-06 34.3998 2.46744e-06 42.5V59C2.46744e-06 67.1002 6.56649 73.6667 14.6667 73.6667H47.6667C55.7668 73.6667 62.3333 67.1002 62.3333 59V42.5C62.3333 34.3998 55.7668 27.8333 47.6667 27.8333Z"/>
+</defs>
+</svg>

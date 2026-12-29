@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15.5" height="15.5" viewBox="0 0 15.5 15.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Decoration / Tennis ball above title / Geometry">
+<path id="Decoration / Tennis ball above title / Path 01" d="M7.75 15.5C12.0302 15.5 15.5 12.0302 15.5 7.75C15.5 3.46979 12.0302 0 7.75 0C3.46979 0 0 3.46979 0 7.75C0 12.0302 3.46979 15.5 7.75 15.5Z" fill="url(#paint0_radial_0_66)"/>
+<path id="Decoration / Tennis ball above title / Path 02" d="M2 2.5C6 5.25 6 10.25 2 13" stroke-width="0.75" stroke-linecap="round" stroke="white" stroke-opacity="0.9"/>
+<path id="Decoration / Tennis ball above title / Path 03" d="M13.5 2.5C9.5 5.25 9.5 10.25 13.5 13" stroke-width="0.75" stroke-linecap="round" stroke="white" stroke-opacity="0.9"/>
+<path id="Decoration / Tennis ball above title / Path 04" opacity="0.25" d="M5.25 6.25C6.35457 6.25 7.25 5.35457 7.25 4.25C7.25 3.14543 6.35457 2.25 5.25 2.25C4.14543 2.25 3.25 3.14543 3.25 4.25C3.25 5.35457 4.14543 6.25 5.25 6.25Z" fill="white"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_66" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(5.425 4.65) scale(11.625)">
+<stop stop-color="#F7FFB0"/>
+<stop offset="0.45" stop-color="#D6F03C"/>
+<stop offset="1" stop-color="#7E9C0C"/>
+</radialGradient>
+</defs>
+</svg>

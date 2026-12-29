@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon / Coins / Geometry">
+<path id="Icon / Coins / Path 01" d="M8 15C12.4183 15 16 13.2091 16 11C16 8.79086 12.4183 7 8 7C3.58172 7 0 8.79086 0 11C0 13.2091 3.58172 15 8 15Z" fill="#B24A0A"/>
+<path id="Icon / Coins / Path 02" d="M8 13C12.4183 13 16 11.2091 16 9C16 6.79086 12.4183 5 8 5C3.58172 5 0 6.79086 0 9C0 11.2091 3.58172 13 8 13Z" fill="#F08A1C"/>
+<path id="Icon / Coins / Path 03" d="M8 10C12.4183 10 16 8.20914 16 6C16 3.79086 12.4183 2 8 2C3.58172 2 0 3.79086 0 6C0 8.20914 3.58172 10 8 10Z" fill="#B24A0A"/>
+<path id="Icon / Coins / Path 04" d="M8 8C12.4183 8 16 6.20914 16 4C16 1.79086 12.4183 0 8 0C3.58172 0 0 1.79086 0 4C0 6.20914 3.58172 8 8 8Z" fill="#FFB648"/>
+<path id="Icon / Coins / Path 05" opacity="0.6" d="M6 4C7.65685 4 9 3.55228 9 3C9 2.44772 7.65685 2 6 2C4.34315 2 3 2.44772 3 3C3 3.55228 4.34315 4 6 4Z" fill="white"/>
+</g>
+</svg>

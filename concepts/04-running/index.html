@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пробежка — концепт</title>
+<style>
+:root{
+  --bg:#0e0e0e; --ink:#111; --surface:#222; --line:#3a3a3a; --muted:#8e8e8e; --accent:#f2542d; --lime:#8fc24a; --maplabel:#a3a39e;
+  --out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --ui:'Ubuntu',system-ui,sans-serif; --inter:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#161616;font-family:var(--ui);color:#fff}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+img{display:block;max-width:none}
+.stage{width:390px;height:844px;flex:none}
+.phone{position:relative;width:390px;height:844px;background:var(--bg);overflow:hidden;border-radius:44px;box-shadow:0 0 0 2px #2b2b2b,0 0 0 9px #050505,0 40px 90px rgba(0,0,0,.6);isolation:isolate}
+
+.status{position:absolute;inset:0 0 auto;height:44px;padding:0 24px 0 32px;display:flex;align-items:center;justify-content:space-between;z-index:40;pointer-events:none;transition:opacity .4s}
+.status p{font:500 15px/20px var(--inter);letter-spacing:-.15px}
+.status img{width:68px;height:12px}
+.s1-on .status{opacity:0}
+.hi{position:absolute;left:118px;bottom:8px;width:154px;height:5px;border-radius:7px;background:#6e6e6e;z-index:40;pointer-events:none}
+
+.scr{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.scr.on{opacity:1;visibility:visible;transition:opacity .4s ease;z-index:2}
+.rise{opacity:0;translate:0 22px}
+.play .rise{opacity:1;translate:0 0;transition:opacity .6s ease var(--t,0s),translate 1s var(--out) var(--t,0s)}
+.pop{opacity:0;scale:.5}
+.play .pop{opacity:1;scale:1;transition:opacity .3s ease var(--t,0s),scale .8s var(--spring) var(--t,0s)}
+.slide{opacity:0;translate:60px 0}
+.play .slide{opacity:1;translate:0 0;transition:opacity .5s ease var(--t,0s),translate .9s var(--out) var(--t,0s)}
+
+.hdr{position:absolute;left:16px;top:52px;width:358px;height:44px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 16px/14px 'Ubuntu Condensed',var(--ui);color:var(--muted);text-transform:uppercase}
+.hdr button{font-weight:500;font-size:16px;line-height:16px}
+
+/* ---------- 01 Приветствие ---------- */
+#s1{background:var(--bg)}
+.ph1{position:absolute;inset:0;overflow:hidden}
+.ph1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:lighten;transform:scale(1.15) translateX(14px);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.play .ph1 img{transform:scale(1.02) translateX(-6px)}
+.ph1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.4))}
+.speed{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:.5}
+.speed i{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:streak 1.6s linear infinite}
+@keyframes streak{from{transform:translateX(420px)}to{transform:translateX(-420px)}}
+.word{position:absolute;left:5px;top:52px;width:380px;height:158px;overflow:visible}
+.word path{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(40%) scaleY(.2);opacity:0}
+.play .word path{transform:none;opacity:1;transition:transform 1s var(--out) calc(.15s + var(--i) * .07s),opacity .4s ease calc(.15s + var(--i) * .07s)}
+.btns{position:absolute;left:16px;top:752px;width:358px;display:flex;gap:8px}
+.btn{height:52px;border-radius:100px;padding:0 28px;font-weight:500;font-size:16px;letter-spacing:-.16px;display:flex;align-items:center;justify-content:center;transition:transform .3s var(--spring),box-shadow .3s}
+.btn:active{transform:scale(.95)}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.o{flex:1;background:var(--accent);color:#fff;position:relative;overflow:hidden}
+.btn.o::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(242,84,45,.6);animation:glow 2.4s ease-out 2s infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(242,84,45,.55)}100%{box-shadow:0 0 0 16px rgba(242,84,45,0)}}
+
+/* ---------- Таб-бар ---------- */
+.tabs{position:absolute;left:0;top:734px;width:390px;height:76px;padding:16px;border-radius:40px;background:#111;display:flex;gap:6px;z-index:30;transition:translate .7s var(--out)}
+.s1-on .tabs{translate:0 140px}
+.tabs button{position:relative;z-index:1;width:85px;height:44px;font-weight:500;font-size:12px;line-height:16px;color:var(--muted);transition:color .3s}
+.tabs button.on{color:#fff}
+.tabs .pill{position:absolute;top:22px;left:16px;width:85px;height:32px;border-radius:100px;background:var(--surface);transition:left .55s var(--out)}
+
+/* ---------- 02 Лента ---------- */
+.hello{position:absolute;left:16px;top:120px;font-weight:500;font-size:32px;line-height:36px;letter-spacing:-.96px;color:var(--muted)}
+.hello .l1{display:flex;align-items:center;gap:8px}
+.hello b{font-weight:500;color:#fff}
+.hello .av{width:28px;height:28px;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .3s var(--spring)}
+.hello .av:hover{transform:scale(1.15) rotate(-6deg)}
+.hello .av img{width:100%;height:100%;object-fit:cover}
+.chips{position:absolute;left:16px;top:208px;width:358px;height:44px;display:flex;gap:7px;align-items:center;overflow:hidden}
+.chip{flex:none;height:30px;padding:0 12px;border-radius:100px;border:1px solid var(--line);background:var(--line);font-weight:500;font-size:12px;line-height:16px;transition:background .3s,color .3s,border-color .3s,transform .25s var(--spring)}
+.chip.on{background:#fff;color:var(--ink);border-color:#fff}
+.chip:active{transform:scale(.92)}
+.article{position:absolute;left:16px;top:276px;width:358px;height:374px;border-radius:30px;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.article>img{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;transform:translate(var(--px,0px),var(--py,0px)) scale(1.06);transition:transform .6s var(--out)}
+.article::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.08) 50%,rgba(0,0,0,.72))}
+.article>*:not(img){position:relative;z-index:2}
+.meta{display:flex;justify-content:space-between}
+.tag{height:30px;padding:0 12px;border-radius:100px;display:flex;align-items:center;font-weight:500;font-size:12px;line-height:16px;background:var(--bg)}
+.tag.o{background:var(--accent);min-width:55px;justify-content:center}
+.tags{display:flex;gap:4px}
+.story h3{font-weight:400;font-size:28px;line-height:25px;letter-spacing:-.84px}
+.story p{margin-top:8px;font-size:12px;line-height:16px;color:var(--muted)}
+.story h3 span{display:block;overflow:hidden}
+.story h3 span i{display:block;font-style:normal;translate:0 110%}
+.play .story h3 span i{translate:0 0;transition:translate .9s var(--out) var(--t)}
+.more{position:absolute;left:16px;top:658px;width:358px;display:flex;gap:8px}
+.more button{flex:1;height:56px;border-radius:16px;position:relative;overflow:hidden;padding:8px 10px;display:flex;align-items:flex-end;font-weight:500;font-size:11px;line-height:14px;letter-spacing:.22px;transition:transform .35s var(--spring)}
+.more button:hover{transform:translateY(-3px)}
+.more button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s var(--out)}
+.more button:hover img{filter:none;transform:scale(1.06)}
+.more button::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.2) 50%,rgba(0,0,0,.6))}
+.more button span{position:relative;z-index:2}
+
+/* ---------- 03 Профиль ---------- */
+#s3 .scroll{position:absolute;inset:44px 0 0;overflow-y:auto;scrollbar-width:none;padding:8px 16px 130px}
+#s3 .scroll::-webkit-scrollbar{display:none}
+.pcard{position:relative;height:308px;border-radius:32px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px}
+.pnav{position:absolute;left:16px;right:16px;top:24px;display:flex;justify-content:space-between}
+.pnav button{height:44px;font-weight:500;font-size:16px;color:var(--ink)}
+.avatar{position:relative;width:150px;height:150px;flex:none;cursor:pointer}
+.avatar svg.ring{position:absolute;left:.82px;top:.27px;width:147.2px;height:148.3px;overflow:visible}
+.avatar .val{stroke-dasharray:1;stroke-dashoffset:1}
+.play .avatar .val{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) .5s}
+.avatar .face{position:absolute;left:10.7px;top:10.2px;width:127.6px;height:129.1px;border-radius:50%;overflow:hidden}
+.avatar .face img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
+.avatar:hover .face img{transform:scale(1.07)}
+.avatar .badge{position:absolute;left:107px;top:107px;width:36px;height:36px;transition:transform .45s var(--spring)}
+.avatar:hover .badge{transform:rotate(90deg)}
+.pname{text-align:center}
+.pname h2{font-weight:700;font-size:24px;line-height:28px;letter-spacing:-.48px}
+.motto{margin-top:12px;display:flex;align-items:center;gap:2px;font-weight:700;font-size:12px;line-height:16px}
+.motto img{width:24px;height:24px}
+.motto s{text-decoration:none;color:var(--muted)}
+.stats{margin-top:16px;padding:0 16px;display:flex;gap:4px}
+.stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.stat small{font-weight:500;font-size:12px;line-height:14px;letter-spacing:.24px;color:var(--muted)}
+.stat div{display:flex;gap:4px;align-items:flex-start}
+.stat b{font-weight:700;font-size:24px;line-height:28px;letter-spacing:-.48px;font-variant-numeric:tabular-nums}
+.stat i{font-style:normal;font-weight:500;padding-top:10px;line-height:16px;color:var(--maplabel)}
+.cards{margin-top:32px;display:flex;flex-direction:column;gap:8px}
+.card{height:82px;border-radius:24px;padding:0 16px 0 20px;display:flex;align-items:center;justify-content:space-between;text-align:left;transition:transform .35s var(--spring),filter .3s}
+.card:hover{transform:translateX(4px)}
+.card:active{transform:scale(.97)}
+.card b{display:block;font-weight:500;font-size:20px;line-height:24px;letter-spacing:-.4px}
+.card small{display:flex;align-items:center;gap:2px;margin-top:2px;font-size:12px;line-height:16px}
+.card small img{width:16px;height:16px}
+.card>img{width:20px;height:20px;transition:transform .35s var(--out)}
+.card:hover>img{transform:translateX(4px)}
+.card.lime{background:var(--lime);color:var(--ink)}
+.card.line{height:84px;border:1px solid var(--line)}
+.card.or{background:var(--accent)}
+.faces{display:flex;align-items:center;gap:12px}
+.faces span{display:flex}
+.faces span img{width:28px;height:28px;border-radius:14px;border:2px solid var(--bg);object-fit:cover;margin-right:-8px}
+.faces span img:last-child{margin-right:0}
+.faces>img{width:20px;height:20px;transition:transform .4s var(--spring)}
+.card.line:hover .faces>img{transform:rotate(90deg)}
+.unread{display:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--ink);color:var(--lime);font-size:11px;font-weight:700;align-items:center;justify-content:center}
+
+/* ---------- 04 Бег ---------- */
+.runttl{position:absolute;left:16px;top:104px;font:500 32px/36px var(--inter);letter-spacing:-.96px;color:var(--muted)}
+.runttl b{font-weight:600;color:#fff}
+.cond{position:absolute;left:16px;top:156px;display:flex;gap:8px}
+.cond span{height:30px;padding:0 12px 0 10px;border-radius:100px;background:#5e5e5e;display:flex;align-items:center;gap:4px;font-weight:500;font-size:12px}
+.cond img{width:16px;height:16px}
+.segs{position:absolute;left:16px;top:194px;height:44px;display:flex;gap:24px}
+.segs button{position:relative;height:44px;font-weight:500;font-size:14px;letter-spacing:-.14px;color:var(--muted);transition:color .3s}
+.segs button.on{color:#fff}
+.segs .bar{position:absolute;bottom:8px;height:2px;background:#fff;transition:left .5s var(--out),width .5s var(--out)}
+.map{position:absolute;left:16px;top:246px;width:358px;height:488px;border-radius:40px;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.mapbg{position:absolute;left:0;top:-1px;width:358px;height:516px;background:#e2e2df;overflow:hidden}
+.streets{position:absolute;left:-33.5px;top:-33.5px;width:427px;height:627px;transition:transform 1.4s var(--out)}
+.mapbg .fade{position:absolute;left:0;top:0;width:358px;height:560px;background:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,255,255,0) 40%)}
+.lbl{position:absolute;font:500 11px/14px var(--inter);letter-spacing:.22px;color:var(--maplabel);white-space:nowrap}
+.lbl.area{font-weight:600;letter-spacing:1.32px;text-transform:uppercase}
+.loc{position:absolute;left:91px;top:168.9px;width:176px;height:176px;border-radius:88px;border:1px solid #a7a7a7;display:grid;place-items:center}
+.loc .in{width:96px;height:96px;border-radius:48px;border:1px solid #a7a7a7;display:grid;place-items:center}
+.loc .sonar{position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--accent);opacity:0}
+.play .loc .sonar{animation:sonar 3s ease-out infinite}
+.play .loc .sonar.b{animation-delay:1.5s}
+@keyframes sonar{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.pin{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pin img{width:24px;height:24px}
+.play .pin img{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.pin small{font:500 10px/14px var(--inter);letter-spacing:.2px;color:#5a5959}
+.mapshade{position:absolute;left:0;top:0;width:358px;height:492px;border-radius:40px;background:linear-gradient(180deg,#111 14%,#e7e7e7 65.5%);opacity:.44;pointer-events:none;transition:opacity .6s}
+.running .mapshade{opacity:.6}
+.note{position:relative;z-index:2;font-weight:500;white-space:nowrap;transition:opacity .3s}
+.note small{display:block;font-size:10px;line-height:14px;letter-spacing:.2px;color:#e5e2e2}
+.note p{font-size:12px;line-height:16px}
+.live{position:absolute;left:20px;right:20px;top:20px;z-index:2;display:flex;justify-content:space-between;opacity:0;translate:0 -10px;transition:opacity .4s,translate .6s var(--out)}
+.running .live{opacity:1;translate:0 0}
+.running .note{opacity:0}
+.live div small{display:block;font-weight:500;font-size:10px;line-height:14px;letter-spacing:.2px;color:#e5e2e2}
+.live div b{display:block;margin-top:2px;font-weight:700;font-size:28px;line-height:32px;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.live div:last-child{text-align:right}
+.ctrls{position:relative;z-index:2;display:flex;gap:39px;align-items:center;justify-content:center}
+.cb{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;transition:transform .3s var(--spring),background .3s}
+.cb img{width:20px;height:20px}
+.cb:active{transform:scale(.88)}
+.cb.laps{background:var(--ink)}
+.cb.audio{background:#c7c7c7}
+.cb.audio.on{background:var(--lime)}
+.go{position:relative;width:96px;height:96px;border-radius:48px;background:var(--accent);font-weight:700;font-size:12px;line-height:16px;text-transform:uppercase;transition:transform .3s var(--spring),background .3s}
+.go:hover{transform:scale(1.05)}.go:active{transform:scale(.93)}
+.go::before,.go::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.play .go::before{animation:ripple 2.4s ease-out 1.2s infinite}
+.play .go::after{animation:ripple 2.4s ease-out 2.4s infinite}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.running .go{background:#fff;color:var(--ink)}
+.running .go::before,.running .go::after{animation:none}
+.count{position:absolute;inset:0;z-index:5;display:grid;place-items:center;font:700 140px/1 var(--ui);color:#fff;pointer-events:none;background:rgba(14,14,14,.55);opacity:0;transition:opacity .3s}
+.count.on{opacity:1}
+.count span{display:block;animation:cnt .9s var(--out)}
+@keyframes cnt{from{transform:scale(2.2);opacity:0}}
+
+.toast{position:absolute;left:50%;top:60px;z-index:50;transform:translate(-50%,-16px);opacity:0;padding:10px 16px;border-radius:20px;background:#fff;color:var(--ink);font-weight:500;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .3s,transform .5s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.cap{position:fixed;left:32px;bottom:32px;max-width:230px;font:400 13px/18px var(--inter);color:#8e8e8e}
+.cap b{display:block;margin-bottom:4px;font-weight:600;color:#fff}
+@media (max-width:760px){.cap{display:none}.phone{border-radius:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+<link rel="stylesheet" href="../../assets/fonts/local.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="phone s1-on" id="phone">
+    <div class="status"><p>9:41</p><img src="assets/status.svg" alt=""></div>
+
+    <!-- 01 Приветствие -->
+    <section class="scr" id="s1" aria-label="Приветствие">
+      <div class="ph1"><img src="assets/photo.jpg" alt="Бегун в движении"></div>
+      <div class="speed" aria-hidden="true"><i style="top:300px;width:180px;animation-duration:1.3s"></i><i style="top:420px;width:240px;animation-delay:.5s"></i><i style="top:560px;width:140px;animation-duration:1.1s;animation-delay:.2s"></i><i style="top:640px;width:260px;animation-delay:.9s"></i></div>
+      <svg class="word" viewBox="0 0 380 158" fill="#fff" aria-label="Пробежка">
+        <path style="--i:0" d="M1.0208 156.579C0.340266 156.579 0 155.868 0 154.447V3.55322C0 2.13193 0.340266 1.42129 1.0208 1.42129H43.7485C44.429 1.42129 44.7693 2.13193 44.7693 3.55322V154.447C44.7693 155.868 44.3804 156.579 43.6026 156.579H36.3112C35.6307 156.579 35.2904 155.868 35.2904 154.447V16.3448H9.47884V154.447C9.47884 155.868 9.13857 156.579 8.45804 156.579H1.0208Z"/>
+        <path style="--i:1" d="M51.8437 156.579C51.1632 156.579 50.8229 155.868 50.8229 154.447V3.55322C50.8229 2.13193 51.1632 1.42129 51.8437 1.42129H65.8433C74.1069 1.42129 80.1344 5.29035 83.9259 13.0285C87.8147 20.6087 89.7591 32.6107 89.7591 49.0345C89.7591 64.3528 87.8147 76.1179 83.9259 84.3298C80.0372 92.3838 74.3013 96.4108 66.7182 96.4108H60.3018V154.447C60.3018 155.868 59.9615 156.579 59.281 156.579H51.8437ZM60.3018 81.7241H65.8433C70.8986 81.7241 74.5443 79.1184 76.7804 73.907C79.1136 68.6956 80.2803 60.5627 80.2803 49.5082C80.2803 37.5062 79.1136 28.9785 76.7804 23.925C74.5443 18.7136 71.0931 16.1079 66.4266 16.1079H60.3018V81.7241Z"/>
+        <path style="--i:2" d="M113.256 158C105.965 158 100.326 154.368 96.3402 147.103C92.4515 139.839 90.5071 128.864 90.5071 114.177V44.2968C90.5071 29.2943 92.4515 18.1609 96.3402 10.8966C100.326 3.63218 105.965 0 113.256 0C120.548 0 126.186 3.63218 130.172 10.8966C134.158 18.1609 136.151 29.2943 136.151 44.2968V114.177C136.151 128.864 134.158 139.839 130.172 147.103C126.186 154.368 120.548 158 113.256 158ZM113.256 143.076C117.631 143.076 120.937 140.708 123.173 135.97C125.506 131.074 126.673 123.415 126.673 112.992V45.2444C126.673 34.6637 125.506 27.0045 123.173 22.2669C120.937 17.3713 117.631 14.9235 113.256 14.9235C108.979 14.9235 105.673 17.3713 103.34 22.2669C101.104 27.0045 99.986 34.6637 99.986 45.2444V112.992C99.986 123.415 101.104 131.074 103.34 135.97C105.673 140.708 108.979 143.076 113.256 143.076Z"/>
+        <path style="--i:3" d="M142.243 156.579C141.465 156.579 141.076 155.868 141.076 154.447V3.55322C141.076 2.13193 141.465 1.42129 142.243 1.42129H174.325C175.005 1.42129 175.346 2.13193 175.346 3.55322V14.2129C175.346 15.6342 174.957 16.3448 174.179 16.3448H150.555V62.2998H157.117C165.478 62.2998 171.603 66.09 175.491 73.6702C179.477 81.0925 181.47 92.6997 181.47 108.492C181.47 119.388 180.595 128.39 178.846 135.496C177.096 142.603 174.422 147.893 170.825 151.367C167.325 154.842 162.756 156.579 157.117 156.579H142.243ZM150.555 141.655H156.971C162.416 141.655 166.256 139.049 168.492 133.838C170.825 128.469 171.992 119.941 171.992 108.255C171.992 97.0425 170.825 89.0675 168.492 84.3298C166.256 79.4343 162.416 76.9865 156.971 76.9865H150.555V141.655Z"/>
+        <path style="--i:4" d="M185.375 156.579C184.598 156.579 184.209 155.868 184.209 154.447V3.55322C184.209 2.13193 184.549 1.42129 185.23 1.42129H218.187C218.867 1.42129 219.208 2.13193 219.208 3.55322V14.2129C219.208 15.6342 218.867 16.3448 218.187 16.3448H193.688V70.3538H216.145C216.826 70.3538 217.166 71.0645 217.166 72.4857V82.4348C217.166 83.8561 216.826 84.5667 216.145 84.5667H193.688V141.655H218.187C218.867 141.655 219.208 142.366 219.208 143.787V154.447C219.208 155.868 218.867 156.579 218.187 156.579H185.375Z"/>
+        <path style="--i:5" d="M218.969 156.579C218.191 156.579 217.948 155.71 218.24 153.973L233.698 76.5127L219.844 4.02698C219.552 2.28985 219.795 1.42129 220.573 1.42129H229.177C229.955 1.42129 230.392 1.89505 230.489 2.84257L241.718 70.3538H249.739V3.55322C249.739 2.13193 250.079 1.42129 250.76 1.42129H258.051C258.731 1.42129 259.072 2.13193 259.072 3.55322V70.3538H267.092L278.467 2.84257C278.661 1.89505 279.05 1.42129 279.634 1.42129H288.383C289.064 1.42129 289.258 2.28985 288.967 4.02698L275.259 76.5127L290.571 153.973C290.862 155.71 290.619 156.579 289.841 156.579H280.946C280.654 156.579 280.411 156.5 280.217 156.342C280.12 156.026 280.022 155.631 279.925 155.157L267.238 84.5667H259.072V154.447C259.072 155.868 258.731 156.579 258.051 156.579H250.76C250.079 156.579 249.739 155.868 249.739 154.447V84.5667H241.572L228.885 155.157C228.788 155.631 228.642 156.026 228.448 156.342C228.351 156.5 228.156 156.579 227.865 156.579H218.969Z"/>
+        <path style="--i:6" d="M292.287 156.579C291.607 156.579 291.266 155.868 291.266 154.447V3.55322C291.266 2.13193 291.607 1.42129 292.287 1.42129H299.724C300.405 1.42129 300.745 2.13193 300.745 3.55322V69.8801H307.599L324.807 2.60569C325.001 2.13193 325.196 1.81608 325.39 1.65816C325.585 1.50024 325.779 1.42129 325.973 1.42129H333.702C334.091 1.42129 334.334 1.65817 334.431 2.13193C334.529 2.60569 334.48 3.23737 334.286 4.02698L315.765 75.5652L336.473 153.973C336.862 155.71 336.57 156.579 335.598 156.579H327.577C327.286 156.579 327.043 156.579 326.848 156.579C326.751 156.421 326.605 156.026 326.411 155.394L307.745 84.8036H300.745V154.447C300.745 155.868 300.405 156.579 299.724 156.579H292.287Z"/>
+        <path style="--i:7" d="M329.963 156.579C329.282 156.579 328.99 155.789 329.088 154.21L348.045 3.07946C348.143 1.97401 348.58 1.42129 349.358 1.42129H359.566C360.344 1.42129 360.781 1.97401 360.878 3.07946L379.982 154.21C380.079 155.789 379.787 156.579 379.107 156.579H371.086C370.503 156.579 370.114 156.105 369.92 155.157L358.108 52.5877C357.427 47.0605 356.746 41.6122 356.066 36.2429C355.483 30.7156 354.948 25.1884 354.462 19.6612H354.17C353.684 25.1884 353.149 30.7156 352.566 36.2429C352.08 41.6122 351.497 47.1394 350.816 52.8246L339.004 155.157C338.907 156.105 338.567 156.579 337.983 156.579H329.963ZM341.629 118.441L343.379 103.517H365.253L367.295 118.441H341.629Z"/>
+      </svg>
+      <div class="btns">
+        <button class="btn w rise" style="--t:.8s" data-go="s2">Войти</button>
+        <button class="btn o rise" style="--t:.9s" data-go="s2">Присоединиться</button>
+      </div>
+    </section>
+
+    <!-- 02 Лента -->
+    <section class="scr" id="s2" aria-label="Главная">
+      <div class="hdr rise" style="--t:.05s"><span class="logo">Пробежка</span><button id="menu">Меню</button></div>
+      <div class="hello">
+        <div class="l1"><span class="rise" style="--t:.1s">Привет,</span><span class="av pop" style="--t:.25s" data-go="s3" title="Профиль"><img src="assets/avatar.png" alt=""></span><b class="rise" style="--t:.2s">Остин!</b></div>
+        <div class="rise" style="--t:.28s">Что нового:</div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on slide" style="--t:.3s">спорт</button>
+        <button class="chip slide" style="--t:.35s">фитнес</button>
+        <button class="chip on slide" style="--t:.4s">бег</button>
+        <button class="chip slide" style="--t:.45s">тренинг</button>
+        <button class="chip slide" style="--t:.5s">здоровье</button>
+      </div>
+      <article class="article rise" id="article" style="--t:.4s">
+        <img src="assets/article.jpg" alt="">
+        <div class="meta"><span class="tag pop" style="--t:.8s">статья</span><span class="tags"><span class="tag o pop" style="--t:.86s">бег</span><span class="tag o pop" style="--t:.92s">спорт</span></span></div>
+        <div class="story"><h3><span><i style="--t:.7s">Преодолевая</i></span><span><i style="--t:.78s">любые барьеры</i></span></h3><p class="rise" style="--t:.9s">Автор: Джоан Бенуа Самуэльсон</p></div>
+      </article>
+      <div class="more">
+        <button class="rise" style="--t:.6s"><img src="assets/more1.jpg" alt=""><span>Даррен Робинсон</span></button>
+        <button class="rise" style="--t:.68s"><img src="assets/more2.png" alt=""><span>Донер Проф</span></button>
+      </div>
+    </section>
+
+    <!-- 03 Профиль -->
+    <section class="scr" id="s3" aria-label="Профиль">
+      <div class="scroll">
+        <div class="pcard rise" style="--t:.05s">
+          <div class="pnav"><button data-go="s2">Закрыть</button><button id="settings">Настройки</button></div>
+          <div class="avatar pop" style="--t:.2s" id="avatar">
+            <svg class="ring" viewBox="0 0 147.233 148.318" fill="none"><path d="M145.233 74.1591C145.233 114.011 113.169 146.318 73.6165 146.318C34.0638 146.318 2 114.011 2 74.1591C2 34.3067 34.0638 2 73.6165 2C113.169 2 145.233 34.3067 145.233 74.1591Z" stroke-width="4" stroke="#ECECEC"/><path class="val" pathLength="1" d="M73.4568 2C87.3649 1.99987 100.973 6.06207 112.628 13.6927C124.282 21.3234 133.48 32.1937 139.104 44.9821C144.728 57.7705 146.535 71.926 144.305 85.7275C142.075 99.5291 135.905 112.382 126.544 122.724C117.184 133.065 105.037 140.45 91.579 143.98C78.1215 147.511 63.9337 147.034 50.7406 142.609C37.5474 138.183 25.9174 130 17.2645 119.053C8.61157 108.106 3.30853 94.8677 2.00014 80.9474" stroke-width="4" stroke-linecap="round" stroke="#F2542D"/></svg>
+            <span class="face"><img src="assets/avatar.png" alt="Остин Джонс"></span>
+            <img class="badge" src="assets/badge.svg" alt="">
+          </div>
+          <div class="pname">
+            <h2 class="rise" style="--t:.3s">Остин Джонс</h2>
+            <div class="motto rise" style="--t:.38s"><img src="assets/award.svg" alt="">Бег —&nbsp;<s>не цель</s>, а образ жизни</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat rise" style="--t:.4s"><small>Выполнено:</small><div><b data-n="73.5" data-d="1">0</b><i style="font-size:16px">%</i></div></div>
+          <div class="stat rise" style="--t:.46s"><small>Вес:</small><div><b data-n="83.4" data-d="1">0</b><i style="font-size:12px">кг</i></div></div>
+          <div class="stat rise" style="--t:.52s"><small>Давление:</small><div><b data-n="119">0</b><i style="font-size:10px">мм рт. ст.</i></div></div>
+        </div>
+        <div class="cards">
+          <button class="card lime rise" style="--t:.55s" id="inbox"><div><b>Сообщения</b><small id="inboxTxt">Пока нет сообщений</small></div><img src="assets/chev.svg" alt=""></button>
+          <button class="card line rise" style="--t:.62s" id="friends"><div><b>Друзья</b><small id="frTxt">12 бегунов</small></div><div class="faces"><span><img class="pop" style="--t:.9s" src="assets/f1.png" alt=""><img class="pop" style="--t:.96s" src="assets/f2.png" alt=""><img class="pop" style="--t:1.02s" src="assets/f3.png" alt=""></span><img src="assets/plus.svg" alt=""></div></button>
+          <button class="card or rise" style="--t:.69s" data-go="s4"><div><b>Ваша активность</b><small><img src="assets/thunder.svg" alt="">3 пробежки за неделю</small></div><img src="assets/chev-w.svg" alt=""></button>
+          <button class="card lime rise" style="--t:.76s"><div><b>Цели</b><small>Полумарафон через 6 недель</small></div><img src="assets/chev.svg" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Бег -->
+    <section class="scr" id="s4" aria-label="Пробежка">
+      <div class="hdr rise" style="--t:.05s"><span class="logo">Пробежка</span><button data-go="s3">Настройки</button></div>
+      <h2 class="runttl rise" style="--t:.12s">Беги, <b>Остин</b>, беги!</h2>
+      <div class="cond">
+        <span class="slide" style="--t:.22s"><img src="assets/temp.svg" alt="">24°C</span>
+        <span class="slide" style="--t:.28s"><img src="assets/wind.svg" alt="">3 м/с</span>
+        <span class="slide" style="--t:.34s"><img src="assets/hum.svg" alt="">20%</span>
+      </div>
+      <div class="segs rise" style="--t:.3s" id="segs"><span class="bar"></span><button class="on">Быстрый старт</button><button>Бег с тренером</button></div>
+      <div class="map rise" style="--t:.35s" id="map">
+        <div class="mapbg">
+          <img class="streets" id="streets" src="assets/streets.svg" alt="">
+          <div class="fade"></div>
+          <span class="lbl" style="left:69px;top:107px;transform:rotate(-14deg)">ул. Ченери</span>
+          <span class="lbl" style="left:180px;top:45px;transform:rotate(-92deg)">ул. Даймонд</span>
+          <span class="lbl" style="left:17px;top:278px;transform:rotate(-4deg)">ул. Босворт</span>
+          <span class="lbl area" style="left:48px;top:441px">Глен-парк</span>
+          <div class="loc"><span class="sonar"></span><span class="sonar b"></span><div class="in"><div class="pin"><img src="assets/pin.svg" alt=""><small>вы здесь</small></div></div></div>
+        </div>
+        <div class="mapshade"></div>
+        <div class="note"><small>не забудь!</small><p>Отмечайте круги на пробежке</p></div>
+        <div class="live"><div><small>время</small><b id="rt">00:00</b></div><div><small>дистанция, км</small><b id="rd">0,00</b></div></div>
+        <div class="ctrls">
+          <button class="cb laps" id="laps" aria-label="Отметить круг"><img src="assets/laps.svg" alt=""></button>
+          <button class="go" id="go">Старт</button>
+          <button class="cb audio" id="aud" aria-label="Аудио"><img src="assets/audio.svg" alt=""></button>
+        </div>
+        <div class="count" id="count"></div>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <span class="pill"></span>
+      <button class="on" data-go="s2">Главная</button>
+      <button data-go="s4">Бег</button>
+      <button data-tab="club">Клуб</button>
+      <button data-go="s3">Активность</button>
+    </nav>
+    <div class="toast" id="toast"></div>
+    <div class="hi"></div>
+  </div>
+</div>
+<p class="cap"><b>Пробежка — живой прототип</b>Начни с «Присоединиться». Во вкладке «Бег» запускается пробежка с отсчётом, а «Активность» открывает профиль.</p>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const stage = $('#stage'), phone = $('#phone');
+  const fit = () => {
+    const small = innerWidth <= 760;
+    stage.style.transform = `scale(${small ? Math.min(innerWidth / 390, innerHeight / 844) : Math.min(1, (innerHeight - 48) / 844)})`;
+  };
+  addEventListener('resize', fit); fit();
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); };
+
+  const tabs = $('#tabs'), pill = $('.pill', tabs);
+  const TAB = { s2: 0, s4: 1, s3: 3 };
+  const setTab = (i) => { $$('button', tabs).forEach((b, k) => b.classList.toggle('on', k === i)); pill.style.left = 16 + i * 91 + 'px'; };
+  let cur = null;
+  const go = (id) => {
+    if (cur === id) return;
+    cur = id;
+    $$('.scr').forEach((s) => { s.classList.toggle('on', s.id === id); if (s.id !== id) s.classList.remove('play'); });
+    phone.classList.toggle('s1-on', id === 's1');
+    const s = $('#' + id); void s.offsetWidth;
+    requestAnimationFrame(() => setTimeout(() => s.classList.add('play'), 30));
+    if (id in TAB) setTab(TAB[id]);
+    if (id === 's3') countUp();
+    if (id === 's4') setTimeout(moveBar, 40);
+  };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+  $('[data-tab="club"]').addEventListener('click', () => { setTab(2); toast('Клуб: 3 забега в эти выходные'); setTimeout(() => setTab(TAB[cur] ?? 0), 1600); });
+  $('#menu').addEventListener('click', () => toast('Меню скоро будет'));
+  $('#settings').addEventListener('click', () => toast('Настройки профиля'));
+
+  /* лента */
+  $$('.chip').forEach((c) => c.addEventListener('click', () => c.classList.toggle('on')));
+  const art = $('#article'), artImg = $('img', art);
+  art.addEventListener('pointermove', (e) => {
+    const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    artImg.style.setProperty('--px', -x * 14 + 'px'); artImg.style.setProperty('--py', -y * 14 + 'px');
+  });
+  art.addEventListener('pointerleave', () => { artImg.style.setProperty('--px', '0px'); artImg.style.setProperty('--py', '0px'); });
+  art.addEventListener('click', () => toast('Статья откроется в полной версии'));
+
+  /* профиль */
+  const countUp = () => $$('#s3 [data-n]').forEach((el) => {
+    const to = +el.dataset.n, dec = +(el.dataset.d || 0), t0 = performance.now() + 450;
+    const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 1200)), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec).replace('.', ','); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  let fr = 12;
+  $('#friends').addEventListener('click', () => { fr++; $('#frTxt').textContent = `${fr} бегунов`; toast('Заявка в друзья отправлена'); });
+  $('#inbox').addEventListener('click', () => toast('Пока пусто, но скоро здесь будет жарко'));
+
+  /* бег */
+  const segs = $('#segs'), bar = $('.bar', segs);
+  const moveBar = () => { const b = $('button.on', segs); bar.style.left = b.offsetLeft + 'px'; bar.style.width = b.offsetWidth + 'px'; };
+  $$('button', segs).forEach((b) => b.addEventListener('click', () => { $$('button', segs).forEach((x) => x.classList.toggle('on', x === b)); moveBar(); }));
+  const map = $('#map'), go_ = $('#go'), count = $('#count');
+  let run = null, sec = 0, km = 0, laps = 0, lapAt = 0;
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  go_.addEventListener('click', () => {
+    if (run) { clearInterval(run); run = null; map.classList.remove('running'); go_.textContent = 'Старт'; toast(`Пробежка сохранена: ${fmt(sec)}, ${km.toFixed(2).replace('.', ',')} км`); return; }
+    let n = 3; count.classList.add('on'); count.innerHTML = `<span>${n}</span>`;
+    const t = setInterval(() => {
+      n--;
+      if (n > 0) { count.innerHTML = `<span>${n}</span>`; return; }
+      clearInterval(t); count.innerHTML = '<span style="font-size:64px">Вперёд!</span>';
+      setTimeout(() => count.classList.remove('on'), 500);
+      map.classList.add('running'); go_.textContent = 'Стоп'; sec = 0; km = 0; laps = 0; lapAt = 0;
+      run = setInterval(() => {
+        sec++; km += 0.0029 + Math.random() * 0.0008;
+        $('#rt').textContent = fmt(sec); $('#rd').textContent = km.toFixed(2).replace('.', ',');
+        $('#streets').style.transform = `translate(${-sec * 0.8 % 40}px, ${sec * 1.2 % 60}px)`;
+      }, 1000);
+    }, 800);
+  });
+  $('#laps').addEventListener('click', () => {
+    if (!run) return toast('Сначала нажмите «Старт»');
+    laps++; toast(`Круг ${laps}: ${fmt(sec - lapAt)}`); lapAt = sec;
+  });
+  $('#aud').addEventListener('click', (e) => { const on = e.currentTarget.classList.toggle('on'); toast(on ? 'Голосовые подсказки включены' : 'Подсказки выключены'); });
+
+  go('s1');
+})();
+</script>
+<script>
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && parent!==window && !document.querySelector('dialog[open]') && !e.defaultPrevented)
+    parent.postMessage('portfolio:close','*')
+},true)
+</script></body>
+</html>

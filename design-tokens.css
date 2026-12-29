@@ -1,0 +1,96 @@
+/* Portfolio v149. Shared visual tokens for the portfolio shell and case articles.
+   Interactive concepts keep their own visual systems.
+   Viewport breakpoints (CSS and app.js): 360 / 480 / 720 / 900 / 1024 / 1200 px.
+   Media queries use literal widths because CSS variables are not supported there. */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f5f4f1;
+  --ink: #15161a;
+  --ink-2: #4b4c52;
+  --ink-3: #66666b;
+  --line: #e8e7e3;
+  --dash: #cdd1da;
+  --accent: #4766e5;
+  --accent-ink: var(--accent);
+  --link: var(--accent);
+  --link-hover: #1e3580;
+  --lime: #c8ebaa;
+  --blue: #aac0ff;
+  --yellow: #ffe28c;
+  --lime-ink: #2d5418;
+  --blue-ink: #1e3580;
+  --yellow-ink: #5e4500;
+  --status: #4fb34a;
+  --rope: var(--accent);
+  --badge-ink: #2346b5;
+  --dark: #161616;
+  --on-dark: #f2f2f2;
+  --on-dark-2: #9b9b9b;
+  --line-dark: #3a3a3a;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-60: 60px;
+  --space-64: 64px;
+  --space-68: 68px;
+  --space-72: 72px;
+  --space-76: 76px;
+  --space-80: 80px;
+  --space-84: 84px;
+  --space-88: 88px;
+  --space-92: 92px;
+  --space-96: 96px;
+  --space-100: 100px;
+  --space-104: 104px;
+  --space-108: 108px;
+  --space-112: 112px;
+  --space-116: 116px;
+  --space-120: 120px;
+  --space-124: 124px;
+  --space-128: 128px;
+  --space-144: 144px;
+  --space-148: 148px;
+  --space-160: 160px;
+  --space-192: 192px;
+  --space-216: 216px;
+  --page-gutter: clamp(var(--space-20), 4vw, var(--space-64));
+  --gutter: var(--page-gutter);
+  --content-reading: 1040px;
+  --content-case: 1560px;
+  --content-gallery: 1860px;
+  --section-space: clamp(var(--space-64), 8vw, var(--space-112));
+  --heading-space: clamp(var(--space-32), 4.5vw, var(--space-64));
+  --copy-space: var(--space-16);
+  --control-gap: var(--space-8);
+  --field-gap: var(--space-24);
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 99px;
+  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --text: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: .2s;
+  --t-base: .5s;
+  --t-slow: .7s;
+}
+@media (max-width: 360px) {
+  :root { --page-gutter: var(--space-16); }
+}
+/* An article's link color follows its case theme. */
+.jr, .whiteout {
+  --link: var(--tone, var(--accent));
+  --link-hover: var(--ink);
+}

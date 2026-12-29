@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wink — концепт</title>
+<style>
+:root{
+  --lime:#c9ee4f; --ink:#0a0a0a; --s1:#181818; --s2:#222; --mute:#a6a6a6;
+  --ease-out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0d0d0d;font-family:'Onest',system-ui,sans-serif;color:#fff}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+img{display:block;max-width:none}
+
+/* --- Телефон --- */
+.stage{width:390px;height:844px;flex:none;transform-origin:center}
+.phone{position:relative;width:390px;height:844px;background:#000;border-radius:48px;overflow:hidden;
+  box-shadow:0 0 0 2px #2c2c2c,0 0 0 9px #111,0 40px 90px rgba(0,0,0,.6)}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.canvas{position:relative;width:390px;min-height:844px;padding-bottom:28px}
+
+/* Фоновое свечение: два слоя плавно сменяют друг друга */
+.glow{position:absolute;left:0;width:390px;pointer-events:none;transition:opacity .9s ease}
+.glow-home{top:-28px;height:900px;background:
+  radial-gradient(520px 554.5px at 78px 270px,rgba(130,165,20,.8) 6.7%,rgba(98,124,15,.6) 19.6%,rgba(65,83,10,.4) 32.5%,rgba(33,41,5,.2) 45.3%,transparent 58.2%),
+  radial-gradient(400px 426.5px at 351px 630px,rgba(130,165,20,.6) 13%,rgba(98,124,15,.45) 23.7%,rgba(65,83,10,.3) 34.4%,transparent 55.8%)}
+.glow-theme{top:0;height:844px;opacity:0;background:radial-gradient(420px 320px at 195px 168.8px,rgba(130,165,20,.22) 0,rgba(65,83,10,.11) 35%,transparent 70%)}
+[data-screen=theme] .glow-home{opacity:0}
+[data-screen=theme] .glow-theme{opacity:1}
+
+/* Статус-бар */
+.status{position:relative;height:54px;padding:8px 32px 0 48px;display:flex;align-items:center;justify-content:space-between}
+.status p{font-weight:600;font-size:17px;line-height:20px}
+.status img{width:72px;height:13px}
+.island{position:absolute;left:133px;top:12px;width:124px;height:36px;border-radius:18px;background:#000}
+
+/* Шапка */
+.top{position:relative;padding:12px 20px 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between}
+.round{width:44px;height:44px;border-radius:22px;background:var(--s1);display:grid;place-items:center;transition:transform .25s var(--spring)}
+.round:active{transform:scale(.9)}
+.round img{width:15.6px;height:15.6px}
+.account{height:44px;border-radius:22px;background:var(--s1);display:flex;align-items:center;gap:8px;padding:5px 17px 5px 5px}
+.ava{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;font-weight:700;font-size:12px;line-height:16px;color:#111;background:linear-gradient(135deg,#f1f1f1,#8c8c8c)}
+.bal{display:flex;gap:2px;align-items:center;font-weight:600;font-size:15px;line-height:20px}
+.bal img{width:20px;height:20px;padding:3px 2px 2px}
+.chips{display:flex;gap:8px;margin:20px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{position:relative;flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--s2);font-weight:500;font-size:14px;line-height:20px;white-space:nowrap;transition:transform .25s var(--spring),color .4s}
+.chip:active{transform:scale(.94)}
+.chip.home{background:#fff;color:#000}
+.chip.sub{background:none;color:#000;isolation:isolate}
+.chip.sub::before,.chip.sub::after{content:"";position:absolute;inset:0;border-radius:18px;z-index:-1;transition:opacity .5s}
+.chip.sub::before{background:var(--lime)}
+.chip.sub::after{background:linear-gradient(90deg,#ff6a2c,#ff9b3d);opacity:0}
+[data-screen=theme] .chip.sub{color:#fff}
+[data-screen=theme] .chip.sub::before{opacity:0}
+[data-screen=theme] .chip.sub::after{opacity:1}
+/* Подсказка-пульс на главной */
+[data-screen=home] .chip.sub.hint{animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(201,238,79,.55)}55%{box-shadow:0 0 0 9px rgba(201,238,79,0)}}
+
+/* Панели экранов */
+.panels{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.panel{grid-area:1/1;min-width:0;transition:opacity .35s ease,visibility 0s linear .35s;opacity:0;visibility:hidden;height:0;overflow:visible}
+[data-screen=home] .panel.p-home,[data-screen=theme] .panel.p-theme{opacity:1;visibility:visible;height:auto;transition:opacity .45s ease .12s}
+
+.panel.gone{display:none}
+.h2{font-weight:600;font-size:22px;line-height:28px}
+.head{display:flex;align-items:center;justify-content:space-between}
+.go{width:24px;height:24px;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.go img{width:16px;height:12px}
+.go:hover{transform:translateX(4px)}
+
+/* Карусель */
+.p-home{padding:32px 20px 0}
+.rail{display:flex;gap:8px;margin:16px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none;cursor:grab;scroll-snap-type:x proximity;scroll-padding-left:20px}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:none;width:128px;scroll-snap-align:start;user-select:none;transition:transform .5s var(--ease-out),opacity .35s}
+.card.out{transform:translateY(14px) scale(.92);opacity:0}
+.art{position:relative;height:88px;border-radius:16px;overflow:hidden;background:#222;transition:transform .35s var(--spring)}
+.card:hover .art{transform:translateY(-3px) scale(1.02)}
+.art img{position:absolute;pointer-events:none;width:100%}
+.art .gloss{position:absolute;inset:0;background:radial-gradient(125.6px at 38.4px 0,rgba(255,255,255,.28),rgba(191,191,191,.21) 15%,rgba(128,128,128,.14) 30%,transparent 60%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45))}
+.art .sun{position:absolute;left:51px;top:-18px;width:102px;height:102px;border-radius:51px;background:radial-gradient(72px at 50% 50%,rgba(255,236,170,.9),rgba(191,177,128,.675) 17.5%,rgba(128,118,85,.45) 35%,rgba(64,59,43,.225) 52.5%,transparent 70%)}
+.art b{position:absolute;left:10px;top:64px;width:108px;font-weight:800;font-size:13px;line-height:16px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.card h3{margin-top:9px;font-weight:600;font-size:14px;line-height:20px}
+.card p{margin-top:2px;font-size:12px;line-height:16px;color:var(--mute)}
+
+.refresh{margin-top:20px;width:100%;height:48px;border-radius:16px;background:var(--s2);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;line-height:20px;transition:transform .25s var(--spring),background .2s}
+.refresh:hover{background:#2b2b2b}
+.refresh:active{transform:scale(.98)}
+.refresh img{width:13px;height:15px;transition:transform .8s var(--ease-out)}
+
+/* Секретный фильм */
+.secret{margin-top:32px}
+.banner{position:relative;margin-top:16px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 88px;width:100%;text-align:left;filter:drop-shadow(0 16px 20px rgba(122,160,20,.25))}
+.banner .fill{position:absolute;inset:0;border-radius:20px;background:linear-gradient(90deg,#5e7c12,#b8d84a 55%,#d6f06a 80%,#9dbc2a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.banner .shine{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none}
+.banner .shine::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:38%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,62%{left:-45%}100%{left:125%}}
+.star{position:absolute;pointer-events:none}
+.star img{position:absolute}
+.star-h{left:133px;top:0;width:221px;height:78px;animation:breath 3.6s ease-in-out infinite}
+.star-h img{left:-8.55%;top:-24.23%;width:117.1%;height:148.46%}
+@keyframes breath{0%,100%{opacity:.75}50%{opacity:1}}
+.banner span{position:relative;width:60px;font-weight:600;font-size:14px;line-height:20px}
+.lock{position:absolute;left:-8px;top:-12px;width:88px;height:88px;transform:rotate(-12deg);transform-origin:50% 22%;filter:drop-shadow(0 12px 8px rgba(0,0,0,.4));animation:lockIdle 4.8s ease-in-out infinite}
+.lock img{position:absolute;left:14.58%;top:9.45%;width:70.84%;height:84.3%}
+@keyframes lockIdle{0%,76%,100%{transform:rotate(-12deg)}80%{transform:rotate(-19deg)}84%{transform:rotate(-5deg)}88%{transform:rotate(-16deg)}92%{transform:rotate(-9deg)}}
+.lock.shake{animation:lockShake .6s var(--ease-out)}
+@keyframes lockShake{0%,100%{transform:rotate(-12deg) scale(1)}20%{transform:rotate(-26deg) scale(1.1)}45%{transform:rotate(4deg) scale(1.1)}70%{transform:rotate(-18deg) scale(1.04)}}
+.timer{position:relative;display:flex;gap:4px;align-items:center}
+.timer i{font-style:normal;font-weight:700;font-size:20px;line-height:24px;color:var(--ink);animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.35}}
+.cell{position:relative;width:40px;height:48px;border-radius:10px;background:var(--ink);overflow:hidden;font-weight:700;font-size:24px;line-height:48px;text-align:center;font-variant-numeric:tabular-nums}
+.cell u{position:absolute;inset:0;text-decoration:none}
+.cell u.in{animation:rollIn .42s var(--ease-out)}
+.cell u.old{animation:rollOut .42s var(--ease-out) forwards}
+@keyframes rollIn{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes rollOut{to{transform:translateY(-70%);opacity:0}}
+
+/* Рекомендации */
+.similar{margin-top:32px}
+.recs{display:flex;gap:12px;margin-top:16px}
+.rec{position:relative;flex:none;width:108px;height:108px;border-radius:52px;overflow:hidden;transition:transform .4s var(--spring)}
+.rec:hover{transform:scale(1.06)}
+.rec:nth-child(3){width:110px}
+.rec img{position:absolute;width:100%;left:0}
+.rec::after{content:"";position:absolute;inset:0;background:radial-gradient(127px at 30% 0,rgba(255,255,255,.28),rgba(191,191,191,.21) 15%,rgba(128,128,128,.14) 30%,transparent 60%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45))}
+
+/* Теннисные мячи */
+.ball{position:absolute;pointer-events:none;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);left:var(--x);top:var(--y);z-index:3;will-change:transform}
+.ball.tap{pointer-events:auto;cursor:pointer}
+.ball>b{display:block;width:100%;height:100%;animation:float var(--d,4s) ease-in-out var(--dl,0s) infinite}
+.ball img{width:100%;height:100%;transform:rotate(var(--r,0deg));filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(var(--s)*-.16)) rotate(14deg)}}
+.ball.hit>b{animation:hit .9s var(--ease-out)}
+@keyframes hit{0%{transform:none}25%{transform:translate(-14px,-34px) rotate(-120deg) scale(1.1)}60%{transform:translate(4px,6px) rotate(-260deg) scale(.96)}80%{transform:translateY(-8px) rotate(-320deg)}100%{transform:rotate(-360deg)}}
+
+/* Экран награды */
+.p-theme{padding:24px 20px 0}
+.reward{position:relative;height:212px;border-radius:28px;padding:32px 40px 0;text-align:center}
+.reward .fill{position:absolute;inset:0;border-radius:28px;background:radial-gradient(240px 160px at 175px 63.6px,rgba(230,255,140,.35),rgba(173,191,105,.26) 25%,rgba(115,128,70,.175) 50%,transparent 100%),linear-gradient(160deg,#b7d94a,#7fa320 50%,#4d6a0d);box-shadow:inset 0 -24px 48px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+.star-t{left:17px;top:39px;width:314px;height:173px}
+.star-t img{left:-8.95%;top:-16.24%;width:117.9%;height:132.48%}
+.reward h2,.reward p,.upd{position:relative}
+.reward h2{font-weight:600;font-size:20px;line-height:24px}
+.reward p{margin-top:8px;font-size:12px;line-height:16px;color:rgba(255,255,255,.75);white-space:nowrap}
+.upd{display:inline-block;margin-top:17px;height:40px;padding:0 20px;border-radius:12px;font-weight:600;font-size:14px;line-height:20px;background:linear-gradient(73.6deg,#ff9b3d .5%,#ff6a2c 81%);filter:drop-shadow(0 8px 12px rgba(255,106,44,.35));transition:transform .25s var(--spring)}
+.upd:hover{transform:translateY(-2px) scale(1.03)}
+.upd:active{transform:scale(.95)}
+.racket{position:absolute;left:246px;top:94px;width:136px;height:136px;overflow:clip;filter:drop-shadow(0 16px 12px rgba(0,0,0,.6));z-index:4;transform-origin:88% 92%;cursor:pointer}
+.racket .r{position:absolute;left:38.3px;top:6.85px;width:65.73px;height:130.33px;transform:rotate(-38deg)}
+.racket .r img{position:absolute;left:-7.61%;top:-3.84%;width:115.22%;height:103.84%}
+.racket .rb{position:absolute;left:47px;top:29px;width:16px;height:16px}
+.racket.swing{animation:swing .75s var(--ease-out)}
+@keyframes swing{0%{transform:none}30%{transform:rotate(26deg) scale(1.03)}62%{transform:rotate(-12deg)}100%{transform:none}}
+/* выстрел мячом после нажатия */
+.shot{position:absolute;width:18px;height:18px;left:252px;top:120px;z-index:6;pointer-events:none;animation:shot .85s cubic-bezier(.2,.7,.3,1) forwards}
+.shot img{width:100%;height:100%}
+@keyframes shot{0%{transform:scale(.7)}100%{transform:translate(-260px,-150px) scale(1.5) rotate(-420deg);opacity:0}}
+
+.friends{margin-top:32px}
+.grid{display:grid;grid-template-columns:169px 169px;gap:12px;margin-top:16px}
+.fcard{position:relative;display:block;width:169px;height:208px;border-radius:24px;overflow:hidden;padding:13px;text-align:left;background:linear-gradient(35deg,#1c1c1c 68.4%,rgba(255,255,255,.58) 109.5%)}
+.who{position:absolute;left:13px;top:13px;z-index:5;display:flex;gap:8px;align-items:center;font-weight:600;font-size:15px;line-height:20px;white-space:nowrap}
+.who em{width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:10px;line-height:16px;color:#111}
+.post{position:absolute;width:88px;height:124px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5);left:calc(var(--cx) - 44px);top:calc(var(--cy) - 62px);transform:rotate(var(--rot));transition:transform .55s var(--spring)}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post::after{content:"";position:absolute;inset:0;background:radial-gradient(138.5px at 26.4px 0,rgba(255,255,255,.28),rgba(191,191,191,.21) 15%,rgba(128,128,128,.14) 30%,transparent 60%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45))}
+.p1{--cx:65px;--cy:119px;--rot:-12deg}
+.p2{--cx:105px;--cy:115px;--rot:10deg}
+.p3{--cx:85px;--cy:127px;--rot:-2deg}
+.fcard:hover .p1,.fcard.open .p1{transform:translate(-20px,-8px) rotate(-20deg)}
+.fcard:hover .p2,.fcard.open .p2{transform:translate(20px,-8px) rotate(18deg)}
+.fcard:hover .p3,.fcard.open .p3{transform:translateY(-14px) rotate(0) scale(1.05)}
+/* «Раздача» постеров при появлении экрана */
+.dealing .post{transform:translateY(150px) rotate(0)!important}
+
+/* Появление элементов */
+.rise{opacity:0;transform:translateY(18px)}
+.play .rise{opacity:1;transform:none;transition:opacity .6s ease var(--t,0s),transform .8s var(--ease-out) var(--t,0s)}
+.pop{transform:scale(.4) rotate(-18deg);opacity:0}
+.play .pop{transform:none;opacity:1;transition:transform .8s var(--spring) var(--t,.2s),opacity .3s ease var(--t,.2s)}
+.drop{opacity:0;transform:translateY(-120px)}
+.play .drop{opacity:1;transform:none;transition:opacity .2s ease var(--t,.1s),transform .95s cubic-bezier(.3,1.5,.5,1) var(--t,.1s)}
+.reward.rise{transform:translateY(18px) scale(.94)}
+.play .reward.rise{transform:none}
+
+/* Подсказка вне телефона */
+.note{position:fixed;left:32px;bottom:28px;max-width:250px;font-size:14px;line-height:20px;color:#8d8d8d}
+.note b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+@media (max-width:760px){
+  .note{display:none}
+  .phone{border-radius:0;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/fonts/local.css">
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="phone" id="phone" data-screen="home">
+<div class="scroller" id="scroller">
+<div class="canvas" id="canvas">
+  <div class="glow glow-home"></div>
+  <div class="glow glow-theme"></div>
+
+  <header class="status"><p>9:41</p><div class="island"></div><img src="assets/status.svg" alt=""></header>
+
+  <div class="top">
+    <div class="toolbar">
+      <button class="round" aria-label="Поиск"><img src="assets/search.svg" alt=""></button>
+      <div class="account">
+        <div class="ava">СИ</div>
+        <div class="bal"><img src="assets/coins.svg" alt=""><span>2600</span></div>
+      </div>
+    </div>
+    <nav class="chips" aria-label="Разделы">
+      <button class="chip home" id="toHome">Главная</button>
+      <button class="chip">ТВ-каналы</button>
+      <button class="chip sub hint" id="toTheme">Подписка</button>
+      <button class="chip">Детям</button>
+      <button class="chip">Спорт</button>
+    </nav>
+  </div>
+
+  <div class="panels">
+    <!-- Экран 1: Главная -->
+    <section class="panel p-home" id="pHome">
+      <div class="head rise" style="--t:.05s"><h2 class="h2">Серии по 20 минут</h2><button class="go" aria-label="Все серии"><img src="assets/arrow.svg" alt=""></button></div>
+      <div class="rail" id="rail">
+        <article class="card rise" style="--t:.1s"><div class="art"><img src="assets/molodezhka.jpg" alt="" style="inset:0;height:100%;object-fit:cover"><div class="gloss"></div><b>МОЛОДЕЖКА</b></div><h3>Молодежка</h3><p>2020, 4 сезона</p></article>
+        <article class="card rise" style="--t:.16s"><div class="art"><img src="assets/office.png" alt="" style="top:-42.83%;height:213.94%"><div class="gloss"></div><b>ОФИС</b></div><h3>Офис</h3><p>2015, 7 сезонов</p></article>
+        <article class="card rise" style="--t:.22s"><div class="art"><img src="assets/lasso.png" alt="" style="top:-63.34%;height:217.98%"><div class="sun"></div><div class="gloss"></div><b>ТЕД ЛАССО</b></div><h3>Тед Лассо</h3><p>2023, 3 сезона</p></article>
+        <article class="card rise" style="--t:.28s"><div class="art" style="background:linear-gradient(160deg,#f2a65a,#7a2e12)"><div class="gloss"></div><b>КУХНЯ</b></div><h3>Кухня</h3><p>2016, 6 сезонов</p></article>
+      </div>
+      <button class="refresh rise" id="refresh" style="--t:.3s">Обновить подборку <img src="assets/refresh.svg" alt="" id="refreshIcon"></button>
+
+      <div class="secret rise" style="--t:.38s">
+        <h2 class="h2">Секретный фильм</h2>
+        <button class="banner" id="secret" aria-label="Секретный фильм: успейте открыть">
+          <div class="fill"></div><div class="shine"></div>
+          <div class="star star-h"><img src="assets/star-home.svg" alt=""></div>
+          <span>Успейте открыть</span>
+          <div class="lock" id="lock"><img src="assets/padlock.svg" alt=""></div>
+          <div class="timer" role="timer">
+            <div class="cell" id="h"><u>23</u></div><i>:</i>
+            <div class="cell" id="m"><u>35</u></div><i>:</i>
+            <div class="cell" id="s"><u>01</u></div>
+          </div>
+          <div class="ball" data-depth=".08" style="--s:48px;--x:342px;--y:76px;--r:48.57deg;--d:4.4s"><b><img src="assets/ball-large.svg" alt=""></b></div>
+          <div class="ball" data-depth=".14" style="--s:28px;--x:312px;--y:-10px;--d:3.4s;--dl:-1s"><b><img src="assets/ball-medium.svg" alt=""></b></div>
+        </button>
+      </div>
+
+      <div class="similar rise" style="--t:.46s">
+        <h2 class="h2">Ваш топ похожих<br>на «Первую ракетку»</h2>
+        <div class="recs">
+          <div class="rec"><img src="assets/rec1.png" alt="" style="top:-5.34%;height:157.07%"></div>
+          <div class="rec"><img src="assets/rec2.jpg" alt="" style="top:-8.33%;height:150%"></div>
+          <div class="rec"><img src="assets/rec3.jpg" alt="" style="top:-1.63%;height:153.49%"></div>
+        </div>
+      </div>
+
+      <div class="ball" data-depth=".22" style="--s:40px;--x:4px;--y:154px;--r:33.29deg;--d:5s"><b><img src="assets/ball-upper.svg" alt=""></b></div>
+      <div class="ball" data-depth=".3" style="--s:20px;--x:370px;--y:311px;--r:-46.44deg;--d:3s;--dl:-.6s"><b><img src="assets/ball-small.svg" alt=""></b></div>
+    </section>
+
+    <!-- Экран 2: Открыта новая тема -->
+    <section class="panel p-theme gone" id="pTheme">
+      <div class="reward rise" id="reward" style="--t:.05s">
+        <div class="fill"></div>
+        <div class="star star-t"><img src="assets/star-theme.svg" alt=""></div>
+        <h2>Вам доступна новая<br>тема приложения</h2>
+        <p>Вы досмотрели все сезоны «Первой ракетки»<br>и открыли новый уровень</p>
+        <button class="upd" id="upd">Обновить Wink</button>
+        <div class="ball drop" style="--s:31px;--x:33px;--y:6px;--t:.15s;--d:4.2s"><b><img src="assets/ball-31.svg" alt=""></b></div>
+        <div class="ball drop" style="--s:20px;--x:89px;--y:20px;--r:36.75deg;--t:.25s;--d:3.3s;--dl:-.8s"><b><img src="assets/ball-small.svg" alt=""></b></div>
+        <div class="ball drop" style="--s:20px;--x:22px;--y:66px;--r:36.75deg;--t:.32s;--d:3.7s;--dl:-1.4s"><b><img src="assets/ball-small.svg" alt=""></b></div>
+        <div class="ball drop" style="--s:16px;--x:293px;--y:62px;--t:.4s;--d:2.9s;--dl:-.3s"><b><img src="assets/ball-16.svg" alt=""></b></div>
+        <div class="ball drop" style="--s:12.8px;--x:201px;--y:182px;--r:56.94deg;--t:.46s;--d:2.6s;--dl:-1s"><b><img src="assets/ball-tiny.svg" alt=""></b></div>
+        <div class="ball drop" style="--s:28px;--x:240px;--y:187px;--r:-37.58deg;--t:.52s;--d:3.9s;--dl:-.5s"><b><img src="assets/ball-medium.svg" alt=""></b></div>
+        <div class="racket pop" id="racket" style="--t:.3s" aria-hidden="true">
+          <div class="r"><img src="assets/racket.svg" alt=""></div>
+          <div class="rb"><img src="assets/ball-16.svg" alt="" style="width:100%;height:100%"></div>
+        </div>
+      </div>
+
+      <div class="friends rise" style="--t:.32s">
+        <div class="head"><h2 class="h2">Подборки от друзей</h2><button class="go" aria-label="Все подборки"><img src="assets/arrow.svg" alt=""></button></div>
+        <div class="grid" id="grid">
+          <button class="fcard">
+            <div class="who"><em style="background:linear-gradient(135deg,#ffc48a,#e2572b)">ДГ</em>Даша Гнатюк</div>
+            <div class="post p1"><img src="assets/f1a.jpg" alt=""></div><div class="post p2"><img src="assets/f1b.jpg" alt=""></div><div class="post p3"><img src="assets/f1c.jpg" alt=""></div>
+          </button>
+          <button class="fcard">
+            <div class="who"><em style="background:linear-gradient(135deg,#b8e1ff,#3f7ec9)">ТК</em>Таня Киреева</div>
+            <div class="post p1"><img src="assets/f2a.png" alt=""></div><div class="post p2"><img src="assets/f1b.jpg" alt=""></div><div class="post p3"><img src="assets/f2c.jpg" alt=""></div>
+          </button>
+          <button class="fcard">
+            <div class="who"><em style="background:linear-gradient(135deg,#e3f7a1,#7fa51c)">НА</em>Никита Алеев</div>
+            <div class="post p1"><img src="assets/f3a.jpg" alt=""></div><div class="post p2"><img src="assets/f3b.jpg" alt=""></div><div class="post p3"><img src="assets/f3c.jpg" alt=""></div>
+          </button>
+          <button class="fcard">
+            <div class="who"><em style="background:linear-gradient(135deg,#ffd0e1,#c6467a)">СИ</em>Саша Ивкина</div>
+            <div class="post p1"><img src="assets/f4a.jpg" alt=""></div><div class="post p2"><img src="assets/f4b.jpg" alt=""></div><div class="post p3"><img src="assets/f4c.jpg" alt=""></div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="note"><b>Wink — живой прототип</b>Нажми «Подписка», чтобы открыть новую тему, и «Главная», чтобы вернуться. Карусель листается, таймер идёт, постеры раскрываются при наведении.</aside>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const phone = $('#phone'), scroller = $('#scroller'), stage = $('#stage');
+
+  /* Масштаб телефона под окно браузера */
+  const fit = () => {
+    const small = innerWidth <= 760;
+    const k = small ? Math.min(innerWidth / 390, innerHeight / 844)
+                    : Math.min(1, (innerHeight - 48) / 844);
+    stage.style.transform = `scale(${k})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  /* Появление активного экрана */
+  const replay = el => {
+    el.classList.remove('play');
+    void el.offsetWidth;
+    setTimeout(() => el.classList.add('play'), 20);
+  };
+
+  /* Смена экранов и темы */
+  let hideTimer;
+  const setScreen = name => {
+    if (phone.dataset.screen === name) return;
+    clearTimeout(hideTimer);
+    const incoming = name === 'theme' ? $('#pTheme') : $('#pHome');
+    const outgoing = name === 'theme' ? $('#pHome') : $('#pTheme');
+    incoming.classList.remove('gone');
+    void incoming.offsetWidth;
+    hideTimer = setTimeout(() => outgoing.classList.add('gone'), 380);
+    phone.dataset.screen = name;
+    scroller.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'theme') {
+      $('#toTheme').classList.remove('hint');
+      const grid = $('#grid');
+      grid.classList.add('dealing');
+      replay($('#pTheme'));
+      $$('.fcard', grid).forEach((card, i) => {
+        $$('.post', card).forEach((p, j) => p.style.transitionDelay = `${.42 + i * .07 + j * .05}s`);
+      });
+      setTimeout(() => grid.classList.remove('dealing'), 40);
+      setTimeout(() => $$('.post', grid).forEach(p => p.style.transitionDelay = ''), 1800);
+    } else {
+      replay($('#pHome'));
+    }
+  };
+  $('#toTheme').onclick = () => setScreen('theme');
+  $('#toHome').onclick = () => setScreen('home');
+
+  /* Обратный отсчёт */
+  let left = 23 * 3600 + 35 * 60 + 1;
+  const pad = n => String(n).padStart(2, '0');
+  const put = (cell, val) => {
+    const cur = cell.lastElementChild;
+    if (cur.textContent === val) return;
+    const next = document.createElement('u');
+    next.textContent = val; next.className = 'in';
+    cur.className = 'old';
+    cell.append(next);
+    setTimeout(() => cur.remove(), 430);
+  };
+  setInterval(() => {
+    left = left > 0 ? left - 1 : 86399;
+    put($('#h'), pad(Math.floor(left / 3600)));
+    put($('#m'), pad(Math.floor(left % 3600 / 60)));
+    put($('#s'), pad(left % 60));
+  }, 1000);
+
+  /* Замок реагирует на нажатие */
+  $('#secret').onclick = () => {
+    const lock = $('#lock');
+    lock.classList.remove('shake'); void lock.offsetWidth; lock.classList.add('shake');
+    setTimeout(() => lock.classList.remove('shake'), 620);
+  };
+
+  /* Обновить подборку: иконка крутится, карточки перетасовываются */
+  let spins = 0;
+  $('#refresh').onclick = () => {
+    $('#refreshIcon').style.transform = `rotate(${++spins * 360}deg)`;
+    const rail = $('#rail'), cards = $$('.card', rail);
+    cards.forEach((c, i) => setTimeout(() => c.classList.add('out'), i * 40));
+    setTimeout(() => {
+      rail.append(cards[0]);
+      rail.scrollTo({ left: 0 });
+      $$('.card', rail).forEach((c, i) => setTimeout(() => c.classList.remove('out'), i * 60));
+    }, 340);
+  };
+
+  /* Карусель перетаскивается мышью */
+  const rail = $('#rail');
+  let down = false, sx = 0, sl = 0;
+  rail.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    down = true; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('drag');
+  });
+  addEventListener('pointermove', e => { if (down) rail.scrollLeft = sl - (e.clientX - sx) / (stage.getBoundingClientRect().width / 390); });
+  addEventListener('pointerup', () => { down = false; rail.classList.remove('drag'); });
+
+  /* Постеры раскрываются по нажатию на тач-экранах */
+  $$('.fcard').forEach(c => c.onclick = () => c.classList.toggle('open'));
+
+  /* «Обновить Wink»: ракетка отбивает мяч */
+  $('#upd').onclick = () => {
+    const racket = $('#racket'), reward = $('#reward');
+    racket.classList.remove('swing'); void racket.offsetWidth; racket.classList.add('swing');
+    const shot = document.createElement('div');
+    shot.className = 'shot';
+    shot.innerHTML = '<img src="assets/ball-16.svg" alt="">';
+    reward.append(shot);
+    setTimeout(() => shot.remove(), 900);
+  };
+
+  /* Параллакс мячей при скролле */
+  const balls = $$('.ball[data-depth]');
+  scroller.addEventListener('scroll', () => {
+    const y = scroller.scrollTop;
+    balls.forEach(b => b.style.transform = `translateY(${-y * b.dataset.depth}px) rotate(${y * b.dataset.depth * 2}deg)`);
+  }, { passive: true });
+
+  /* Старт */
+  replay($('#pHome'));
+  if (location.hash === '#theme') setScreen('theme');
+})();
+</script>
+<script>
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && parent!==window && !document.querySelector('dialog[open]') && !e.defaultPrevented)
+    parent.postMessage('portfolio:close','*')
+},true)
+</script></body>
+</html>

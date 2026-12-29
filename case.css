@@ -1,0 +1,177 @@
+/* Общая сетка и текст. Палитры относятся только к оформлению статей. */
+body[data-page=case] {
+  --wash:#eef2ff; --tint:#dfe7ff; --tone:#344e9e;
+  --reading:18px; --secondary:16px; --caption-size:15px;
+  --article-gap:80px; --group-gap:40px; --heading-gap:24px;
+  --paragraph:16px; --inset:28px; --grid-gap:20px;
+  --side:200px; --columns:48px; --measure:1280px;
+}
+body[data-project=game-interface] {--wash:#eaf6f3;--tint:#d5eee8;--tone:#205f58}
+body[data-project=vershina] {--wash:#fff0eb;--tint:#ffdfd2;--tone:#8a422d}
+body[data-project=mif] {--wash:#ebf4ff;--tint:#d8eaff;--tone:#295788}
+body[data-project=tours] {--wash:#edf7e8;--tint:#d8edcf;--tone:#376234}
+body[data-project=progressme] {--wash:#f3eefc;--tint:#e7dcfa;--tone:#60408d}
+body[data-project=bakery] {--wash:#fff6dc;--tint:#ffebaf;--tone:#795116}
+body[data-project=fine-craft] {--wash:#f8f1e9;--tint:#eedfcd;--tone:#70452c}
+@media(max-width:1024px){
+  body[data-page=case]{--columns:0px;--side:0px;--article-gap:64px;--inset:24px;--group-gap:32px;--grid-gap:16px}
+}
+@media(max-width:720px){
+  body[data-page=case]{--reading:17px;--secondary:16px;--caption-size:14px;--article-gap:48px;--group-gap:28px;--heading-gap:20px;--inset:20px;--grid-gap:12px}
+}
+body[data-page=case] main.case-study {
+  --link:var(--tone);--accent:var(--tone);--nav-accent:var(--tone);
+  --paper:var(--wash);--lavender:var(--wash);--blue-ink:var(--tone);
+  --space:var(--article-gap);--step:var(--group-gap);--pad:var(--inset);--split:var(--grid-gap);
+  font:400 var(--reading)/1.55 var(--text);color:var(--ink);
+  overflow-wrap:break-word;
+}
+body[data-page=case] main.case-study.container,body[data-page=case] main.case-study .container {max-width:var(--measure)}
+body[data-page=case] main.case-study :is(.case-layout,.nova-layout) {
+  grid-template-columns:var(--side) minmax(0,1fr);column-gap:var(--columns);margin-top:var(--article-gap)
+}
+body[data-page=case] main.case-study .case-nav{margin-top:0;font:500 15px/1.35 var(--text)}
+body[data-page=case] main.case-study .case-nav a{padding-block:12px;color:var(--ink-3);font-size:15px}
+body[data-page=case] main.case-study .case-nav a:is([aria-current=true],:hover){color:var(--tone)}
+body[data-page=case] main.case-study .case-nav a[aria-current=true]{border-color:var(--tone)}
+body[data-page=case] main.case-study :is(.case-hero,.wo-head){margin-top:0;padding-top:var(--group-gap);margin-bottom:0}
+body[data-page=case] main.case-study .case-hero h1{margin:16px 0 var(--group-gap)}
+body[data-page=case] main.case-study .wo-head h1{margin:0}
+body[data-page=case] main.case-study h3,
+body[data-page=case] main.case-study #jobs h3,
+body[data-page=case] main.case-study .mi-compare strong{
+  font:600 clamp(21px,2vw,26px)/1.2 var(--font);letter-spacing:-.025em;color:var(--ink);text-wrap:balance
+}
+body[data-page=case] main.case-study :is(.nova-section,.case-section){
+  padding:0;border:0;margin-top:var(--article-gap);gap:var(--heading-gap)
+}
+body[data-page=case] main.case-study :is(.nova-section,.case-section):first-child{margin-top:0}
+body[data-page=case] main.case-study .nova-section>h2{margin:0 0 var(--heading-gap)}
+body[data-page=case] main.case-study :is(.case-section,.case-hero)>h2{margin:0}
+body[data-page=case] main.case-study .nova-section>.nova-intro{margin:0 0 var(--heading-gap)}
+body[data-page=case] main.case-study :is(.wo-head p,.wo-overview li,.prose p,.prose li,.nova-section p,.mi-block p,.nova-jobs li span,.study-jobs blockquote,.meta-table dd,.nova-rows dd,.wo-steps li,.tour-status) {
+  font:400 var(--reading)/1.55 var(--text);letter-spacing:normal;color:var(--ink-2);text-wrap:pretty
+}
+body[data-page=case] main.case-study :is(.prose,.nova-section)>p {max-width:74ch}
+body[data-page=case] main.case-study .study-intro {margin:var(--group-gap) 0 0 calc(var(--side) + var(--columns))}
+body[data-page=case] main.case-study .study-intro:empty{display:none}
+body[data-page=case] main.case-study .study-body>*+*,
+body[data-page=case] main.case-study .prose p+p {margin-top:var(--paragraph)}
+body[data-page=case] main.case-study .study-body>h3:not(:first-child),
+body[data-page=case] main.case-study .nova-body .nova-subhead {margin:var(--group-gap) 0 0}
+body[data-page=case] main.case-study .mi-block:first-of-type .nova-subhead{margin-top:0}
+body[data-page=case] main.case-study :is(.study-body>h3,.nova-subhead)+* {margin-top:12px}
+body[data-page=case] main.case-study .nova-insight .nova-subhead {margin-top:0}
+body[data-page=case] main.case-study :is(.label,.meta-table dt,.wo-head dt,.tour-note,.mi-footnote,figcaption,.study-body .label-note,.nova-section .label-note,.nova-method,.ph,.mi-compare figcaption,.nova-tree small){
+  font:400 var(--caption-size)/1.48 var(--text);color:var(--ink-3);letter-spacing:normal
+}
+body[data-page=case] main.case-study .tour-note {margin-left:0}
+body[data-page=case] main.case-study :is(figcaption,.mi-footnote,.label-note){margin-top:12px}
+body[data-page=case] main.case-study .mi-compare figcaption{margin:0 0 var(--paragraph)}
+body[data-page=case] main.case-study .meta-table{gap:16px 32px}
+body[data-page=case] main.case-study .meta-table dd {margin:0;max-width:74ch}
+body[data-page=case] main.case-study .wo-overview {margin-top:var(--group-gap);padding-top:var(--group-gap);border-top:1px solid var(--line);gap:var(--group-gap)}
+body[data-page=case] main.case-study .wo-overview ul {list-style:disc;padding-left:1.1em;margin-top:12px}
+body[data-page=case] main.case-study .wo-overview li+li{margin-top:8px}
+body[data-page=case] main.case-study .wo-overview li::marker{color:var(--tone)}
+/* Результаты, подписи и метрики */
+body[data-page=case] main.case-study .results-band,
+body[data-page=case] main.case-study #impact .nova-results {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:var(--grid-gap);margin:var(--heading-gap) 0 0;background:none
+}
+body[data-page=case] main.case-study .study-opening .results-band {margin-top:var(--group-gap)}
+body[data-page=case] main.case-study .case-results-end {padding-top:var(--article-gap)}
+body[data-page=case] main.case-study .case-results-end>.label {font:600 var(--chapter)/1.12 var(--font);letter-spacing:-.032em;color:var(--ink)}
+body[data-page=case] main.case-study .study-images{margin-top:var(--group-gap)}
+body[data-page=case] main.case-study .results-band+.tour-note{margin-top:12px}
+body[data-page=case] main.case-study .results-band .rb,
+body[data-page=case] main.case-study #impact .nova-results>div,
+body[data-page=case] main.case-study .stats>div {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+  min-width:0;gap:12px;padding:var(--inset);border-radius:var(--r-md);background:var(--wash);color:var(--ink-2)
+}
+body[data-page=case] main.case-study .results-band .rb .hl-value,
+body[data-page=case] main.case-study #impact .nova-results>div dd,
+body[data-page=case] main.case-study .stats strong {
+  order:-1;font:600 clamp(36px,4.2vw,54px)/1.05 var(--font);font-variant-numeric:tabular-nums;
+  letter-spacing:-.04em;margin:0;color:var(--tone);white-space:nowrap
+}
+body[data-page=case] main.case-study .results-band .rb p,
+body[data-page=case] main.case-study #impact .nova-results dt,
+body[data-page=case] main.case-study :is(.stats>div,.mi-job blockquote,.nova-tree p,.mi-row p,.prose .article-status,.tour-takeaway,.tour-voices blockquote,.tour-methods,.tour-research,.cmp figcaption) {
+  font:400 var(--secondary)/1.5 var(--text);margin:0;color:var(--ink-2)
+}
+body[data-page=case] main.case-study .results-band .rb .label {color:var(--tone);font-weight:500}
+body[data-page=case] main.case-study :is(.mi-job blockquote,.mi-row p,.cmp figcaption){margin-top:12px}
+body[data-page=case] main.case-study .prose .article-status{border-color:var(--tone);margin-top:var(--paragraph)}
+body[data-page=case] main.case-study :is(.tag,.nova-insight,.tour-voices blockquote,.tour-research,.tour-phones,.tour-takeaway,.mi-job,.consequences>div,.nova-tree,.hypo,.study-jobs blockquote,.article-table thead,.wo-table thead th) {background:var(--wash)}
+body[data-page=case] main.case-study :is(.tag,.wo-table thead th,.article-table thead th,.mi-job .mi-icon){color:var(--tone)}
+body[data-page=case] main.case-study :is(.nova-insight,.mi-job,.consequences>div,.study-jobs blockquote,.hypo,.tour-takeaway,.tour-research,.nova-tree) {
+  padding:var(--inset);border:0;border-radius:var(--r-md)
+}
+body[data-page=case] main.case-study :is(.nova-insight,.consequences,.wo-audit,.wo-gallery,.mi-context,.tour-takeaway,.tour-research,.tour-voices) {margin-top:var(--heading-gap)}
+body[data-page=case] main.case-study .tour-voices blockquote {margin:0}
+body[data-page=case] main.case-study .nova-insight h3+p{margin-top:12px}
+body[data-page=case] main.case-study :is(.consequences>div+div,.mi-job+.mi-job,.tour-voices>div:nth-child(even) blockquote){background:var(--bg-soft)}
+body[data-page=case] main.case-study .study-body .chain li {border:0;border-radius:var(--r-sm);background:var(--wash)}
+body[data-page=case] main.case-study .study-body .chain li:last-child {background:var(--tint);color:var(--tone)}
+body[data-page=case] main.case-study .study-body .chain li+li::before {color:var(--tone);font-size:18px;line-height:20px;top:-24px}
+body[data-page=case] main.case-study .ph {border:1.5px dashed var(--dash);border-radius:var(--r-md);background:color-mix(in srgb,var(--wash) 50%,white);margin-top:var(--heading-gap)}
+body[data-page=case] main.case-study .cmp .ph {margin-top:0}
+body[data-page=case] main.case-study .cmp b {display:block;margin-bottom:4px;color:var(--tone)}
+body[data-page=case] main.case-study .article-table-wrap{border:1px solid var(--line);border-radius:var(--r-md);overflow:auto}
+body[data-page=case] main.case-study :is(.article-table,.wo-table){font:400 var(--secondary)/1.48 var(--text)}
+body[data-page=case] main.case-study .article-table :is(td,th){border-bottom:1px solid var(--line);padding:16px;text-align:left}
+body[data-page=case] main.case-study .article-table tbody tr:last-child>*{border-bottom:0}
+body[data-page=case] main.case-study .article-table:has(th:nth-child(4)){min-width:720px}
+body[data-page=case] main.case-study .article-table:has(th:nth-child(3)):not(:has(th:nth-child(4))){min-width:600px}
+body[data-page=case] main.case-study .study-body ol.tour-flow li {border-color:var(--tint);background:var(--wash);color:var(--ink)}
+body[data-page=case] main.case-study .study-body ol.tour-flow li:last-child {background:var(--tint);color:var(--tone)}
+@media(max-width:1024px){
+  body[data-page=case] main.case-study :is(.case-layout,.nova-layout) .case-nav {margin:0 calc(-1 * var(--gutter)) var(--group-gap);padding:0 var(--gutter);border-bottom:1px solid var(--line)}
+  body[data-page=case] main.case-study .case-nav ul {gap:12px;justify-content:space-between}
+  body[data-page=case] main.case-study .case-nav a {font-size:clamp(11px,3.35vw,15px);padding:14px 0}
+}
+@media(max-width:720px){
+  body[data-page=case] main.case-study .meta-table {gap:4px}
+  body[data-page=case] main.case-study .meta-table dd:not(:last-child){margin-bottom:12px}
+  body[data-page=case] main.case-study .results-band {grid-template-columns:1fr}
+  body[data-page=case] main.case-study .article-table :is(td,th){padding:12px}
+  body[data-page=case] main.case-study :is(.stats,.cmp) {gap:var(--grid-gap)}
+}
+/* Сохраняем единый размер текста в авторских блоках и узких таблицах. */
+body[data-page=case] main.case-study .nova-body h3.nova-subhead{font-weight:600}
+body[data-page=case] main.case-study #user-flow p.flow-question{font-size:var(--reading);margin:var(--group-gap) 0 var(--heading-gap)}
+body[data-page=case] main.case-study .stats {
+  display:grid;grid-template-columns:minmax(max-content,1fr) repeat(2,minmax(0,1fr));gap:var(--grid-gap)
+}
+body[data-page=case] main.case-study .wo-steps li::before{background:var(--tone);box-shadow:0 0 0 4px var(--tint)}
+body[data-page=case] main.case-study .wo-steps li:not(:last-child)::after{background:var(--tone)}
+body[data-page=case] main.case-study .mi-map .mi-question,
+body[data-page=case] main.case-study .mi-process>div:first-child{background:var(--tint);color:var(--tone)}
+body[data-page=case] main.case-study .mi-map .mi-wires path {stroke:var(--tone)}
+body[data-page=case] main.case-study .mi-map .mi-wires text {fill:var(--tone)}
+body[data-page=case] main.case-study :is(.tour-methods dt,.tour-voices strong){
+  font:600 clamp(21px,2vw,26px)/1.2 var(--font);letter-spacing:-.025em
+}
+body[data-page=case] main.case-study .article-table :is(td,th){overflow-wrap:normal}
+body[data-page=case] main.case-study .article-table {table-layout:auto}
+body[data-project=bakery] main.case-study .article-table tr>:first-child{width:65%}
+@media(max-width:720px){
+  body[data-page=case] main.case-study .stats {grid-template-columns:1fr}
+  body[data-project=bakery] main.case-study .article-table tr>:first-child{width:auto}
+  body[data-project=bakery] main.case-study .article-table tr>:last-child{width:1%;white-space:nowrap}
+  body[data-project=bakery] main.case-study .article-table :is(th,td) {padding:12px clamp(8px,3vw,12px);font-size:clamp(14px,4vw,16px)}
+}
+/* При изменении ширины окна линии остаются в пределах схемы до перерисовки. */
+body[data-project=mif] .mi-map .mi-wires {overflow:hidden}
+body[data-project=mif] :is(.nova-body,.nova-section,.consequences,.consequences>div,.mi-intents,.mi-job) {min-width:0}
+
+/* v158. Вступления используют оригинальные компоненты v156. */
+body[data-page=case] main.case-study .intro-cover{max-width:980px;margin:var(--group-gap) auto 0}
+body[data-page=case] main.case-study .tour-opening-meta{margin-bottom:var(--group-gap)}
+body[data-page=case] main.case-study .cmp-text>div{padding:var(--inset);background:var(--bg-soft);border-radius:var(--r-md)}
+body[data-page=case] main.case-study .cmp-text>div+div{background:var(--wash)}
+body[data-page=case] main.case-study .cmp-text p{margin:var(--space-8) 0 0}
+@media(max-width:720px){body[data-page=case] main.case-study .cmp-text{grid-template-columns:1fr}}

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Умный дом — концепт</title>
+<style>
+:root{
+  --cream:#fffdf8; --chip:rgba(74,53,42,.36); --btn:rgba(41,30,25,.28); --acc:#eb8c60; --brown:#614d41;
+  --out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#2a1f19;font-family:'Onest',system-ui,sans-serif;color:#fff}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+img,svg{display:block;max-width:none}
+.stage{width:390px;height:840px;flex:none}
+.phone{position:relative;width:390px;height:840px;border-radius:40px;overflow:hidden;isolation:isolate;box-shadow:0 0 0 2px #4a382d,0 0 0 9px #120d0a,0 40px 90px rgba(0,0,0,.55)}
+
+/* фон */
+.bgimg{position:absolute;inset:0;background:url(assets/bg.jpg) center/cover}
+.bgtint{position:absolute;inset:0;background:radial-gradient(50% 50% at 50% 50%,rgba(233,189,139,.18),rgba(233,189,139,0)),linear-gradient(180deg,rgba(91,66,51,.5),rgba(152,112,82,.5) 45%,rgba(134,85,64,.5) 75%,rgba(61,43,36,.5))}
+
+.status{position:absolute;inset:0 0 auto;height:54px;padding:8px 32px 0 48px;display:flex;align-items:center;justify-content:space-between;z-index:40;pointer-events:none}
+.status p{font-weight:600;font-size:17px;line-height:20px}
+.status i{position:absolute;left:133px;top:12px;width:124px;height:36px;border-radius:18px;background:#000}
+.status svg{width:72px;height:13px}
+
+.scr{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .45s ease,transform .6s var(--out),visibility 0s linear .45s}
+.scr.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .7s var(--out);z-index:2}
+.rise{opacity:0;translate:0 20px}
+.play .rise{opacity:1;translate:0 0;transition:opacity .55s ease var(--t,0s),translate .9s var(--out) var(--t,0s)}
+.pop{opacity:0;scale:.85}
+.play .pop{opacity:1;scale:1;transition:opacity .45s ease var(--t,0s),scale .8s var(--spring) var(--t,0s)}
+
+.cb{position:relative;width:48px;height:48px;display:grid;place-items:center;flex:none}
+.cb>span{width:40px;height:40px;border-radius:99px;background:var(--btn);display:grid;place-items:center;transition:transform .3s var(--spring),background .3s}
+.cb:active>span{transform:scale(.88)}
+.cb:hover>span{background:rgba(41,30,25,.42)}
+.cb svg{width:20px;height:20px}
+.cb.light>span{background:var(--cream)}
+.cb.bell.ring svg{animation:ring .8s ease}
+@keyframes ring{20%{transform:rotate(16deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.cb .dot{position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:4px;background:var(--acc);border:1.5px solid #7a5a47}
+
+.chips{position:relative;display:flex;gap:8px;overflow:hidden;flex:1;min-width:0}
+.chips::after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;pointer-events:none}
+.chip{position:relative;z-index:1;flex:none;width:94px;height:48px;display:grid;place-items:center;font-weight:500;font-size:11px;line-height:14px;color:#fff;transition:color .35s}
+.chip::before{content:"";position:absolute;left:0;right:0;top:4px;bottom:4px;border-radius:99px;background:var(--chip);z-index:-2}
+.chip.on{color:var(--brown)}
+.chip::before{transition:opacity .35s}.chip.on::before{opacity:0}
+.chips .pill{position:absolute;top:4px;height:40px;width:94px;border-radius:99px;background:var(--cream);z-index:0;transition:left .5s var(--out)}
+.chip span{position:relative;z-index:1}
+
+/* навигация */
+.nav{position:absolute;left:16px;bottom:16px;width:358px;height:60px;border-radius:28px;background:rgba(255,243,221,.14);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;gap:44px;z-index:30;transition:background .5s}
+.home-on .nav{background:rgba(255,243,221,.4)}
+.nav button{position:relative;z-index:1;width:48px;height:48px;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.nav button:active{transform:scale(.88)}
+.nav svg{width:24px;height:24px}
+.nav svg path{transition:stroke .4s}
+.nav .on svg path{stroke:var(--sel,#fff)}
+.nav .np{position:absolute;top:10px;width:48px;height:40px;border-radius:49px;background:var(--npbg,rgba(255,253,248,.25));transition:left .55s var(--out),background .4s}
+.shade{position:absolute;left:-14px;top:764px;width:440px;height:137px;background:rgba(0,0,0,.6);filter:blur(6px);box-shadow:0 8px 96px rgba(0,0,0,.25);z-index:20;opacity:0;transition:opacity .5s;pointer-events:none}
+.home-on .shade{opacity:1}
+
+/* тумблер */
+.tg{width:36px;height:24px;border-radius:12px;background:rgba(255,255,255,.28);position:relative;flex:none;transition:background .35s}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:var(--cream);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .45s var(--spring)}
+.tg.on{background:var(--acc)}
+.tg.on::after{transform:translateX(12px)}
+.tg.dark{background:#e6ddd3}.tg.dark.on{background:var(--acc)}
+.tg.v{transform:rotate(-90deg)}
+.tg.v90{transform:rotate(90deg)}
+
+/* ---------- Мой дом ---------- */
+.top{position:absolute;left:16px;top:62px;width:358px;display:flex;justify-content:space-between;align-items:center}
+.top .r{display:flex;gap:8px;align-items:center}
+.av{width:40px;height:40px;border-radius:18px;overflow:hidden;transition:transform .3s var(--spring)}
+.av:hover{transform:rotate(-6deg) scale(1.06)}
+.av img{width:100%;height:100%;object-fit:cover}
+.hi{position:absolute;left:16px;top:122px;width:358px;height:64px;display:flex;justify-content:space-between;align-items:center}
+.hi h1{font-weight:400;font-size:24px;line-height:31px;white-space:nowrap}
+.hi p{margin-top:4px;font-size:12px;line-height:16px;color:#e9dac7}
+.rooms{position:absolute;left:16px;top:198px;width:374px;display:flex;gap:6px;align-items:center}
+.rooms .cb.light svg path{stroke:#000}
+.music{position:absolute;left:16px;top:267px;width:358px;height:112px;padding:14px;border-radius:24px;background:rgba(48,44,36,.55);backdrop-filter:blur(10px);display:flex;gap:12px;align-items:center}
+.cover{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;flex:none}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform 8s linear}
+.playing .cover img{transform:scale(1.18)}
+.minfo{width:234px;height:84px;display:flex;flex-direction:column;gap:6px}
+.minfo b{display:block;font-weight:400;font-size:12px;line-height:16px;height:16px;overflow:hidden}
+.minfo b span{display:block;transition:transform .45s var(--out),opacity .3s}
+.minfo small{display:block;margin-top:4px;font-weight:500;font-size:10px;line-height:14px;color:#d2c4b5}
+.prog{display:flex;gap:8px;align-items:center}
+.prog .tr{position:relative;width:211px;height:2px;border-radius:1px;background:#857666;cursor:pointer}
+.prog .tr i{position:absolute;left:0;top:0;height:2px;border-radius:1px;background:#f6e9d7;width:53%}
+.prog .tr i::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:4px;background:#f6e9d7;transform:scale(0);transition:transform .3s var(--spring)}
+.music:hover .prog .tr i::after{transform:scale(1)}
+.prog span{font-size:8px;line-height:16px;color:#f2e4d2;font-variant-numeric:tabular-nums;width:16px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:44px;height:24px}
+.ctl .mid{display:flex;align-items:center;gap:18px}
+.ctl button{display:grid;place-items:center;transition:transform .25s var(--spring)}
+.ctl button:active{transform:scale(.82)}
+.ctl svg{width:20px;height:20px}
+.ctl .pp svg{width:30px;height:30px}
+.heart.on svg path{fill:#eb8c60;stroke:#eb8c60}
+.heart.on{animation:beat .5s var(--spring)}
+@keyframes beat{40%{transform:scale(1.35)}}
+.spot{position:absolute;right:14px;top:14px;width:20px;height:20px}
+
+.grid{position:absolute;left:16px;top:400px;width:358px;display:grid;grid-template-columns:175px 175px;gap:8px}
+.card{position:relative;height:215px;border-radius:24px;overflow:hidden;text-align:left;transition:transform .35s var(--spring),filter .4s}
+.card:active{transform:scale(.97)}
+.grad{background:linear-gradient(238.7deg,#402e24 12%,#614129 48.6%,#87654f 69.2%,#515e4d 85.8%,#407b70 105.5%)}
+.card .lbl{position:absolute;left:14px;top:163px}
+.card .lbl b{display:block;font-weight:500;font-size:16px;line-height:16px}
+.card .lbl small{display:block;margin-top:4px;font-size:10px;line-height:14px;color:#e0e5d9;font-variant-numeric:tabular-nums}
+.c-light .lamp{position:absolute;left:39px;top:14px;width:97px;height:83px;display:flex;align-items:flex-end;justify-content:center}
+.c-light .lamp img{width:120px;transform-origin:50% -30px;animation:swing 5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.c-light .warm{position:absolute;left:27px;top:66px;width:120px;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,176,.9),rgba(255,190,120,.35) 55%,transparent);filter:blur(4px);transition:opacity .6s}
+.c-light.off .warm{opacity:0}
+.c-light.off{filter:saturate(.6) brightness(.78)}
+.c-light .tgw{position:absolute;left:131px;bottom:20px}
+.c-alarm{background:var(--cream);color:#554537;padding:14px}
+.c-alarm h3{font-weight:500;font-size:16px;line-height:16px}
+.c-alarm .t{margin-top:27px;font-weight:600;font-size:26px;line-height:31px;font-variant-numeric:tabular-nums}
+.c-alarm .s{font-size:14px;line-height:14px;color:#7c6a5c;margin-top:2px}
+.st{position:absolute;left:14px;right:14px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:14px;color:#7c6a5c}
+.c-alarm.off .t{opacity:.35}
+.c-wifi{background:#fee3d2;color:#000;padding:14px}
+.c-wifi .ic{width:32px;height:32px;border-radius:15px;background:#dfc0ac;display:grid;place-items:center}
+.c-wifi .ic svg{width:24px;height:24px}
+.c-wifi .ic svg path{stroke-dasharray:30;stroke-dashoffset:0}
+.c-wifi.off .ic svg path{opacity:.35}
+.play .c-wifi .ic svg path{animation:wave 2.4s ease-in-out 1s infinite}
+@keyframes wave{0%{stroke-dashoffset:30}40%,100%{stroke-dashoffset:0}}
+.c-wifi h3{margin-top:34px;font-weight:500;font-size:20px;line-height:16px}
+.c-wifi p{margin-top:6px;font-size:14px;line-height:14px}
+.c-clim .gauge{position:absolute;left:14px;top:14px;width:68px;height:68px}
+.c-clim .gauge svg{position:absolute;inset:-14px;width:96px;height:96px;transform:rotate(-90deg)}
+.c-clim .gauge .arc{stroke-dasharray:1;stroke-dashoffset:1}
+.play .c-clim .gauge .arc{stroke-dashoffset:.35;transition:stroke-dashoffset 1.4s var(--out) .8s}
+.c-clim .gauge b{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:28px;background:var(--cream);color:#66503f;display:grid;place-items:center;font-weight:400;font-size:14px;box-shadow:0 6px 14px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.c-clim .tgw{position:absolute;left:131px;top:20px}
+.c-clim .lbl b{font-size:20px}
+.c-clim .lbl small{font-size:14px;line-height:14px;color:#e2d3be;margin-top:6px}
+
+/* ---------- Свет (по макету) ---------- */
+.ltop{position:absolute;left:16px;top:54px;width:374px;display:flex;gap:18px;align-items:center}
+.ltop .chips{gap:6px}
+.ttl{position:absolute;left:16px;width:357px;top:118px;height:32px;text-align:center;font-weight:400;font-size:24px;line-height:31px}
+.lampw{position:absolute;inset:0;pointer-events:none}
+.play .lampw{animation:drop 1.2s var(--spring) .1s both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.lglow{position:absolute;left:88.5px;top:321px;width:212px;height:119px;transition:opacity .4s ease}
+.cable{position:absolute;left:194px;top:43px;width:1.6px;height:272px;background:#151515}
+.shadeclip{position:absolute;left:26.5px;top:313px;width:336px;height:82px;overflow:hidden;pointer-events:auto;cursor:pointer}
+.shadeclip img{position:absolute;left:0;top:-143px;width:336px;height:224px}
+.lamp-off .lglow{opacity:0!important}
+.dial{position:absolute;left:16px;top:467px;width:357px;height:205px;overflow:visible}
+.dial svg{position:absolute;left:0;top:0;width:357px;height:205px;overflow:visible}
+.dial .knob{cursor:grab}
+.dial .knob:active{cursor:grabbing}
+.dial .num{position:absolute;left:79px;top:90px;width:200px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.dial .num b{display:block;font-weight:600;font-size:38px;line-height:46px;letter-spacing:-.38px;text-box:trim-both cap alphabetic;font-variant-numeric:tabular-nums}
+.dial .num small{display:block;height:20px;font-size:14px;line-height:20px;color:#e9d9c7}
+.colors{position:absolute;left:51px;top:663px;width:288px;height:72px;display:flex;gap:16px;align-items:center;justify-content:center}
+.colors button{position:relative;width:20px;height:48px;display:grid;place-items:center;transition:width .4s var(--out)}
+.colors button i{width:16px;height:16px;border-radius:8px;background:var(--c)}
+.colors button.on{width:36px}
+.colors .cp{position:absolute;top:12px;height:48px;width:36px;border-radius:18px;background:rgba(255,255,255,.24);transition:left .45s var(--out)}
+
+/* ---------- Температура (по макету) ---------- */
+.ttop{position:absolute;left:16px;top:70px;width:374px;display:flex;gap:6px;align-items:center}
+.ttop .chips{gap:8px}
+.tttl{position:absolute;left:0;right:0;top:150px;height:32px;text-align:center;font-weight:400;font-size:24px;line-height:32px}
+.thermo{position:absolute;left:51px;top:214px;width:288px;height:257px}
+.thermo>svg,.thermo>img{position:absolute;overflow:visible}
+.thermo .lb{position:absolute;width:48px;margin-left:-24px;font-size:12px;line-height:16px;color:#f2e4d2;text-align:center}
+.thermo .lb.w56{width:56px;margin-left:-28px}
+.thermo .lb small{display:block;font-weight:500;font-size:10px;line-height:14px}
+.thermo .cel{position:absolute;left:84px;top:120px;width:120px;height:20px;text-align:center;font-size:14px;line-height:20px;color:#6e6e6e}
+.thermo .deg{position:absolute;left:76px;top:146px;width:136px;height:46px;text-align:center;font-weight:600;font-size:38px;line-height:46px;letter-spacing:-.38px;color:#6c5847;font-variant-numeric:tabular-nums}
+.thermo .deg span{display:inline-block}
+.thermo .deg span.up{animation:dup .45s var(--out)}.thermo .deg span.dn{animation:ddn .45s var(--out)}
+@keyframes dup{from{transform:translateY(12px);opacity:0}}@keyframes ddn{from{transform:translateY(-12px);opacity:0}}
+.thermo .carc{transition:d .5s var(--out)}
+.thermo #kSet{transition:transform .5s var(--out);cursor:grab}
+.thermo .nub{transform-origin:85px 85px;transition:transform .5s var(--out)}
+.pm{position:absolute;left:51px;top:476px;width:288px;height:64px;display:flex;gap:48px;align-items:center;justify-content:center}
+.pm button{width:48px;height:48px;display:grid;place-items:center}
+.pm button span{width:40px;height:40px;border-radius:14px;background:var(--cream);display:grid;place-items:center;transition:transform .25s var(--spring)}
+.pm button:active span{transform:scale(.86)}
+.pm svg{width:20px;height:20px}
+.sched{position:absolute;left:16px;top:634px;width:288px;padding:4px 0 0 4px}
+.sched h4{height:16px;font-weight:400;font-size:16px;line-height:16px;color:#f1e4d3}
+.sched .row{margin-top:8px;width:280px;display:flex;gap:12px;align-items:center}
+.sched .row button{flex:1;height:48px;border-radius:18px;background:rgba(47,35,28,.36);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;transition:transform .25s var(--spring)}
+.sched .row button:active{transform:scale(.95)}
+.sched .row span{width:24px;text-align:center;font-size:12px;line-height:16px;color:#e8d9c7}
+.temp-on .nav{gap:40px}
+
+.toast{position:absolute;left:50%;top:60px;z-index:50;transform:translate(-50%,-14px);opacity:0;padding:10px 16px;border-radius:20px;background:var(--cream);color:var(--brown);font-weight:500;font-size:13px;white-space:nowrap;pointer-events:none;transition:opacity .3s,transform .5s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hb{position:absolute;left:118px;bottom:8px;width:154px;height:5px;border-radius:7px;background:#fff;opacity:.85;z-index:45;pointer-events:none}
+.cap{position:fixed;left:32px;bottom:32px;max-width:230px;font-size:13px;line-height:18px;color:#bfa996}
+.cap b{display:block;margin-bottom:4px;font-weight:600;color:#fff}
+@media (max-width:760px){.cap{display:none}.phone{border-radius:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+<link rel="stylesheet" href="../../assets/fonts/local.css">
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="phone home-on" id="phone">
+  <div class="bgimg" id="bgimg"></div>
+  <div class="bgtint"></div>
+  <div class="status"><p>9:41</p><svg viewBox="0 0 72 13" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M33 3.5a9 9 0 0 1 11.5 0l-1.3 1.4a7 7 0 0 0-8.9 0L33 3.5Zm2.4 2.6a5.4 5.4 0 0 1 6.7 0l-1.3 1.4a3.4 3.4 0 0 0-4.1 0l-1.3-1.4Zm2.5 2.7a1.6 1.6 0 0 1 1.7 0L38.8 10l-.9-1.2Z"/><rect x="48.5" y="1" width="20" height="11" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="50.5" y="3" width="16" height="7" rx="1.8"/><rect x="69.6" y="4.5" width="1.4" height="4" rx=".7" fill-opacity=".5"/></svg><i></i></div>
+
+  <!-- Мой дом -->
+  <section class="scr" id="home" aria-label="Мой дом">
+    <div class="top">
+      <button class="cb rise" style="--t:.05s" aria-label="Меню"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M2.5 10h15M2.5 5h15M2.5 15h10"/></svg></span></button>
+      <div class="r">
+        <button class="cb bell rise" style="--t:.1s" id="bell" aria-label="Уведомления"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:50% 10%"><path d="M4.17 15V7.5a5.83 5.83 0 0 1 11.66 0V15M2.5 15h15M8.33 18.33h3.34"/></svg></span><i class="dot"></i></button>
+        <span class="av pop" style="--t:.15s"><img src="assets/avatar.jpg" alt="Роберт"></span>
+      </div>
+    </div>
+    <div class="hi">
+      <div><h1 class="rise" style="--t:.12s">Привет, Роберт</h1><p class="rise" style="--t:.18s">Добро пожаловать домой</p></div>
+      <button class="cb rise" style="--t:.2s" aria-label="Поиск"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17.5 17.5l-3.63-3.63"/><circle cx="9.17" cy="9.17" r="6.67"/></svg></span></button>
+    </div>
+    <div class="rooms rise" style="--t:.25s">
+      <button class="cb light" id="addRoom" aria-label="Добавить комнату"><span><svg viewBox="0 0 20 20" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 4.17v11.66M4.17 10h11.66" stroke="#000"/></svg></span></button>
+      <div class="chips" data-chips><span class="pill"></span><button class="chip on"><span>Гостиная</span></button><button class="chip"><span>Кухня</span></button><button class="chip"><span>Спальня</span></button><button class="chip"><span>Кабинет</span></button></div>
+    </div>
+    <div class="music rise" style="--t:.32s" id="music">
+      <div class="cover"><img src="assets/cover.jpg" alt=""></div>
+      <div class="minfo">
+        <div><b><span id="mt">Люди как люди</span></b><small id="ms">Тихий режим</small></div>
+        <div class="prog"><div class="tr" id="mtr"><i id="mbar"></i></div><span id="mtime">1:24</span></div>
+        <div class="ctl">
+          <button aria-label="Повтор" id="rep"><svg viewBox="0 0 20 20" fill="none" stroke="#D2C4B5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.9 4.2l3.8 3.85-3.8 3.9M16.7 8.05H7.1a3.9 3.9 0 0 0 0 7.8"/></svg></button>
+          <div class="mid">
+            <button aria-label="Назад" data-skip="-1"><svg viewBox="0 0 20 20" fill="none" stroke="#DEDEDE" stroke-linecap="round" stroke-linejoin="round"><path d="M4.17 15.83V4.17M15.83 16.67L7.5 10l8.33-6.67v13.34Z"/></svg></button>
+            <button class="pp" id="pp" aria-label="Пауза"><svg viewBox="0 0 30 30" fill="#fff" id="ppi"><rect x="7.5" y="5" width="5" height="20"/><rect x="17.5" y="5" width="5" height="20"/></svg></button>
+            <button aria-label="Вперёд" data-skip="1"><svg viewBox="0 0 20 20" fill="none" stroke="#DEDEDE" stroke-linecap="round" stroke-linejoin="round"><path d="M15.83 4.17v11.66M4.17 3.33L12.5 10l-8.33 6.67V3.33Z"/></svg></button>
+          </div>
+          <button class="heart" id="heart" aria-label="Нравится"><svg viewBox="0 0 20 20" fill="none" stroke="#D2C4B5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.94 10.54L10 17.5L3.06 10.54C2.6 10.09 2.24 9.54 2 8.94C1.76 8.35 1.65 7.7 1.66 7.06C1.68 6.41 1.83 5.77 2.1 5.19C2.37 4.6 2.76 4.08 3.24 3.65C3.72 3.23 4.28 2.91 4.89 2.71C5.5 2.52 6.14 2.45 6.78 2.52C7.41 2.59 8.03 2.79 8.58 3.11C9.14 3.43 9.62 3.87 10 4.38C10.39 3.87 10.87 3.44 11.42 3.12C11.98 2.81 12.59 2.61 13.22 2.54C13.86 2.47 14.5 2.54 15.1 2.74C15.71 2.93 16.27 3.25 16.75 3.68C17.23 4.1 17.62 4.62 17.89 5.21C18.16 5.79 18.31 6.42 18.33 7.07C18.34 7.71 18.23 8.35 17.99 8.95C17.76 9.55 17.4 10.09 16.94 10.54"/></svg></button>
+        </div>
+      </div>
+      <svg class="spot" viewBox="0 0 20 20" fill="#fff"><path d="M10 1.67a8.33 8.33 0 1 0 0 16.66 8.33 8.33 0 0 0 0-16.66Zm4.06 12a.72.72 0 0 1-.99.28 8.6 8.6 0 0 0-6.89-.69.72.72 0 1 1-.45-1.38 10.04 10.04 0 0 1 8.05.81c.35.2.48.64.28.98Zm1-2.53a.73.73 0 0 1-.98.31 11.46 11.46 0 0 0-8.41-.84.72.72 0 1 1-.4-1.39 12.9 12.9 0 0 1 9.48.95c.35.18.49.62.31.97Zm.36-2.1c-.11 0-.22-.03-.32-.08a14 14 0 0 0-9.9-1 .72.72 0 0 1-.37-1.4 15.43 15.43 0 0 1 10.92 1.1.72.72 0 0 1-.33 1.38Z"/></svg>
+    </div>
+    <div class="grid">
+      <div class="card grad c-light pop" style="--t:.42s" id="cLight" role="button" tabindex="0" aria-label="Умный свет">
+        <span class="warm"></span>
+        <span class="lamp"><img src="assets/lamp.png" alt=""></span>
+        <span class="lbl"><b>Умный свет</b><small id="cBr">Яркость 64%</small></span>
+        <span class="tgw tg v90 on" id="tLight"></span>
+      </div>
+      <div class="card c-alarm pop" style="--t:.5s" id="cAlarm">
+        <h3>Будильник</h3><p class="t" id="aT">07:00</p><p class="s">По будням</p>
+        <div class="st"><span id="aS">Вкл.</span><span class="tg dark on" id="tAlarm"></span></div>
+      </div>
+      <div class="card c-wifi pop" style="--t:.58s" id="cWifi">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7C6A5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.99 12.55a10.97 10.97 0 0 1 14.08 0M1.41 9a16 16 0 0 1 21.16 0M8.52 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></span>
+        <h3>WI–FI</h3><p>W6789432Y</p>
+        <div class="st"><span id="wS">Вкл.</span><span class="tg dark on" id="tWifi"></span></div>
+      </div>
+      <div class="card grad c-clim pop" style="--t:.66s" id="cClim" role="button" tabindex="0" aria-label="Климат">
+        <span class="gauge"><svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.18)" stroke-width="2"/><circle class="arc" cx="48" cy="48" r="40" pathLength="1" stroke="#eb8c60" stroke-width="3" stroke-linecap="round"/></svg><b id="cT">24°С</b></span>
+        <span class="tgw tg v on" id="tClim"></span>
+        <span class="lbl"><b>Дома</b><small>Обогрев включён</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Свет -->
+  <section class="scr" id="light" aria-label="Умный свет">
+    <div class="lampw">
+      <svg class="lglow" viewBox="0 0 212 119" fill="none"><g opacity=".55" filter="url(#lgf)"><ellipse cx="106" cy="59.5" rx="82" ry="35.5" fill="#FFE9B4"/></g><defs><filter id="lgf" x="0" y="0" width="212" height="119" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter></defs></svg>
+      <span class="cable"></span>
+      <span class="shadeclip" id="shade"><img src="assets/lamp-full.png" alt="Подвесной светильник"></span>
+    </div>
+    <div class="ltop rise" style="--t:.05s">
+      <button class="cb" data-go="home" aria-label="Назад"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.16 10L15.83 10M10 4.16L4.16 10L10 15.83"/></svg></span></button>
+      <div class="chips" data-chips id="lamps"><span class="pill"></span><button class="chip"><span>Лампа 1</span></button><button class="chip on"><span>Лампа 2</span></button><button class="chip"><span>Лампа 3</span></button><button class="chip"><span>Лампа 2</span></button></div>
+    </div>
+    <h2 class="ttl rise" style="--t:.1s">Умный свет</h2>
+    <div class="dial rise" style="--t:.25s" id="dial">
+      <svg viewBox="0 0 357 205" fill="none">
+        <path id="arcHit" stroke="transparent" stroke-width="22" stroke-linecap="round"/>
+        <defs><linearGradient id="aon" x1="9" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#a95f37"/><stop offset=".1" stop-color="#d47e4b"/><stop offset=".45" stop-color="#e28e56"/><stop offset="1" stop-color="#e29864"/></linearGradient><linearGradient id="aoff" x1="240" y1="0" x2="352" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#93593a"/><stop offset=".8" stop-color="#9c5d37"/><stop offset="1" stop-color="#8a4f2e"/></linearGradient></defs>
+        <path id="arcOff" stroke="url(#aoff)" stroke-width="5" stroke-linecap="round"/>
+        <path id="arcOn" stroke="url(#aon)" stroke-width="5" stroke-linecap="round"/>
+        <circle class="knob" id="knob" r="13.1" fill="#DB915F"/>
+      </svg>
+      <div class="num"><b id="brN">64%</b><small>Яркость</small></div>
+    </div>
+    <div class="colors rise" style="--t:.35s" id="colors">
+      <span class="cp"></span>
+      <button style="--c:#FFFDF8" aria-label="Белый"><i></i></button>
+      <button style="--c:#C9FFF6" aria-label="Мятный"><i></i></button>
+      <button style="--c:#FFEDAD" class="on" aria-label="Тёплый"><i></i></button>
+      <button style="--c:#FF9CAF" aria-label="Розовый"><i></i></button>
+      <button style="--c:#B996FF" aria-label="Фиолетовый"><i></i></button>
+    </div>
+  </section>
+
+  <!-- Температура -->
+  <section class="scr" id="temp" aria-label="Температура">
+    <div class="ttop rise" style="--t:.05s">
+      <button class="cb" data-go="home" aria-label="Назад"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.16 10L15.83 10M10 4.16L4.16 10L10 15.83"/></svg></span></button>
+      <div class="chips" data-chips id="trooms"><span class="pill"></span><button class="chip on" data-t="24"><span>Гостиная</span></button><button class="chip" data-t="21"><span>Спальня</span></button><button class="chip" data-t="23"><span>Кухня</span></button><button class="chip" data-t="22"><span>Кухня</span></button></div>
+    </div>
+    <h2 class="tttl rise" style="--t:.1s">Температура дома</h2>
+    <div class="thermo pop" style="--t:.2s" id="thermo">
+      <svg style="left:15.3px;top:46.3px" width="256.4" height="248.4" viewBox="0 0 256.4 248.4" fill="none"><g filter="url(#tsh)"><ellipse cx="128.2" cy="124.2" rx="82.5" ry="78.5" fill="#000" fill-opacity=".6"/></g><defs><filter id="tsh" x="0" y="0" width="256.4" height="248.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="22.85"/></filter></defs></svg>
+      <span class="lb w56" style="left:139px;top:14px">20°С</span>
+      <span class="lb" style="left:33px;top:52px">15°С<small>Сейчас</small></span>
+      <span class="lb" style="left:16px;top:130px">10°С</span>
+      <span class="lb" style="left:248px;top:59px">25°С</span>
+      <span class="lb" style="left:266px;top:130px">30°С</span>
+      <svg style="left:38px;top:53px" width="206" height="185" viewBox="0 0 206 185" fill="none"><g filter="url(#trf)"><path d="M43.72 174C29.29 161.79 18.95 145.44 14.1 127.15C9.24 108.87 10.1 89.53 16.57 71.75C23.03 53.97 34.79 38.61 50.25 27.74C65.7 16.88 84.12 11.03 103 11C121.87 11.03 140.29 16.88 155.74 27.74C171.2 38.61 182.96 53.97 189.42 71.75C195.89 89.53 196.75 108.87 191.89 127.15C187.04 145.44 176.7 161.79 162.27 174" stroke-width="18" stroke-linecap="round" stroke="url(#trg)"/></g><defs><filter id="trf" x="0" y="0" width="206" height="185" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="trg" x1="11" y1="11" x2="172.81" y2="193.65" gradientUnits="userSpaceOnUse"><stop stop-color="#5D4035"/><stop offset=".38" stop-color="#573B32"/><stop offset=".67" stop-color="#684B40"/><stop offset="1" stop-color="#54382F"/></linearGradient></defs></svg>
+      <svg style="left:56px;top:71px" width="170" height="170" viewBox="0 0 170 170" fill="none"><defs><radialGradient id="tfr" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(54.76 32.92) scale(157.92)"><stop stop-color="#F3EEEE"/><stop offset=".67" stop-color="#F1EBED"/><stop offset="1" stop-color="#E5DDE0"/></radialGradient><linearGradient id="tfl" x1="1" y1="1" x2="169" y2="169" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".45" stop-color="#fff" stop-opacity=".58"/><stop offset=".79" stop-color="#DBD0D1" stop-opacity=".56"/><stop offset="1" stop-color="#FFFDFC" stop-opacity=".8"/></linearGradient></defs><circle cx="85" cy="85" r="84" fill="url(#tfr)" stroke-width="2" stroke="url(#tfl)"/><g id="nub" class="nub"><path d="M124 11.5C128 13.5 131.5 16.5 134.24 18.84C138 16 142.5 11.5 146 14C150.9 17.79 144.88 24.67 146 28.24C143 25 138 21 131 19.5Z" fill="url(#tfr)"/><path d="M129.78 15.72C134.24 18.84 141.98 11.09 146 14C150.9 17.79 144.88 24.67 146 28.24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke="url(#tfl)"/></g></svg>
+      <svg style="left:0;top:0" width="288" height="257" viewBox="0 0 288 257" fill="none">
+        <defs><linearGradient id="tcg" x1="68.38" y1="0" x2="209.2" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8BF3D2"/><stop offset=".23" stop-color="#95EFAB"/><stop offset=".51" stop-color="#F0ED43"/><stop offset=".77" stop-color="#FFC638"/><stop offset="1" stop-color="#FF9439"/></linearGradient></defs>
+        <path class="carc" id="carc" d="M70 72C117 40.01 160.5 39.01 209 71" stroke-width="6" stroke-linecap="round" stroke="url(#tcg)"/>
+        <g transform="translate(68.5 71.5)"><circle r="7.5" fill="#8CF3D4"/><circle r="4.5" fill="#67493E"/></g>
+        <g id="kSet" style="transform:translate(212.5px,71.5px)"><circle r="7.5" fill="#FF963A"/><circle r="4.5" fill="#67493E"/></g>
+      </svg>
+      <p class="cel">Цель</p>
+      <p class="deg"><span id="deg">24</span>°С</p>
+    </div>
+    <div class="pm rise" style="--t:.35s"><button id="minus" aria-label="Холоднее"><span><svg viewBox="0 0 20 20" fill="none" stroke="#3C3029" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.16 10H15.83"/></svg></span></button><button id="plus" aria-label="Теплее"><span><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.16V15.83M4.16 10H15.83"/></svg></span></button></div>
+    <div class="sched rise" style="--t:.45s">
+      <h4>Расписание обогрева</h4>
+      <div class="row"><button id="from">15:00</button><span>до</span><button id="to">22:00</button></div>
+    </div>
+  </section>
+
+  <div class="shade"></div>
+  <nav class="nav" id="nav">
+    <span class="np"></span>
+    <button class="on" data-go="home" aria-label="Дом"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9.71v9.34c0 1.08-.9 1.95-2 1.95h-4v-5a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v5H5c-1.1 0-2-.87-2-1.95V9.71c0-.63.31-1.22.84-1.58l7-4.78a2.07 2.07 0 0 1 2.31 0l7 4.78c.53.36.85.95.85 1.58Z"/></svg></button>
+    <button data-go="light" aria-label="Свет"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h1.11M12 2v1.11M20.88 12H22M4.88 4.88l.78.78M19.11 4.88l-.78.78M9.44 17.55h5.11M8.66 16.44a5.56 5.56 0 1 1 6.67 0 3.2 3.2 0 0 0-1.11 3.33 2.22 2.22 0 1 1-4.45 0 3.2 3.2 0 0 0-1.11-3.33Z"/></svg></button>
+    <button data-go="temp" aria-label="Температура"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h.01M10 14.52a4 4 0 1 0 4 0V4a2 2 0 0 0-4 0v10.52Z"/></svg></button>
+    <button id="setBtn" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none"><path d="M7.69 4.36L7.76 3.62H7.76L7.69 4.36ZM9.64 3.56L9.06 3.08V3.08L9.64 3.56ZM4.27 6.73L3.53 6.8V6.8L4.27 6.73ZM6.73 4.27L6.66 5.02H6.66L6.73 4.27ZM3.56 9.64L3.08 9.06H3.08L3.56 9.64ZM4.36 7.69L5.11 7.63V7.63L4.36 7.69ZM2.81 13.73L2.33 14.31H2.33L2.81 13.73ZM2.81 10.26L3.29 10.84H3.29L2.81 10.26ZM4.36 16.3L3.62 16.23V16.23L4.36 16.3ZM3.56 14.35L4.04 13.77H4.04L3.56 14.35ZM6.73 19.72L6.66 18.97H6.66L6.73 19.72ZM4.27 17.26L5.02 17.33V17.33L4.27 17.26ZM9.64 20.43L10.22 19.95L10.22 19.95L9.64 20.43ZM7.69 19.63L7.76 20.37H7.76L7.69 19.63ZM13.73 21.18L14.31 21.66V21.66L13.73 21.18ZM10.26 21.18L9.68 21.66V21.66L10.26 21.18ZM16.3 19.63L16.23 20.37V20.37L16.3 19.63ZM14.35 20.43L13.77 19.95V19.95L14.35 20.43ZM19.72 17.26L18.97 17.33V17.33L19.72 17.26ZM17.26 19.72L17.33 18.97V18.97L17.26 19.72ZM20.43 14.35L19.95 13.77V13.77L20.43 14.35ZM19.63 16.3L20.37 16.23V16.23L19.63 16.3ZM21.18 10.26L21.66 9.68H21.66L21.18 10.26ZM21.18 13.73L21.66 14.31V14.31L21.18 13.73ZM19.63 7.69L20.37 7.76V7.76L19.63 7.69ZM20.43 9.64L19.95 10.22L19.95 10.22L20.43 9.64ZM17.26 4.27L17.19 3.53L17.26 4.27ZM19.72 6.73L18.97 6.66V6.66L19.72 6.73ZM14.35 3.56L14.93 3.08V3.08L14.35 3.56ZM16.3 4.36L16.36 5.11V5.11L16.3 4.36ZM13.73 2.81L13.15 3.29V3.29L13.73 2.81ZM10.26 2.81L10.84 3.29V3.29L10.26 2.81ZM13.73 2.81L13.15 3.29L13.77 4.04L14.35 3.56L14.93 3.08L14.31 2.33L13.73 2.81ZM16.3 4.36L16.36 5.11L17.33 5.02L17.26 4.27L17.19 3.53L16.23 3.62L16.3 4.36ZM19.72 6.73L18.97 6.66L18.88 7.63L19.63 7.69L20.37 7.76L20.46 6.8L19.72 6.73ZM20.43 9.64L19.95 10.22L20.7 10.84L21.18 10.26L21.66 9.68L20.91 9.06L20.43 9.64ZM21.18 13.73L20.7 13.15L19.95 13.77L20.43 14.35L20.91 14.93L21.66 14.31L21.18 13.73ZM19.63 16.3L18.88 16.36L18.97 17.33L19.72 17.26L20.46 17.19L20.37 16.23L19.63 16.3ZM17.26 19.72L17.33 18.97L16.36 18.88L16.3 19.63L16.23 20.37L17.19 20.46L17.26 19.72ZM14.35 20.43L13.77 19.95L13.15 20.7L13.73 21.18L14.31 21.66L14.93 20.91L14.35 20.43ZM10.26 21.18L10.84 20.7L10.22 19.95L9.64 20.43L9.06 20.91L9.68 21.66L10.26 21.18ZM7.69 19.63L7.63 18.88L6.66 18.97L6.73 19.72L6.8 20.46L7.76 20.37L7.69 19.63ZM4.27 17.26L5.02 17.33L5.11 16.36L4.36 16.3L3.62 16.23L3.53 17.19L4.27 17.26ZM3.56 14.35L4.04 13.77L3.29 13.15L2.81 13.73L2.33 14.31L3.08 14.93L3.56 14.35ZM2.81 10.26L3.29 10.84L4.04 10.22L3.56 9.64L3.08 9.06L2.33 9.68L2.81 10.26ZM4.36 7.69L5.11 7.63L5.02 6.66L4.27 6.73L3.53 6.8L3.62 7.76L4.36 7.69ZM6.73 4.27L6.66 5.02L7.63 5.11L7.69 4.36L7.76 3.62L6.8 3.53L6.73 4.27ZM9.64 3.56L10.22 4.04L10.84 3.29L10.26 2.81L9.68 2.33L9.06 3.08L9.64 3.56ZM7.69 4.36L7.63 5.11C8.61 5.2 9.58 4.8 10.22 4.04L9.64 3.56L9.06 3.08C8.74 3.46 8.26 3.66 7.76 3.62L7.69 4.36ZM4.27 6.73L5.02 6.66C4.93 5.72 5.72 4.93 6.66 5.02L6.73 4.27L6.8 3.53C4.92 3.35 3.35 4.92 3.53 6.8L4.27 6.73ZM3.56 9.64L4.04 10.22C4.8 9.58 5.2 8.61 5.11 7.63L4.36 7.69L3.62 7.76C3.66 8.26 3.46 8.74 3.08 9.06L3.56 9.64ZM2.81 13.73L3.29 13.15C2.56 12.55 2.56 11.44 3.29 10.84L2.81 10.26L2.33 9.68C0.88 10.88 0.88 13.11 2.33 14.31L2.81 13.73ZM4.36 16.3L5.11 16.36C5.2 15.38 4.8 14.41 4.04 13.77L3.56 14.35L3.08 14.93C3.46 15.25 3.66 15.73 3.62 16.23L4.36 16.3ZM6.73 19.72L6.66 18.97C5.72 19.06 4.93 18.27 5.02 17.33L4.27 17.26L3.53 17.19C3.35 19.07 4.92 20.64 6.8 20.46L6.73 19.72ZM9.64 20.43L10.22 19.95C9.58 19.19 8.61 18.79 7.63 18.88L7.69 19.63L7.76 20.37C8.26 20.33 8.74 20.53 9.06 20.91L9.64 20.43ZM13.73 21.18L13.15 20.7C12.55 21.43 11.44 21.43 10.84 20.7L10.26 21.18L9.68 21.66C10.88 23.11 13.11 23.11 14.31 21.66L13.73 21.18ZM16.3 19.63L16.36 18.88C15.38 18.79 14.41 19.19 13.77 19.95L14.35 20.43L14.93 20.91C15.25 20.53 15.73 20.33 16.23 20.37L16.3 19.63ZM19.72 17.26L18.97 17.33C19.06 18.27 18.27 19.06 17.33 18.97L17.26 19.72L17.19 20.46C19.07 20.64 20.64 19.07 20.46 17.19L19.72 17.26ZM20.43 14.35L19.95 13.77C19.19 14.41 18.79 15.38 18.88 16.36L19.63 16.3L20.37 16.23C20.33 15.73 20.53 15.25 20.91 14.93L20.43 14.35ZM21.18 10.26L20.7 10.84C21.43 11.44 21.43 12.55 20.7 13.15L21.18 13.73L21.66 14.31C23.11 13.11 23.11 10.88 21.66 9.68L21.18 10.26ZM19.63 7.69L18.88 7.63C18.79 8.61 19.19 9.58 19.95 10.22L20.43 9.64L20.91 9.06C20.53 8.74 20.33 8.26 20.37 7.76L19.63 7.69ZM17.26 4.27L17.33 5.02C18.27 4.93 19.06 5.72 18.97 6.66L19.72 6.73L20.46 6.8C20.64 4.92 19.07 3.35 17.19 3.53L17.26 4.27ZM14.35 3.56L13.77 4.04C14.41 4.8 15.38 5.2 16.36 5.11L16.3 4.36L16.23 3.62C15.73 3.66 15.25 3.46 14.93 3.08L14.35 3.56ZM13.73 2.81L14.31 2.33C13.11 0.88 10.88 0.88 9.68 2.33L10.26 2.81L10.84 3.29C11.44 2.56 12.55 2.56 13.15 3.29L13.73 2.81ZM15 12H14.25C14.25 13.24 13.24 14.25 12 14.25V15V15.75C14.07 15.75 15.75 14.07 15.75 12H15ZM12 15V14.25C10.75 14.25 9.75 13.24 9.75 12H9H8.25C8.25 14.07 9.92 15.75 12 15.75V15ZM9 12H9.75C9.75 10.75 10.75 9.75 12 9.75V9V8.25C9.92 8.25 8.25 9.92 8.25 12H9ZM12 9V9.75C13.24 9.75 14.25 10.75 14.25 12H15H15.75C15.75 9.92 14.07 8.25 12 8.25V9Z" fill="#fff"/></svg></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+<p class="cap"><b>Умный дом — живой прототип</b>Нажми на карточку света или климата. Яркость меняется перетаскиванием по дуге, температура — кнопками ± или по шкале.</p>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const stage = $('#stage'), phone = $('#phone');
+  const fit = () => { const small = innerWidth <= 760; stage.style.transform = `scale(${small ? Math.min(innerWidth / 390, innerHeight / 840) : Math.min(1, (innerHeight - 48) / 840)})`; };
+  addEventListener('resize', fit); fit();
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1700); };
+
+  /* навигация */
+  const nav = $('#nav'), np = $('.np', nav), navBtns = $$('button', nav);
+  const NAVI = { home: 0, light: 1, temp: 2 };
+  let cur = null;
+  const go = (id) => {
+    if (cur === id) return; cur = id;
+    $$('.scr').forEach((s) => { s.classList.toggle('on', s.id === id); if (s.id !== id) s.classList.remove('play'); });
+    phone.classList.toggle('home-on', id === 'home');
+    phone.classList.toggle('on-light', id === 'light');
+    phone.classList.toggle('temp-on', id === 'temp');
+    const i = NAVI[id]; navBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+    np.style.left = (id === 'temp' ? 23 + i * 88 : 17 + i * 92) + 'px';
+    nav.style.setProperty('--npbg', id === 'home' ? 'rgba(255,253,248,.25)' : 'rgba(227,176,120,.18)');
+    nav.style.setProperty('--sel', id === 'home' ? '#fff' : '#F38B5A');
+    const s = $('#' + id); void s.offsetWidth;
+    requestAnimationFrame(() => setTimeout(() => s.classList.add('play'), 30));
+    setTimeout(() => $$('[data-chips]', s).forEach(movePill), 40);
+  };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+  $('#setBtn').addEventListener('click', () => toast('Настройки дома в концепте не раскрыты'));
+
+  /* чипсы с плашкой */
+  const movePill = (c) => { const b = $('.chip.on', c); if (b) $('.pill', c).style.left = b.offsetLeft + 'px'; };
+  $$('[data-chips]').forEach((c) => {
+    movePill(c);
+    $$('.chip', c).forEach((b) => b.addEventListener('click', () => { $$('.chip', c).forEach((x) => x.classList.toggle('on', x === b)); movePill(c); c.dispatchEvent(new CustomEvent('pick', { detail: b })); }));
+  });
+  $('#addRoom').addEventListener('click', () => toast('Новая комната: подключите устройство'));
+  $('#bell').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); $('.dot', b).style.display = 'none'; toast('Курьер оставил посылку у двери'); });
+
+  /* музыка */
+  const TR = [['Люди как люди', 'Тихий режим', 200], ['Ночной город', 'Вечерний плейлист', 214], ['Медленно', 'Тихий режим', 186]];
+  let ti = 0, pos = 84, playing = true, mT = null;
+  const music = $('#music');
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const paintM = () => { $('#mbar').style.width = (pos / TR[ti][2] * 100) + '%'; $('#mtime').textContent = fmt(pos); };
+  const setPP = () => { $('#ppi').innerHTML = playing ? '<rect x="7.5" y="5" width="5" height="20"/><rect x="17.5" y="5" width="5" height="20"/>' : '<path d="M9 5.5v19l15-9.5z"/>'; music.classList.toggle('playing', playing); $('#pp').setAttribute('aria-label', playing ? 'Пауза' : 'Играть'); };
+  const tick = () => { if (!playing) return; pos += 0.25; if (pos >= TR[ti][2]) skip(1); paintM(); };
+  const skip = (d) => {
+    ti = (ti + d + TR.length) % TR.length; pos = 0;
+    const t = $('#mt'); t.style.transform = `translateY(${d * -16}px)`; t.style.opacity = 0;
+    setTimeout(() => { t.textContent = TR[ti][0]; $('#ms').textContent = TR[ti][1]; t.style.transition = 'none'; t.style.transform = `translateY(${d * 16}px)`; void t.offsetWidth; t.style.transition = ''; t.style.transform = ''; t.style.opacity = 1; }, 200);
+    paintM();
+  };
+  setPP(); paintM(); mT = setInterval(tick, 250);
+  $('#pp').addEventListener('click', () => { playing = !playing; setPP(); });
+  $$('[data-skip]').forEach((b) => b.addEventListener('click', () => skip(+b.dataset.skip)));
+  $('#heart').addEventListener('click', (e) => { const h = e.currentTarget; h.classList.toggle('on'); toast(h.classList.contains('on') ? 'Добавлено в избранное' : 'Убрано из избранного'); });
+  $('#rep').addEventListener('click', (e) => { e.currentTarget.style.opacity = e.currentTarget.style.opacity === '.4' ? '1' : '.4'; });
+  $('#mtr').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); pos = (e.clientX - r.left) / r.width * TR[ti][2]; paintM(); });
+
+  /* карточки */
+  const tog = (el, cb) => { el.addEventListener('click', (e) => { e.stopPropagation(); const on = el.classList.toggle('on'); cb && cb(on); }); };
+  let lightOn = true;
+  tog($('#tLight'), (on) => { lightOn = on; $('#cLight').classList.toggle('off', !on); phone.classList.toggle('lamp-off', !on); toast(on ? 'Свет включён' : 'Свет выключен'); setBr(br); });
+  $('#cLight').addEventListener('click', () => go('light'));
+  $('#cClim').addEventListener('click', () => go('temp'));
+  tog($('#tClim'), (on) => toast(on ? 'Обогрев включён' : 'Обогрев выключен'));
+  tog($('#tAlarm'), (on) => { $('#aS').textContent = on ? 'Вкл.' : 'Выкл.'; $('#cAlarm').classList.toggle('off', !on); });
+  tog($('#tWifi'), (on) => { $('#wS').textContent = on ? 'Вкл.' : 'Выкл.'; $('#cWifi').classList.toggle('off', !on); });
+  $('#cAlarm').addEventListener('click', () => { const t = $('#aT'); const [h, m] = t.textContent.split(':').map(Number); const n = (h * 60 + m + 15) % (24 * 60); t.textContent = `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`; });
+
+  /* яркость: дуга по макету (окружность, снятая с картинки из Фигмы) */
+  const AC = { x: 180.76, y: 208.57, r: 171.32 }, A0 = -172.24, A64 = -70.37, A1 = -7.77;
+  const ap = (deg) => [AC.x + AC.r * Math.cos(deg * Math.PI / 180), AC.y + AC.r * Math.sin(deg * Math.PI / 180)];
+  const arcD = (d0, d1) => { const [x0, y0] = ap(d0), [x1, y1] = ap(d1); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A ${AC.r} ${AC.r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+  const vToDeg = (v) => v <= 64 ? A0 + (A64 - A0) * v / 64 : A64 + (A1 - A64) * (v - 64) / 36;
+  const degToV = (d) => d <= A64 ? (d - A0) / (A64 - A0) * 64 : 64 + (d - A64) / (A1 - A64) * 36;
+  $('#arcHit').setAttribute('d', arcD(A0, A1));
+  let br = 64;
+  const setBr = (v) => {
+    br = Math.max(0, Math.min(100, Math.round(v)));
+    const d = vToDeg(br), [kx, ky] = ap(d);
+    $('#arcOn').setAttribute('d', br > 0 ? arcD(A0, d) : '');
+    $('#arcOff').setAttribute('d', br < 100 ? arcD(d, A1) : '');
+    $('#knob').setAttribute('cx', kx.toFixed(2)); $('#knob').setAttribute('cy', ky.toFixed(2));
+    $('#brN').textContent = br + '%'; $('#cBr').textContent = `Яркость ${br}%`;
+    $('.lglow').style.opacity = lightOn ? Math.min(1, br / 64) : 0;
+  };
+  setBr(64);
+  const dial = $('#dial svg');
+  const fromEvt = (e) => {
+    const r = dial.getBoundingClientRect(), k = r.width / 357;
+    const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    let d = Math.atan2(y - AC.y, x - AC.x) * 180 / Math.PI;
+    if (d > 0) d = x < AC.x ? A0 : A1;
+    setBr(degToV(Math.max(A0, Math.min(A1, d))));
+  };
+  let drag = false;
+  const knob = $('#knob');
+  knob.addEventListener('pointerdown', (e) => { drag = true; knob.setPointerCapture(e.pointerId); });
+  knob.addEventListener('pointermove', (e) => drag && fromEvt(e));
+  knob.addEventListener('pointerup', () => (drag = false));
+  $('#arcHit').addEventListener('click', fromEvt);
+  // цвет света: переключается выбор, как в макете
+  const colors = $('#colors'), cp = $('.cp', colors);
+  const moveCp = () => { const b = $('button.on', colors); cp.style.left = b.offsetLeft + 'px'; };
+  $$('button', colors).forEach((b) => b.addEventListener('click', () => { $$('button', colors).forEach((x) => x.classList.toggle('on', x === b)); requestAnimationFrame(moveCp); setTimeout(moveCp, 420); }));
+  setTimeout(moveCp, 50);
+  $('#shade').addEventListener('click', () => $('#tLight').click());
+
+  /* термостат: дуга по макету; 15° — «сейчас», при 24° всё совпадает с Фигмой */
+  const TC = { x: 139.5, y: 160.4, r: 112.6 }, D15 = -128.2, D24 = -52.1, STEP = (D24 - D15) / 9;
+  const tdeg = (t) => D15 + (t - 15) * STEP;
+  const tp = (t) => { const d = tdeg(t) * Math.PI / 180; return [TC.x + TC.r * Math.cos(d), TC.y + TC.r * Math.sin(d)]; };
+  let target = 24;
+  const setT = (t, dir) => {
+    t = Math.max(10, Math.min(30, t)); if (t === target && dir) return;
+    const prev = target; target = t;
+    const [x, y] = t === 24 ? [212.5, 71.5] : tp(t);
+    let d;
+    if (t === 24) d = 'M70 72C117 40.01 160.5 39.01 209 71';
+    else if (t === 15) d = 'M70 72L70.01 72';
+    else d = `M70 72 A ${TC.r} ${TC.r} 0 0 ${t > 15 ? 1 : 0} ${x.toFixed(2)} ${y.toFixed(2)}`;
+    $('#carc').setAttribute('d', d);
+    $('#kSet').style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+    $('#nub').style.transform = `rotate(${(tdeg(t) - D24).toFixed(2)}deg)`;
+    const el = $('#deg'); el.className = ''; void el.offsetWidth; if (dir) el.className = t > prev ? 'up' : 'dn';
+    el.textContent = t; $('#cT').textContent = t + '°С';
+  };
+  // цель можно перетащить по шкале
+  const thSvg = $('#kSet').ownerSVGElement;
+  let tdrag = false;
+  const tFrom = (e) => {
+    const r = thSvg.getBoundingClientRect(), k = r.width / 288;
+    const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+    let a = Math.atan2(y - TC.y, x - TC.x) * 180 / Math.PI; if (a > 90) a -= 360;
+    const t = Math.round(15 + (a - D15) / STEP); if (t !== target && t >= 10 && t <= 30) setT(t, t > target ? 1 : -1);
+  };
+  $('#kSet').addEventListener('pointerdown', (e) => { tdrag = true; $('#kSet').setPointerCapture(e.pointerId); });
+  $('#kSet').addEventListener('pointermove', (e) => tdrag && tFrom(e));
+  $('#kSet').addEventListener('pointerup', () => (tdrag = false));
+  $('#plus').addEventListener('click', () => setT(target + 1, 1));
+  $('#minus').addEventListener('click', () => setT(target - 1, -1));
+  $('#trooms').addEventListener('pick', (e) => setT(+e.detail.dataset.t, 1));
+  const cyc = (el, list) => el.addEventListener('click', () => { const i = list.indexOf(el.textContent); el.textContent = list[(i + 1) % list.length]; });
+  cyc($('#from'), ['15:00', '16:00', '17:00', '18:00', '06:00']); cyc($('#to'), ['22:00', '23:00', '00:00', '08:00', '21:00']);
+
+  go('home');
+})();
+</script>
+<script>
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && parent!==window && !document.querySelector('dialog[open]') && !e.defaultPrevented)
+    parent.postMessage('portfolio:close','*')
+},true)
+</script></body>
+</html>

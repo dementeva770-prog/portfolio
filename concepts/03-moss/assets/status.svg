@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="72" height="13" viewBox="0 0 72 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Status bar / Signal Wi-Fi Battery / Geometry">
+<path id="Status bar / Signal Wi-Fi Battery / Path 01" d="M2 8.5H1C0.447715 8.5 0 8.94772 0 9.5V11.5C0 12.0523 0.447715 12.5 1 12.5H2C2.55228 12.5 3 12.0523 3 11.5V9.5C3 8.94772 2.55228 8.5 2 8.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 02" d="M7 6.5H6C5.44772 6.5 5 6.94772 5 7.5V11.5C5 12.0523 5.44772 12.5 6 12.5H7C7.55228 12.5 8 12.0523 8 11.5V7.5C8 6.94772 7.55228 6.5 7 6.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 03" d="M12 3.5H11C10.4477 3.5 10 3.94772 10 4.5V11.5C10 12.0523 10.4477 12.5 11 12.5H12C12.5523 12.5 13 12.0523 13 11.5V4.5C13 3.94772 12.5523 3.5 12 3.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 04" d="M17 0.5H16C15.4477 0.5 15 0.947715 15 1.5V11.5C15 12.0523 15.4477 12.5 16 12.5H17C17.5523 12.5 18 12.0523 18 11.5V1.5C18 0.947715 17.5523 0.5 17 0.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 05" d="M26 4.5C27.8693 2.66773 30.3825 1.64143 33 1.64143C35.6175 1.64143 38.1307 2.66773 40 4.5M29 7.5C30.1 6.51609 31.5241 5.97214 33 5.97214C34.4759 5.97214 35.9 6.51609 37 7.5" stroke-width="2" stroke-linecap="round" stroke="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 06" d="M33 12.5C34.1046 12.5 35 11.6046 35 10.5C35 9.39543 34.1046 8.5 33 8.5C31.8954 8.5 31 9.39543 31 10.5C31 11.6046 31.8954 12.5 33 12.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 07" d="M65 0.5H49C46.7909 0.5 45 2.29086 45 4.5V8.5C45 10.7091 46.7909 12.5 49 12.5H65C67.2091 12.5 69 10.7091 69 8.5V4.5C69 2.29086 67.2091 0.5 65 0.5Z" fill="#111111" stroke="white"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 08" d="M65 2.5H49C47.8954 2.5 47 3.39543 47 4.5V8.5C47 9.60457 47.8954 10.5 49 10.5H65C66.1046 10.5 67 9.60457 67 8.5V4.5C67 3.39543 66.1046 2.5 65 2.5Z" fill="#111111"/>
+<path id="Status bar / Signal Wi-Fi Battery / Path 09" d="M72 5.5C72 4.94772 71.5523 4.5 71 4.5C70.4477 4.5 70 4.94772 70 5.5V7.5C70 8.05228 70.4477 8.5 71 8.5C71.5523 8.5 72 8.05228 72 7.5V5.5Z" fill="#111111"/>
+</g>
+</svg>

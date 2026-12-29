@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дашборд магазина — концепт</title>
+<style>
+:root{
+  --blue:#1a64d6; --ink:#0e1a2b; --mute:#566275; --line:#e3eaf4; --soft:#f1f5fa; --bg:#f2f5fa; --fact:#a7c6f0; --mint:#44e7d4;
+  --ok:#1d6b3f; --okbg:#e4f1e8; --bad:#a3341a; --badbg:#fbe8e1; --wait:#8a5a00; --waitbg:#fdf1dc; --sent:#1a4fa8; --sentbg:#e3edfc;
+  --out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#dfe6f2;font-family:'Onest',system-ui,sans-serif;color:var(--ink)}
+body{overflow:hidden;display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input{font:inherit;color:inherit;border:0;background:none;outline:none}
+svg{display:block}
+.stage{width:1556px;height:917px;flex:none;transform-origin:50% 50%}
+.app{position:relative;width:1556px;height:917px;border-radius:44px;background:var(--blue);overflow:hidden;box-shadow:0 40px 90px -30px rgba(14,26,43,.45)}
+
+.rise{opacity:0;translate:0 24px}
+.play .rise{opacity:1;translate:0 0;transition:opacity .6s ease var(--t,0s),translate 1s var(--out) var(--t,0s)}
+.pop{opacity:0;scale:.6}
+.play .pop{opacity:1;scale:1;transition:opacity .3s ease var(--t,0s),scale .7s var(--spring) var(--t,0s)}
+
+/* рейл */
+.rail{position:absolute;left:20px;top:20px;bottom:20px;width:44px;display:flex;flex-direction:column;gap:8px}
+.rail .logo{width:44px;height:44px;margin-bottom:12px}
+.play .rail .logo{animation:spin 1.2s var(--out) .1s both}
+@keyframes spin{from{transform:rotate(-180deg) scale(.4);opacity:0}}
+.nav{position:relative;display:flex;flex-direction:column;gap:15px;flex:1}
+.ri{position:relative;z-index:1;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center;color:#fff;transition:background .3s,color .3s,transform .3s var(--spring)}
+.ri:hover{background:rgba(255,255,255,.28)}
+.ri:active{transform:scale(.9)}
+.ri svg{width:20px;height:20px}
+.ri.on{background:transparent;color:var(--ink)}
+.nav .ind{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:14px;background:#fff;transition:transform .55s var(--out)}
+.ri .badge{position:absolute;left:30px;top:-5px;width:18px;height:18px;border-radius:9px;background:#fff;color:var(--ink);font-weight:500;font-size:11px;line-height:18px;text-align:center}
+.ri .rtip{position:absolute;left:54px;top:50%;translate:0 -50%;padding:6px 10px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .3s var(--out)}
+.ri:hover .rtip{opacity:1;translate:4px -50%}
+
+/* панель */
+.panel{position:absolute;left:96px;top:20px;width:1440px;height:877px;border-radius:36px;background:var(--bg);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;scroll-behavior:smooth}
+.panel::-webkit-scrollbar{display:none}
+.in{position:relative;padding:24px 24px 24px}
+.head{display:flex;align-items:center;gap:12px;height:44px}
+.head h1{flex:1;font-weight:600;font-size:34px;line-height:42px;letter-spacing:-.34px;white-space:nowrap}
+.head h1 .wave{display:inline-block;transform-origin:70% 80%}
+.play .head h1 .wave{animation:wave 1.4s ease 1s}
+@keyframes wave{20%{transform:rotate(16deg)}40%{transform:rotate(-8deg)}60%{transform:rotate(12deg)}80%{transform:rotate(-4deg)}}
+.seg{position:relative;display:flex;gap:2px;padding:4px;border-radius:22px;background:#fff}
+.seg button{position:relative;z-index:1;padding:8px 16px;border-radius:18px;font-weight:500;font-size:14px;line-height:20px;transition:color .3s}
+.seg button.on{color:#fff}
+.seg .pill{position:absolute;top:4px;height:36px;border-radius:18px;background:var(--blue);transition:left .5s var(--out),width .5s var(--out)}
+.ib{width:44px;height:44px;border-radius:22px;background:#fff;display:grid;place-items:center;position:relative;transition:transform .3s var(--spring)}
+.ib:active{transform:scale(.9)}
+.ib svg{width:18px;height:18px}
+.ib .dot{position:absolute;left:24px;top:10px;width:10px;height:10px;border-radius:5px;background:var(--blue);border:2px solid #fff}
+.ib .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--blue);animation:ping 2s ease-out infinite}
+@keyframes ping{to{transform:scale(2.4);opacity:0}}
+.ib.ring svg{animation:ring .8s ease}
+@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+.prof{height:44px;padding:4px 14px 4px 4px;border-radius:22px;background:#fff;display:flex;align-items:center;gap:10px;text-align:left}
+.av{width:36px;height:36px;border-radius:18px;background:var(--sentbg);color:var(--sent);display:grid;place-items:center;font-weight:500;font-size:12px;flex:none}
+.prof b{display:block;font-weight:500;font-size:14px;line-height:20px}
+.prof small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.prof svg{width:16px;height:16px;transition:transform .3s var(--out)}
+.prof:hover svg{transform:rotate(180deg)}
+
+.grid{margin-top:20px;display:flex;gap:20px;align-items:flex-start}
+.left{width:1032px;display:flex;flex-direction:column;gap:20px}
+.right{width:340px;display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.card h3{font-weight:500;font-size:18px;line-height:24px}
+.delta{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:11px;font-weight:500;font-size:12px;line-height:16px;white-space:nowrap}
+.delta.up{background:var(--okbg);color:var(--ok)}.delta.dn{background:var(--badbg);color:var(--bad)}
+
+.kpis{display:flex;gap:20px}
+.kpi{flex:1;height:150px;transition:transform .4s var(--out),box-shadow .4s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(26,100,214,.35)}
+.kpi .val{margin-top:4px;display:flex;align-items:center;gap:10px}
+.kpi .val b{font-weight:600;font-size:32px;line-height:40px;letter-spacing:-.32px;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .sub{margin-top:18px;display:flex;justify-content:space-between;font-size:12px;line-height:16px}
+.kpi .sub span:first-child{color:var(--mute)}
+.kpi .sub span:last-child{font-weight:500}
+.kpi .bar{position:absolute;left:24px;right:24px;bottom:12px;height:3px;border-radius:2px;background:var(--soft);overflow:hidden}
+.kpi .bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--blue);transition:width 1.4s var(--out) .6s}
+
+.rev{height:461px}
+.rev .top{display:flex;align-items:flex-start;height:44px}
+.rev .ttl{width:365px}
+.rev .ttl small{display:block;margin-top:2px;font-size:12px;line-height:16px;color:var(--mute)}
+.legend{display:flex;gap:16px;margin-top:14px;width:337px}
+.legend span{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px;color:var(--mute)}
+.legend i{width:12px;height:12px;border-radius:4px}
+.legend .f{background:var(--fact)}.legend .s{background:var(--blue)}
+.legend .h{background:repeating-linear-gradient(135deg,var(--fact) 0 1.2px,#e3edfc 1.2px 3.5px)}
+.totals{display:flex;gap:32px}
+.totals div{width:125px}
+.totals small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.totals b{display:block;margin-top:2px;font-weight:500;font-size:20px;line-height:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart{position:relative;margin-top:12px;width:984px;height:357px}
+.chart svg{overflow:visible}
+.chart .gl{fill:#e3eaf4}
+.chart .yl,.chart .xl{font-size:12px;fill:var(--mute)}
+.chart .xl.cur{fill:var(--ink);font-weight:500}
+.b{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:fill .25s}
+.play .b{transform:scaleY(1);transition:transform 1s var(--out) calc(.35s + var(--i) * .025s),fill .25s}
+.b.fact{fill:var(--fact)}.b.fact:hover{fill:#7fabea}
+.b.sel{fill:var(--blue)}
+.b.fc{fill:url(#hatch)}
+.morph .b{transition:transform .8s var(--out),y .8s var(--out),height .8s var(--out),fill .25s}
+.tip{position:absolute;top:6px;width:118px;padding:10px 12px;border-radius:14px;background:var(--blue);color:#fff;box-shadow:0 12px 24px -8px rgba(26,100,214,.55);pointer-events:none;transition:left .45s var(--out),top .45s var(--out),opacity .3s;opacity:0}
+.play .tip{opacity:1;transition:left .45s var(--out),top .45s var(--out),opacity .4s ease 1.3s}
+.tip small{display:block;font-size:12px;line-height:16px;color:rgba(255,255,255,.72);white-space:nowrap}
+.tip b{display:block;margin-top:2px;font-weight:600;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--blue);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+
+/* заказы */
+.orders{padding:20px 12px 8px}
+.oh{display:flex;align-items:center;gap:12px}
+.oh .t{flex:1}
+.oh .t small{display:block;margin-top:2px;font-size:12px;line-height:16px;color:var(--mute)}
+.osearch{width:240px;height:40px;padding:0 14px;border-radius:20px;background:var(--soft);display:flex;align-items:center;gap:8px;transition:box-shadow .3s,background .3s}
+.osearch:focus-within{background:#fff;box-shadow:0 0 0 2px var(--blue)}
+.osearch svg{width:16px;height:16px;flex:none}
+.osearch input{flex:1;min-width:0;font-size:14px;line-height:20px}
+.osearch input::placeholder{color:var(--mute)}
+.exp{height:42px;padding:0 16px;border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;transition:background .3s,transform .3s var(--spring)}
+.exp:hover{background:var(--soft)}.exp:active{transform:scale(.95)}
+.exp svg{width:16px;height:16px}
+.exp.done svg{animation:drop .6s var(--out)}
+@keyframes drop{40%{transform:translateY(4px)}}
+.chips{margin-top:14px;display:flex;gap:8px}
+.chip{height:38px;padding:0 16px;border-radius:18px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:14px;transition:background .3s,color .3s,border-color .3s,transform .25s var(--spring)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;height:36px}
+.chip:active{transform:scale(.94)}
+.chip .n{margin-left:6px;font-size:12px;opacity:.6}
+.th,.row{display:grid;grid-template-columns:64px 1fr 100px 72px 88px 132px 44px 20px;gap:0 12px;align-items:center;padding:0 12px}
+.th{margin-top:14px;height:34px;border-radius:12px;background:var(--soft);font-weight:500;font-size:12px;line-height:16px;color:var(--mute)}
+.th .r,.row .r{text-align:right}
+.th .st{padding-left:16px}
+.rows{position:relative}
+.row{height:60px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;transition:background .3s,opacity .35s,transform .45s var(--out)}
+.row:hover{background:#f8fafd}
+.row.hide{display:none}
+.row.new{animation:flash 2.2s ease}
+@keyframes flash{0%{background:#e3edfc;transform:translateY(-12px);opacity:0}20%{opacity:1;transform:none}100%{background:transparent}}
+.row .id{font-weight:600}
+.cust{display:flex;align-items:center;gap:12px;min-width:0}
+.cust div{min-width:0}
+.cust b{display:block;font-weight:500;white-space:nowrap}
+.cust small{display:block;font-size:12px;line-height:16px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ch i{width:8px;height:8px;border-radius:4px;flex:none}
+.c-mail{background:var(--blue)}.c-dir{background:var(--ink)}.c-srch{background:var(--mint)}
+.row .qty,.row .tm{color:var(--mute);white-space:nowrap}
+.row .sum{font-weight:600;white-space:nowrap}
+.status{padding-left:16px}
+.status span{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-weight:500;font-size:12px;white-space:nowrap}
+.status span::before{content:"";width:6px;height:6px;border-radius:3px;background:currentColor}
+.s-paid{background:var(--okbg);color:var(--ok)}.s-wait{background:var(--waitbg);color:var(--wait)}.s-sent{background:var(--sentbg);color:var(--sent)}.s-ret{background:#eef1f5;color:#4a5566}
+.row .more{width:20px;height:20px;border-radius:6px;transition:background .2s}
+.row .more:hover{background:var(--soft)}
+.ofoot{display:flex;justify-content:space-between;align-items:center;padding:12px;font-size:12px;line-height:16px;color:var(--mute)}
+.ofoot button{font-weight:500;font-size:14px;color:var(--blue)}
+.ofoot button:hover{text-decoration:underline}
+.empty{display:none;padding:28px 12px;text-align:center;color:var(--mute);font-size:14px}
+
+/* правая колонка */
+.mrev{height:317px;color:#fff;background:radial-gradient(circle at 0 50%,rgba(255,255,255,.22),rgba(255,255,255,0) 190px),var(--blue)}
+.mrev .waves{position:absolute;left:0;top:0;width:340px;height:380px;pointer-events:none}
+.mrev .waves g{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-16px) translateY(4px)}}
+.mrev .hd{position:relative;display:flex;justify-content:space-between;align-items:center}
+.mrev .hd .delta{background:rgba(255,255,255,.2);color:#fff}
+.mrev .big{position:relative;margin-top:10px;font-weight:600;font-size:38px;line-height:46px;letter-spacing:-.38px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days{position:relative;margin-top:22px;height:133px;display:flex;justify-content:space-between;align-items:flex-end}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:14px}
+.day i{display:block;width:24px;border-radius:12px;background:#fff;transform-origin:50% 100%;transform:scaleY(0)}
+.play .day i{transform:none;transition:transform .9s var(--spring) calc(.5s + var(--i) * .06s)}
+.day.cur i{background:var(--mint)}
+.day.fc i{background:rgba(255,255,255,.16) repeating-linear-gradient(135deg,rgba(255,255,255,.8) 0 1.2px,transparent 1.2px 5px)}
+.fcast{position:relative;margin-top:14px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
+.fcast i{width:12px;height:12px;border-radius:4px;background:rgba(255,255,255,.16) repeating-linear-gradient(135deg,rgba(255,255,255,.8) 0 1px,transparent 1px 3.5px)}
+.fcast span{flex:1}.fcast b{font-weight:600}
+
+.traffic{height:234px}
+.tr{margin-top:16px;display:flex;gap:12px;align-items:center}
+.donut{position:relative;width:132px;height:132px;flex:none}
+.donut path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-width .3s,opacity .3s}
+.play .donut path{stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--out) var(--t),stroke-width .3s,opacity .3s}
+.donut.hl path{opacity:.25}.donut.hl path.on{opacity:1;stroke-width:17}
+.donut .mid{position:absolute;left:0;right:0;top:45px;text-align:center}
+.donut .mid b{display:block;font-weight:600;font-size:20px;line-height:26px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.donut .mid small{display:block;font-size:12px;line-height:16px;color:var(--mute)}
+.share{position:absolute;white-space:nowrap;padding:2px 6px;border-radius:10px;background:var(--line);font-weight:500;font-size:11px;line-height:14px}
+.leg{flex:1;display:flex;flex-direction:column;gap:10px}
+.lg{display:block;width:100%;text-align:left;border-radius:10px;transition:background .2s}
+.lg .r1{display:flex;align-items:center;gap:6px}
+.lg .r1 i{width:8px;height:8px;border-radius:4px}
+.lg .r1 span{flex:1;font-weight:500;font-size:14px;line-height:20px}
+.lg .delta{height:22px}
+.lg small{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--mute)}
+
+.pay{height:402px;background:var(--blue);color:#fff}
+.pay .hd{display:flex;justify-content:space-between;align-items:center}
+.pay .hd span{padding:4px 10px;border:1px solid rgba(255,255,255,.6);border-radius:13px;font-size:12px;line-height:16px;color:rgba(255,255,255,.6)}
+.pay .lbl{margin-top:10px;font-size:12px;line-height:16px;color:rgba(255,255,255,.6)}
+.pay .amt{font-weight:600;font-size:32px;line-height:40px;letter-spacing:-.32px;font-variant-numeric:tabular-nums}
+.pay .nx{margin-top:2px;font-size:12px;line-height:16px;color:rgba(255,255,255,.6)}
+.pg{position:relative;margin-top:12px;width:293px;height:152px}
+.pg svg{position:absolute}
+.pg .line{stroke-dasharray:1;stroke-dashoffset:1}
+.play .pg .line{stroke-dashoffset:0;transition:stroke-dashoffset 2s cubic-bezier(.45,0,.2,1) .8s}
+.pg .area{opacity:0;transform:translateY(16px)}
+.play .pg .area{opacity:1;transform:none;transition:opacity 1s ease 1.6s,transform 1.2s var(--out) 1.6s}
+.pg .cursor{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.5);opacity:0;transition:opacity .2s}
+.pg .cursor b{position:absolute;top:-4px;left:50%;translate:-50% -100%;padding:4px 8px;border-radius:8px;background:#fff;color:var(--blue);font-size:11px;font-weight:600;white-space:nowrap}
+.pg:hover .cursor{opacity:1}
+.axis{margin-top:6px;display:flex;justify-content:space-between;font-weight:500;font-size:11px;line-height:14px;color:#c7d2e2}
+.pacts{margin-top:14px;display:flex;gap:8px}
+.pacts button{flex:1;height:44px;border-radius:22px;font-weight:500;font-size:14px;transition:transform .3s var(--spring),background .3s}
+.pacts button:active{transform:scale(.95)}
+.pacts .w{background:#fff;color:var(--blue)}
+.pacts .o{border:1px solid rgba(255,255,255,.28)}
+.pacts .o:hover{background:rgba(255,255,255,.1)}
+
+.act{height:352px}
+.act .hd{display:flex;justify-content:space-between;align-items:center}
+.act .hd button{font-weight:500;font-size:14px;color:var(--blue)}
+.feed{margin-top:16px;display:flex;flex-direction:column;gap:16px}
+.ev{display:flex;gap:12px}
+.ev .ic{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ev .ic svg{width:18px;height:18px}
+.ev .ic.w{background:var(--waitbg)}
+.ev .tx{flex:1;min-width:0}
+.ev .r1{display:flex;gap:8px;align-items:flex-start}
+.ev .r1 b{flex:1;font-weight:500;font-size:14px;line-height:20px}
+.ev .r1 small{font-size:12px;line-height:16px;color:var(--mute)}
+.ev p{margin-top:2px;font-size:12px;line-height:16px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.new{animation:evin .9s var(--out)}
+@keyframes evin{from{opacity:0;transform:translateX(24px)}}
+
+.toast{position:absolute;left:50%;bottom:32px;z-index:20;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .3s,transform .5s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+<link rel="stylesheet" href="../../assets/fonts/local.css">
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="app" id="app">
+  <aside class="rail">
+    <svg class="logo" viewBox="0 0 44 44" fill="none" aria-label="Логотип"><path d="M18.33 18.79L27.96 9.17C29.79 7.33 31.63 7.33 33.46 9.17L36.67 12.38C38.5 14.21 38.5 16.04 36.67 17.88L27.04 27.5C25.21 29.33 23.38 29.33 21.54 27.5L18.33 24.29C16.5 22.46 16.5 20.63 18.33 18.79Z" stroke-width="8" stroke-linejoin="round" stroke="#44E7D4"/><path d="M7.33 27.04L16.96 17.42C18.79 15.58 20.63 15.58 22.46 17.42L25.67 20.63C27.5 22.46 27.5 24.29 25.67 26.13L16.04 35.75C14.21 37.58 12.38 37.58 10.54 35.75L7.33 32.54C5.5 30.71 5.5 28.88 7.33 27.04Z" stroke-width="8" stroke-linejoin="round" stroke="#fff"/><path d="M18.33 24.29L21.54 27.5C23.38 29.33 25.21 29.33 27.04 27.5L36.67 17.88" stroke-width="8" stroke-linejoin="round" stroke="#44E7D4"/></svg>
+    <nav class="nav" id="nav">
+      <span class="ind"></span>
+      <button class="ri on rise" style="--t:.1s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="5.83" height="5.83" rx="1.25"/><rect x="11.67" y="2.5" width="5.83" height="5.83" rx="1.25"/><rect x="11.67" y="11.67" width="5.83" height="5.83" rx="1.25"/><rect x="2.5" y="11.67" width="5.83" height="5.83" rx="1.25"/></svg><span class="rtip">Обзор</span></button>
+      <button class="ri rise" style="--t:.15s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2.5V17.5H17.5M15 14.17V7.5M10.83 14.17V4.17M6.67 14.17V11.67"/></svg><span class="rtip">Аналитика</span></button>
+      <button class="ri rise" style="--t:.2s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 13.33V6.67a1.67 1.67 0 0 0-.83-1.44L10.83 1.89a1.67 1.67 0 0 0-1.66 0L3.33 5.23A1.67 1.67 0 0 0 2.5 6.67v6.66a1.67 1.67 0 0 0 .83 1.44l5.84 3.34a1.67 1.67 0 0 0 1.66 0l5.84-3.34a1.67 1.67 0 0 0 .83-1.44Z"/><path d="M2.75 5.83L10 10l7.25-4.17M10 18.33V10"/></svg><span class="rtip">Товары</span></button>
+      <button class="ri rise" style="--t:.25s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M13.33 17.5v-1.67A3.33 3.33 0 0 0 10 12.5H5a3.33 3.33 0 0 0-3.33 3.33v1.67"/><circle cx="7.5" cy="5.83" r="3.33"/><path d="M18.33 17.5v-1.67a3.33 3.33 0 0 0-2.5-3.22M13.33 2.61a3.33 3.33 0 0 1 0 6.46"/></svg><span class="rtip">Клиенты</span></button>
+      <button class="ri rise" style="--t:.3s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.17L17.5 5v10L2.5 11.67V9.17Z"/><path d="M9.67 14a2.5 2.5 0 0 1-4.83-1.33"/></svg><span class="rtip">Рассылки</span></button>
+      <button class="ri rise" style="--t:.35s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10V5.83H4.17a1.67 1.67 0 0 1 0-3.33h11.66v3.33"/><path d="M2.5 4.17v11.66c0 .92.75 1.67 1.67 1.67H17.5v-4.17"/><path d="M15 10a1.67 1.67 0 0 0 0 3.33h3.33V10H15Z"/></svg><span class="rtip">Финансы</span></button>
+    </nav>
+    <button class="ri rise" style="--t:.4s" id="msgBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 12.5c0 .92-.75 1.67-1.67 1.67h-10L2.5 17.5V4.17c0-.92.75-1.67 1.67-1.67h11.66c.92 0 1.67.75 1.67 1.67v8.33Z"/></svg><span class="badge" id="msgN">3</span><span class="rtip">Сообщения</span></button>
+    <button class="ri rise" style="--t:.45s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.33"/><path d="M7.58 7.5a2.5 2.5 0 0 1 4.84.83c0 1.67-2.5 2.5-2.5 2.5M10 14.17h.01"/></svg><span class="rtip">Помощь</span></button>
+    <button class="ri rise" style="--t:.5s"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"><path d="M3.33 17.5v-5.83M3.33 8.33V2.5M10 17.5V10M10 6.67V2.5M16.67 17.5v-4.17M16.67 10V2.5M.83 11.67h5M7.5 6.67h5M14.17 13.33h5"/></svg><span class="rtip">Настройки</span></button>
+  </aside>
+
+  <main class="panel" id="panel">
+    <div class="in">
+      <header class="head">
+        <h1 class="rise" style="--t:.1s">Добрый день, Марина</h1>
+        <div class="seg rise" style="--t:.18s" id="period"><span class="pill"></span><button data-p="week">Неделя</button><button data-p="month" class="on">Месяц</button><button data-p="year">Год</button></div>
+        <button class="ib rise" style="--t:.22s" aria-label="Поиск" id="srchBtn"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round"><circle cx="8.25" cy="8.25" r="6"/><path d="M15.75 15.75l-3.22-3.22"/></svg></button>
+        <button class="ib rise" style="--t:.26s" aria-label="Уведомления" id="bell"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform-origin:50% 10%"><path d="M4.5 6a4.5 4.5 0 0 1 9 0c0 5.25 2.25 6.75 2.25 6.75H2.25S4.5 11.25 4.5 6ZM7.72 15.75a1.5 1.5 0 0 0 2.56 0"/></svg><span class="dot"></span></button>
+        <button class="prof rise" style="--t:.3s"><span class="av">МВ</span><span><b>Марина Власова</b><small>Владелец магазина</small></span><svg viewBox="0 0 16 16" fill="none" stroke="#566275" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></button>
+      </header>
+
+      <div class="grid">
+        <div class="left">
+          <div class="kpis">
+            <div class="card kpi rise" style="--t:.25s"><h3>Заказы</h3><div class="val"><b data-k="orders">2 148</b><span class="delta up">↑ 5,2 %</span></div><div class="sub"><span>Выполнено <span data-k="done">1 962</span></span><span>91,3 %</span></div><span class="bar"><i style="--w:91.3%"></i></span></div>
+            <div class="card kpi rise" style="--t:.32s"><h3>Средний чек</h3><div class="val"><b data-k="check">8 581 ₽</b><span class="delta up">↑ 2,7 %</span></div><div class="sub"><span>Цель 9 000 ₽</span><span>ещё 419 ₽</span></div><span class="bar"><i style="--w:95.3%"></i></span></div>
+            <div class="card kpi rise" style="--t:.39s"><h3>Конверсия</h3><div class="val"><b data-k="conv">3,40 %</b><span class="delta dn">↓ 0,2 п.п.</span></div><div class="sub"><span>Сессии 63 176</span><span>Заказы <span data-k="orders2">2 148</span></span></div><span class="bar"><i style="--w:34%"></i></span></div>
+          </div>
+
+          <section class="card rev rise" style="--t:.35s">
+            <div class="top">
+              <div class="ttl"><h3>Выручка</h3><small id="revSub">По дням, октябрь 2026</small></div>
+              <div class="legend"><span><i class="f"></i>Факт</span><span><i class="s"></i>Выбрано</span><span><i class="h"></i>Прогноз</span></div>
+              <div class="totals"><div><small>На сегодня</small><b id="tToday">18 432 000 ₽</b></div><div><small>С прогнозом</small><b id="tFc">19 932 000 ₽</b></div></div>
+            </div>
+            <div class="chart" id="chart">
+              <svg width="984" height="357" viewBox="0 0 984 357" id="chartSvg">
+                <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e3edfc"/><rect width="1.3" height="5" fill="#a7c6f0"/></pattern></defs>
+                <g id="gridG"></g><g id="barsG"></g><g id="xG"></g>
+              </svg>
+              <div class="tip" id="tip"><small id="tipD">Сегодня, 29 окт.</small><b id="tipV">673 000 ₽</b><small id="tipO">78 заказов</small></div>
+            </div>
+          </section>
+
+          <section class="card orders rise" style="--t:.45s">
+            <div class="oh">
+              <div class="t"><h3>Последние заказы</h3><small><span id="todayN">78</span> заказов сегодня чт, 29 октября</small></div>
+              <label class="osearch"><svg viewBox="0 0 16 16" fill="none" stroke="#566275" stroke-width="1.33" stroke-linecap="round"><circle cx="7.33" cy="7.33" r="5.33"/><path d="M14 14l-2.87-2.87"/></svg><input id="q" placeholder="Поиск по заказам" autocomplete="off"></label>
+              <button class="exp" id="exp"><svg viewBox="0 0 16 16" fill="none" stroke="#0E1A2B" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10v2.67c0 .73-.6 1.33-1.33 1.33H3.33C2.6 14 2 13.4 2 12.67V10M4.67 6.67L8 10l3.33-3.33M8 10V2"/></svg>Экспорт</button>
+            </div>
+            <div class="chips" id="chips">
+              <button class="chip on" data-f="all">Все</button><button class="chip" data-f="paid">Оплаченные</button><button class="chip" data-f="sent">Отправленные</button><button class="chip" data-f="wait">Ждут оплаты</button><button class="chip" data-f="ret">Возвраты</button>
+            </div>
+            <div class="th"><span>Заказ</span><span>Покупатель</span><span>Канал</span><span>Товары</span><span class="r">Сумма</span><span class="st">Статус</span><span class="r">Время</span><span></span></div>
+            <div class="rows" id="rows"></div>
+            <div class="empty" id="empty">Ничего не нашлось. Попробуйте другое имя или номер заказа</div>
+            <div class="ofoot"><span id="shown">Показано 7 из 78 заказов за сегодня</span><button>Все заказы →</button></div>
+          </section>
+        </div>
+
+        <div class="right">
+          <section class="card mrev rise" style="--t:.3s">
+            <svg class="waves" viewBox="0 0 340 380" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"><g>
+              <path d="M-10 20H0L20 22.1L40 23.8L60 24.8L80 24.9L100 24.1L120 22.5L140 20.5L160 18.3L180 16.5L200 15.3L220 15L240 15.6L260 17.1L280 19L300 21.2L320 23.1L340 24.5L360 25"/><path d="M-10 48L0 53.5L20 54.8L40 54.9L60 53.6L80 51.4L100 48.5L120 45.5L140 43L160 41.4L180 41L200 42L220 44L240 46.8L260 49.9L280 52.5L300 54.4L320 55L340 54.3L360 52.5"/><path d="M-10 76L0 84.8L20 83.1L40 80.1L60 76.3L80 72.5L100 69.3L120 67.4L140 67.1L160 68.4L180 71.1L200 74.8L220 78.7L240 82L260 84.3L280 85L300 84L320 81.6L340 78.1L360 74.2"/><path d="M-10 104L0 108.7L20 104.1L40 99.4L60 95.6L80 93.4L100 93.1L120 94.9L140 98.3L160 102.8L180 107.6L200 111.6L220 114.3L240 115L260 113.7L280 110.5L300 106.2L320 101.5L340 97.2L360 94.2"/><path d="M-10 132L0 129.8L20 128.1L40 127.1H60L80 128L100 129.6L120 131.6L140 133.8L160 135.6L180 136.7L200 137L220 136.3L240 134.9L260 132.9L280 130.7L300 128.8L320 127.5L340 127L360 127.5"/><path d="M-10 160L0 153.2H20L40 154.5L60 156.8L80 159.7L100 162.7L120 165.1L140 166.7L160 166.9L180 165.9L200 163.8L220 161L240 158L260 155.3L280 153.6L300 153L320 153.7L340 155.6L360 158.3"/><path d="M-10 188L0 181L20 184.1L40 187.9L60 191.7L80 194.8L100 196.6L120 196.9L140 195.5L160 192.7L180 189L200 185.1L220 181.8L240 179.6L260 179L280 180.1L300 182.6L320 186.1L340 190L360 193.5"/><path d="M-10 216L0 216.2L20 220.8L40 224.5L60 226.7L80 226.8L100 225L120 221.4L140 216.9L160 212.2L180 208.2L200 205.7L220 205L240 206.5L260 209.7L280 214L300 218.8L320 223L340 225.9L360 227"/><path d="M-10 244L0 248L20 248.9H40L60 248L80 246.3L100 244.3L120 242.1L140 240.3L160 239.2L180 239L200 239.7L220 241.2L240 243.3L260 245.4L280 247.3L300 248.6L320 249L340 248.5L360 247.2"/><path d="M-10 272L0 278.8L20 277.4L40 275.1L60 272.1L80 269.2L100 266.7L120 265.3L140 265.1L160 266.2L180 268.3L200 271.2L220 274.2L240 276.8L260 278.5L280 279L300 278.2L320 276.2L340 273.5L360 270.5"/><path d="M-10 300L0 303.7L20 299.9L40 296.1L60 293.1L80 291.3L100 291.1L120 292.6L140 295.5L160 299.2L180 303.1L200 306.3L220 308.4L240 309L260 307.8L280 305.2L300 301.7L320 297.8L340 294.3L360 291.9"/><path d="M-10 328L0 323L20 319.3L40 317.3L60 317.2L80 319.2L100 322.8L120 327.4L140 332.1L160 336L180 338.4L200 338.9L220 337.4L240 334.1L260 329.7L280 325L300 320.8L320 318L340 317L360 318.1"/>
+            </g></svg>
+            <div class="hd"><h3>Выручка за месяц</h3><span class="delta">↑ 8,0 %</span></div>
+            <div class="big" data-k="rev">18 432 000 ₽</div>
+            <div class="days" id="days"></div>
+            <div class="fcast"><i></i><span>Прогноз до 31 окт.</span><b>19 932 000 ₽</b></div>
+          </section>
+
+          <section class="card traffic rise" style="--t:.38s">
+            <h3>Источники трафика</h3>
+            <div class="tr">
+              <div class="donut" id="donut">
+                <svg width="132" height="132" viewBox="0 0 132 132" fill="none" stroke-width="14" stroke-linecap="round">
+                  <path data-s="0" pathLength="1" style="--t:.7s" stroke="#0E1A2B" d="M75.92 14.96C84.49 16.62 92.5 20.42 99.21 25.99C105.93 31.57 111.13 38.74 114.35 46.86C117.56 54.97 118.68 63.77 117.6 72.43C116.53 81.09 113.29 89.34 108.18 96.42"/>
+                  <path data-s="1" pathLength="1" style="--t:.95s" stroke="#1A64D6" d="M93.71 110C87.26 114.06 79.99 116.66 72.43 117.6C64.86 118.54 57.18 117.81 49.93 115.45C42.68 113.1 36.04 109.18 30.47 103.97C24.9 98.76 20.55 92.39 17.72 85.31"/>
+                  <path data-s="2" pathLength="1" style="--t:1.2s" stroke="#44E7D4" d="M14 65.82C14.04 53.78 18.26 42.13 25.93 32.86C33.61 23.58 44.26 17.26 56.08 14.96"/>
+                </svg>
+                <div class="mid"><b data-k="sess">63 176</b><small>сессий</small></div>
+                <span class="share pop" style="--t:1.1s;left:94px;top:37px">38 %</span>
+                <span class="share pop" style="--t:1.3s;left:30px;top:105px">34 %</span>
+                <span class="share pop" style="--t:1.5s;left:7px;top:23px">28 %</span>
+              </div>
+              <div class="leg">
+                <button class="lg" data-s="0"><span class="r1"><i style="background:#0E1A2B"></i><span>Прямые</span><span class="delta up">↑ 1 п.п.</span></span><small>24 007 сессий</small></button>
+                <button class="lg" data-s="1"><span class="r1"><i style="background:#1A64D6"></i><span>Рассылки</span><span class="delta up">↑ 2 п.п.</span></span><small>21 480 сессий</small></button>
+                <button class="lg" data-s="2"><span class="r1"><i style="background:#44E7D4"></i><span>Поиск</span><span class="delta dn">↓ 3 п.п.</span></span><small>17 689 сессий</small></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card pay rise" style="--t:.46s">
+            <div class="hd"><h3>Выплаты</h3><span>По понедельникам</span></div>
+            <p class="lbl">Доступно к выводу</p>
+            <div class="amt" data-k="pay" id="payAmt">2 418 040 ₽</div>
+            <p class="nx">Следующая выплата пн, 2 ноября •••• 4021</p>
+            <div class="pg" id="pg">
+              <svg width="293" height="152" viewBox="0 0 293 152" stroke="#1A64D6" stroke-opacity=".1"><path d="M.5 0v152M37.5 0v152M73.5 0v152M110.5 0v152M146.5 0v152M183.5 0v152M219.5 0v152M256.5 0v152M292.5 0v152" style="mix-blend-mode:multiply"/></svg>
+              <svg width="294" height="136" viewBox="0 0 294.418 135.5" fill="none" style="left:-1px;top:8px">
+                <defs><linearGradient id="pa" x1="147.9" y1="1.5" x2="147.9" y2="135.5" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#1A64D6" stop-opacity="0"/></linearGradient><linearGradient id="pl" x1="293.9" y1="62" x2=".9" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" fill="url(#pa)" d="M40.42 123.55C24.42 123.94 7.75 94.82 1.42 80.21V135.5H294.42V20.93C274.92 20.93 282.42 105.11 258.42 104.62C234.42 104.12 240.42 71.24 221.42 71.74C202.42 72.24 214.42 95.65 185.92 95.65C157.42 95.65 167.42 1.5 147.92 1.5C132.32 1.5 130.42 110.59 111.92 110.59C93.42 110.59 91.42 67.25 75.92 67.25C56.42 67.25 60.42 123.05 40.42 123.55Z"/>
+                <path class="line" id="payLine" pathLength="1" stroke="url(#pl)" stroke-width="2" d="M.92 80C7.25 94.67 23.92 123.9 39.92 123.5C59.92 123 55.92 67 75.42 67C90.92 67 92.92 110.5 111.42 110.5C129.92 110.5 131.82 1 147.42 1C166.92 1 156.92 95.5 185.42 95.5C213.92 95.5 201.92 72 220.92 71.5C239.92 71 233.92 104 257.92 104.5C281.92 105 274.42 20.5 293.92 20.5"/>
+              </svg>
+              <span class="cursor" id="pcur"><b id="pval"></b></span>
+            </div>
+            <div class="axis"><span>16 окт.</span><span>Баланс за 14 дней</span><span>Сегодня</span></div>
+            <div class="pacts"><button class="w" id="withdraw">Вывести</button><button class="o" id="hist">История</button></div>
+          </section>
+
+          <section class="card act rise" style="--t:.54s">
+            <div class="hd"><h3>Активность</h3><button>Вся лента</button></div>
+            <div class="feed" id="feed">
+              <div class="ev"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 9a6.75 6.75 0 1 0 1.7-4.7L2.25 6M2.25 2.25V6H6"/></svg></span><div class="tx"><div class="r1"><b>Оформлен возврат</b><small>14:04</small></div><p>#10478, 9 620 ₽, Анна Котова</p></div></div>
+              <div class="ev"><span class="ic w"><svg viewBox="0 0 18 18" fill="none" stroke="#8A5A00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3 13.5l-6-10.5a1.5 1.5 0 0 0-2.61 0l-6 10.5A1.5 1.5 0 0 0 3 15.75h12a1.5 1.5 0 0 0 1.3-2.25ZM9 6.75v3M9 12.75h.01"/></svg></span><div class="tx"><div class="r1"><b>Товар заканчивается</b><small>11:30</small></div><p>Льняная рубашка, осталось 6</p></div></div>
+              <div class="ev"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linejoin="round"><path d="M9 1.5l2.32 4.7 5.18.75-3.75 3.65.89 5.16L9 13.33l-4.64 2.43.89-5.16L1.5 6.95l5.18-.75L9 1.5Z"/></svg></span><div class="tx"><div class="r1"><b>Новый отзыв, 5 звёзд</b><small>Вчера</small></div><p>Шерстяной кардиган, «Сидит идеально»</p></div></div>
+              <div class="ev"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 1.5l-5.25 15-3-6.75-6.75-3 15-5.25ZM16.5 1.5L8.25 9.75"/></svg></span><div class="tx"><div class="r1"><b>Рассылка отправлена</b><small>Вт</small></div><p>«Осенние слои», 12 400 подписчиков</p></div></div>
+              <div class="ev"><span class="ic"><svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="15" height="9" rx="1.5"/><circle cx="9" cy="9" r="1.5"/><path d="M4.5 9h.01M13.5 9h.01"/></svg></span><div class="tx"><div class="r1"><b>Выплата отправлена</b><small>Пн</small></div><p>1 824 000 ₽ на •••• 4021</p></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const NS = 'http://www.w3.org/2000/svg';
+  const stage = $('#stage'), app = $('#app');
+  const fit = () => { const k = Math.min(innerWidth / 1596, innerHeight / 957, 1.2); stage.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  const nf = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ');
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+
+  /* счётчики */
+  const tween = (el, to, fmt, dur = 1300, delay = 0) => {
+    const from = +(el.dataset.v || 0); el.dataset.v = to;
+    const t0 = performance.now() + delay;
+    const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const F = {
+    orders: (v) => nf(v), done: (v) => nf(v), orders2: (v) => nf(v), check: (v) => nf(v) + ' ₽',
+    conv: (v) => v.toFixed(2).replace('.', ',') + ' %', rev: (v) => nf(v / 1000) + ' 000 ₽', sess: (v) => nf(v), pay: (v) => nf(v) + ' ₽'
+  };
+  const SETS = {
+    month: { orders: 2148, done: 1962, check: 8581, conv: 3.4, rev: 18432000, sess: 63176, sub: 'По дням, октябрь 2026', today: '18 432 000 ₽', fc: '19 932 000 ₽' },
+    week: { orders: 531, done: 488, check: 8710, conv: 3.52, rev: 4612000, sess: 15088, sub: 'По дням, 23–29 октября', today: '4 612 000 ₽', fc: '5 920 000 ₽' },
+    year: { orders: 21904, done: 20550, check: 8240, conv: 3.18, rev: 180480000, sess: 688710, sub: 'По месяцам, 2026', today: '180 480 000 ₽', fc: '218 300 000 ₽' }
+  };
+  const setKpi = (set, delay = 0) => {
+    $$('[data-k]').forEach((el) => { const k = el.dataset.k; if (k === 'pay') return; tween(el, k === 'orders2' ? set.orders : set[k], F[k], 1300, delay); });
+    $('#revSub').textContent = set.sub; $('#tToday').textContent = set.today; $('#tFc').textContent = set.fc;
+  };
+
+  /* основной график */
+  const H = { month: [189,190,208,222,177,156,170,197,209,219,224,189,170,175,203,226,237,229,196,186,185,204,239,257,235,196,208,203,216,229,253] };
+  H.week = H.month.map((h, i) => Math.round(h * (0.55 + 0.45 * Math.abs(Math.sin(i * 0.7 + 1))) + 20));
+  H.year = H.month.map((h, i) => Math.round(120 + 110 * (0.5 + 0.5 * Math.sin(i / 4.6 - 1.2)) + (i % 3) * 9));
+  const XL = { month: { 0: '1', 4: '5', 9: '10', 14: '15', 19: '20', 24: '25', 28: '29', 29: '30' }, week: { 0: '1', 6: '7', 13: '14', 20: '21', 28: '29', 29: '30' }, year: { 0: 'янв', 3: 'фев', 6: 'мар', 9: 'апр', 12: 'май', 15: 'июн', 18: 'июл', 21: 'авг', 24: 'сен', 27: 'окт', 29: 'ноя' } };
+  const gridG = $('#gridG'), barsG = $('#barsG'), xG = $('#xG');
+  [[335, '0'], [271, '200 тыс.'], [207, '400 тыс.'], [142, '600 тыс.'], [78, '800 тыс.'], [14, '1 млн']].forEach(([y, t]) => {
+    const r = document.createElementNS(NS, 'rect'); r.setAttribute('class', 'gl'); r.setAttribute('x', 56); r.setAttribute('y', y); r.setAttribute('width', 840); r.setAttribute('height', 1); gridG.append(r);
+    const tx = document.createElementNS(NS, 'text'); tx.setAttribute('class', 'yl'); tx.setAttribute('x', 0); tx.setAttribute('y', y + 4); tx.textContent = t; gridG.append(tx);
+  });
+  const bx = (i) => 60 + Math.round(i * 27.07);
+  let selected = 28, period = 'month';
+  const bars = H.month.map((h, i) => {
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', bx(i)); r.setAttribute('width', 20); r.setAttribute('rx', 10);
+    r.style.setProperty('--i', i);
+    r.setAttribute('class', 'b ' + (i > 28 ? 'fc' : i === selected ? 'sel' : 'fact'));
+    barsG.append(r);
+    r.addEventListener('mouseenter', () => i <= 28 && select(i));
+    r.addEventListener('click', () => i <= 28 && select(i));
+    return r;
+  });
+  const paintBars = (set) => H[set].forEach((h, i) => { bars[i].style.y = 335 - h + 'px'; bars[i].style.height = h + 'px'; });
+  paintBars('month');
+  const paintX = (set) => {
+    xG.innerHTML = '';
+    Object.entries(XL[set]).forEach(([i, t]) => { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('class', 'xl' + (+i === selected ? ' cur' : '')); tx.setAttribute('x', bx(+i) + 10); tx.setAttribute('y', 353); tx.setAttribute('text-anchor', 'middle'); tx.textContent = t; xG.append(tx); });
+  };
+  paintX('month');
+  const tip = $('#tip');
+  const MON = ['янв.', 'фев.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сен.', 'окт.', 'ноя.', 'дек.'];
+  function select(i) {
+    bars[selected].setAttribute('class', 'b fact'); selected = i; bars[i].setAttribute('class', 'b sel');
+    const h = H[period][i], val = h / 321 * (period === 'year' ? 20e6 : 1e6);
+    const x = bx(i) + 10 - 59, y = Math.max(-6, 335 - h - 92);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    const label = period === 'year' ? `${['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][Math.min(11, Math.floor(i / 2.6))]}` : (i === 28 ? 'Сегодня, 29 окт.' : `${i + 1} окт.`);
+    $('#tipD').textContent = label;
+    $('#tipV').textContent = nf(Math.round(val / 1000)) + ' 000 ₽';
+    $('#tipO').textContent = `${nf(val / 8600)} заказов`;
+    $$('.xl', xG).forEach((t) => t.classList.toggle('cur', t.getAttribute('x') == bx(i) + 10));
+  }
+  select(28);
+  $('#chart').addEventListener('mouseleave', () => select(28));
+
+  /* период */
+  const seg = $('#period'), pill = $('.pill', seg);
+  const movePill = () => { const b = $('button.on', seg); pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
+  movePill();
+  $$('button', seg).forEach((b) => b.addEventListener('click', () => {
+    if (b.classList.contains('on')) return;
+    $$('button', seg).forEach((x) => x.classList.toggle('on', x === b)); movePill();
+    period = b.dataset.p;
+    $('#chart').classList.add('morph'); paintBars(period); paintX(period); select(28);
+    setKpi(SETS[period]);
+  }));
+
+  /* правая выручка */
+  const days = $('#days');
+  [[106, '23'], [113, '24'], [104, '25'], [86, '26'], [92, '27'], [89, '28'], [95, '29', 'cur'], [101, '30', 'fc'], [112, '31', 'fc']].forEach(([h, d, c], i) => {
+    const el = document.createElement('div'); el.className = 'day ' + (c || ''); el.style.setProperty('--i', i);
+    el.innerHTML = `<i style="height:${h}px"></i>${d}`; days.append(el);
+  });
+
+  /* донат */
+  const donut = $('#donut');
+  $$('.lg').forEach((l) => {
+    l.addEventListener('mouseenter', () => { donut.classList.add('hl'); $$('path', donut).forEach((p) => p.classList.toggle('on', p.dataset.s === l.dataset.s)); });
+    l.addEventListener('mouseleave', () => donut.classList.remove('hl'));
+  });
+  $$('path', donut).forEach((p) => {
+    p.addEventListener('mouseenter', () => { donut.classList.add('hl'); p.classList.add('on'); });
+    p.addEventListener('mouseleave', () => { donut.classList.remove('hl'); p.classList.remove('on'); });
+  });
+
+  /* выплаты: курсор по графику */
+  const pg = $('#pg'), line = $('#payLine'), cur = $('#pcur'), pval = $('#pval');
+  const len = line.getTotalLength();
+  pg.addEventListener('mousemove', (e) => {
+    const r = pg.getBoundingClientRect(), k = (e.clientX - r.left) / r.width;
+    cur.style.left = Math.max(0, Math.min(292, k * 293)) + 'px';
+    let lo = 0, hi = len, x = k * 293;
+    for (let n = 0; n < 18; n++) { const m = (lo + hi) / 2; if (line.getPointAtLength(m).x < x) lo = m; else hi = m; }
+    const y = line.getPointAtLength(lo).y;
+    pval.textContent = nf(2418040 * (1.25 - y / 135 * 0.7) / 1000) + ' тыс. ₽';
+  });
+  $('#withdraw').addEventListener('click', () => {
+    const a = $('#payAmt'); if (+a.dataset.v === 0) return toast('Выводить пока нечего');
+    tween(a, 0, F.pay, 1100); toast('2 418 040 ₽ отправлены на карту •••• 4021');
+    addEvent('Выплата отправлена', 'Сейчас', '2 418 040 ₽ на •••• 4021', 'pay');
+  });
+  $('#hist').addEventListener('click', () => toast('История выплат откроется в полной версии'));
+
+  /* заказы */
+  const ORD = [
+    ['#10482', 'ЕС', 'Елена Смирнова', 'elena.smirnova@example.com', 'mail', '3 товара', 14200, 'paid', '15:42'],
+    ['#10481', 'ТА', 'Тимур Ахметов', 't.akhmetov@example.com', 'dir', '1 товар', 6850, 'wait', '15:18'],
+    ['#10480', 'ОН', 'Ольга Новикова', 'o.novikova@example.com', 'srch', '4 товара', 21490, 'sent', '14:55'],
+    ['#10479', 'ИМ', 'Иван Морозов', 'ivan.morozov@example.com', 'mail', '1 товар', 3900, 'paid', '14:31'],
+    ['#10478', 'АК', 'Анна Котова', 'anna.kotova@example.com', 'dir', '2 товара', 9620, 'ret', '13:47'],
+    ['#10477', 'МБ', 'Максим Белов', 'm.belov@example.com', 'mail', '2 товара', 12140, 'sent', '13:12'],
+    ['#10476', 'СЛ', 'София Лебедева', 's.lebedeva@example.com', 'srch', '1 товар', 5780, 'paid', '12:40']
+  ];
+  const CH = { mail: ['c-mail', 'Рассылки'], dir: ['c-dir', 'Прямые'], srch: ['c-srch', 'Поиск'] };
+  const ST = { paid: ['s-paid', 'Оплачен'], wait: ['s-wait', 'Ждёт оплаты'], sent: ['s-sent', 'Отправлен'], ret: ['s-ret', 'Возврат'] };
+  const rows = $('#rows');
+  const rowEl = (o, i) => {
+    const el = document.createElement('div');
+    el.className = 'row rise'; el.style.setProperty('--t', 0.55 + i * 0.05 + 's');
+    el.dataset.st = o[7]; el.dataset.q = (o[0] + ' ' + o[2] + ' ' + o[3]).toLowerCase();
+    el.innerHTML = `<span class="id">${o[0]}</span><span class="cust"><span class="av">${o[1]}</span><div><b>${o[2]}</b><small>${o[3]}</small></div></span><span class="ch"><i class="${CH[o[4]][0]}"></i>${CH[o[4]][1]}</span><span class="qty">${o[5]}</span><span class="sum r">${nf(o[6])} ₽</span><span class="status"><span class="${ST[o[7]][0]}">${ST[o[7]][1]}</span></span><span class="tm r">${o[8]}</span><button class="more" aria-label="Действия"><svg viewBox="0 0 20 20" fill="none" stroke="#566275" stroke-width="1.5"><circle cx="10" cy="10" r=".83"/><circle cx="15.83" cy="10" r=".83"/><circle cx="4.17" cy="10" r=".83"/></svg></button>`;
+    return el;
+  };
+  ORD.forEach((o, i) => rows.append(rowEl(o, i)));
+  let filter = 'all', q = '';
+  const applyF = () => {
+    let n = 0;
+    $$('.row', rows).forEach((r) => { const ok = (filter === 'all' || r.dataset.st === filter) && (!q || r.dataset.q.includes(q)); r.classList.toggle('hide', !ok); if (ok) n++; });
+    $('#empty').style.display = n ? 'none' : 'block';
+    $('#shown').textContent = `Показано ${n} из ${$('#todayN').textContent} заказов за сегодня`;
+  };
+  $$('.chip').forEach((c) => c.addEventListener('click', () => { $$('.chip').forEach((x) => x.classList.toggle('on', x === c)); filter = c.dataset.f; applyF(); }));
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); applyF(); });
+  $('#srchBtn').addEventListener('click', () => { $('#panel').scrollTo({ top: 560, behavior: 'smooth' }); setTimeout(() => $('#q').focus(), 500); });
+  $('#exp').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.remove('done'); void b.offsetWidth; b.classList.add('done'); toast('Файл заказов за сегодня готов'); });
+
+  /* живые заказы */
+  const NEW = [
+    ['ВП', 'Вера Павлова', 'v.pavlova@example.com', 'srch', '2 товара', 11380, 'paid'],
+    ['ДК', 'Денис Ковалёв', 'd.kovalev@example.com', 'mail', '1 товар', 4290, 'wait'],
+    ['ЮС', 'Юлия Соколова', 'yu.sokolova@example.com', 'dir', '3 товара', 17650, 'paid'],
+    ['ГР', 'Глеб Романов', 'g.romanov@example.com', 'srch', '1 товар', 7120, 'paid']
+  ];
+  let nextId = 10483, ni = 0, todayN = 78, mins = 44;
+  const addOrder = () => {
+    if (ni >= NEW.length) return;
+    const n = NEW[ni++]; mins += 3;
+    const o = ['#' + nextId++, n[0], n[1], n[2], n[3], n[4], n[5], n[6], `15:${String(mins).padStart(2, '0')}`];
+    const el = rowEl(o, 0); el.classList.remove('rise'); el.classList.add('new');
+    rows.prepend(el);
+    const rs = $$('.row', rows); if (rs.length > 7) rs[rs.length - 1].remove();
+    todayN++; $('#todayN').textContent = todayN;
+    const ord = $('[data-k="orders"]'); if (period === 'month') { tween(ord, +ord.dataset.v + 1, F.orders, 600); tween($('[data-k="orders2"]'), +ord.dataset.v, F.orders2, 600); }
+    applyF();
+    addEvent('Новый заказ', 'Сейчас', `${o[0]}, ${nf(n[5])} ₽, ${n[1]}`, 'order');
+    const b = $('#bell'); b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring');
+    if (period === 'month') { H.month[28] += 4; paintBars('month'); select(selected); }
+  };
+  const ICON = {
+    order: '<svg viewBox="0 0 18 18" fill="none" stroke="#1A64D6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 2.25h1.5l2 9.75h8.5l1.5-6.75H5"/><circle cx="7" cy="15" r="1"/><circle cx="13" cy="15" r="1"/></svg>',
+    pay: '<svg viewBox="0 0 18 18" fill="none" stroke="#0E1A2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4.5" width="15" height="9" rx="1.5"/><circle cx="9" cy="9" r="1.5"/></svg>'
+  };
+  function addEvent(t, when, p, kind) {
+    const el = document.createElement('div'); el.className = 'ev new';
+    el.innerHTML = `<span class="ic">${ICON[kind]}</span><div class="tx"><div class="r1"><b>${t}</b><small>${when}</small></div><p>${p}</p></div>`;
+    const feed = $('#feed'); feed.prepend(el);
+    const evs = $$('.ev', feed); if (evs.length > 5) evs[evs.length - 1].remove();
+  }
+  setInterval(addOrder, 7000);
+
+  /* рейл */
+  const nav = $('#nav'), ind = $('.ind', nav), ris = $$('.ri', nav);
+  ris.forEach((b, i) => b.addEventListener('click', () => {
+    ris.forEach((x) => x.classList.toggle('on', x === b)); ind.style.transform = `translateY(${i * 59}px)`;
+    if (i) toast(`Раздел «${$('.rtip', b).textContent}» в концепте не раскрыт`);
+  }));
+  $('#msgBtn').addEventListener('click', () => { $('#msgN').style.display = 'none'; toast('3 новых сообщения от покупателей'); });
+  $('#bell').addEventListener('click', (e) => { const b = e.currentTarget; b.classList.remove('ring'); void b.offsetWidth; b.classList.add('ring'); $('.dot', b).style.display = 'none'; toast('Все уведомления прочитаны'); });
+
+  /* старт */
+  $$('[data-k]').forEach((el) => (el.dataset.v = 0));
+  requestAnimationFrame(() => setTimeout(() => {
+    app.classList.add('play');
+    setKpi(SETS.month, 400);
+    tween($('#payAmt'), 2418040, F.pay, 1500, 700);
+    $$('.kpi .bar i').forEach((i) => (i.style.width = i.style.getPropertyValue('--w')));
+  }, 60));
+})();
+</script>
+<script>
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && parent!==window && !document.querySelector('dialog[open]') && !e.defaultPrevented)
+    parent.postMessage('portfolio:close','*')
+},true)
+</script></body>
+</html>

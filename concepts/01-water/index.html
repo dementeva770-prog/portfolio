@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Трекер воды — интерактивный концепт</title>
+<link rel="stylesheet" href="water.css?v=158">
+</head>
+<body>
+<div id="phone">
+  <main id="screen"></main>
+  <nav aria-label="Основное меню">
+    <svg class="shape" viewBox="0 0 358 96" aria-hidden="true"><path fill="white" d="M22 24H126C154 24 150 0 179 0S204 24 232 24H336Q358 24 358 46V73Q358 95 336 95H22Q0 95 0 73V46Q0 24 22 24Z"/></svg>
+    <div id="tabs"></div>
+  </nav>
+  <dialog aria-labelledby="heading"></dialog>
+  <output aria-live="polite"></output>
+</div>
+<script src="water.js?v=158"></script>
+<script>
+addEventListener('keydown',e=>{
+  if(e.key==='Escape' && parent!==window && !document.querySelector('dialog[open]') && !e.defaultPrevented)
+    parent.postMessage('portfolio:close','*')
+},true)
+</script></body></html>
