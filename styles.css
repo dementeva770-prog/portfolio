@@ -2033,3 +2033,36 @@ body[data-page=case] main .case-nav a {border-width:0 0 0 2px}
   #cases .case-card:last-child {min-height:0}
   body[data-page] .topbar.notch {-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);--glass:rgb(242 245 249 / 89%)}
 }
+
+/* v166: render the original plastic rim as eight PNG slices. This avoids
+   border-image clipping/compositing differences in Safari while retaining the
+   original texture, corners and seams. */
+.sleeve::before {
+  --frame-side:calc(var(--pass-width) * .0625);
+  --frame-top:calc(var(--pass-width) * .1015625);
+  content:""; position:absolute; pointer-events:none; z-index:2;
+  inset:0 calc(var(--pass-width) * -.011) 0;
+  border:0; border-image:none; -webkit-border-image:none;
+  background-color:transparent;
+  background-image:
+    url("assets/sleeve-tl.png"), url("assets/sleeve-tc.png"), url("assets/sleeve-tr.png"),
+    url("assets/sleeve-ml.png"), url("assets/sleeve-mr.png"),
+    url("assets/sleeve-bl.png"), url("assets/sleeve-bc.png"), url("assets/sleeve-br.png");
+  background-repeat:no-repeat;
+  background-position:
+    left top, center top, right top,
+    left 0 top var(--frame-top), right 0 top var(--frame-top),
+    left bottom, center bottom, right bottom;
+  background-size:
+    var(--frame-side) var(--frame-top),
+    calc(100% - var(--frame-side) - var(--frame-side)) var(--frame-top),
+    var(--frame-side) var(--frame-top),
+    var(--frame-side) calc(100% - var(--frame-top) - var(--frame-side)),
+    var(--frame-side) calc(100% - var(--frame-top) - var(--frame-side)),
+    var(--frame-side) var(--frame-side),
+    calc(100% - var(--frame-side) - var(--frame-side)) var(--frame-side),
+    var(--frame-side) var(--frame-side);
+  opacity:.46;
+  opacity:calc(.46 * var(--rim-opacity,1));
+}
+.sleeve .pass-punches {z-index:3;}
