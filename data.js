@@ -103,7 +103,7 @@ window.PORTFOLIO = {
       "value": "+20%",
       "label": "Конверсия в заказ в интернет-магазине пекарни",
       "context": "Ешь булки",
-      "href": "case-bakery.html"
+      "href": "#shop-bakery"
     },
     {
       "value": "+38%",

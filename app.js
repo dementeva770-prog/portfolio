@@ -291,16 +291,16 @@
   }
 
   const caseCard = (c, i = 0) => `
-    <${c.hideDetails ? "article" : "a"} class="case-card${c.hideDetails ? " case-card--unpublished" : ""}" id="work-${esc(c.id)}" ${c.hideDetails ? "" : `href="case-${encodeURIComponent(c.id)}.html"`} style="--d:${(i % 2) * 90}ms" aria-labelledby="project-${i} title-${i}">
+    <${c.presentationPending ? "article" : "a"} class="case-card${c.presentationPending ? " case-card--unpublished" : ""}" id="work-${esc(c.id)}" ${c.presentationPending ? "" : `href="case-${encodeURIComponent(c.id)}.html"`} style="--d:${(i % 2) * 90}ms" aria-labelledby="project-${i} title-${i}">
       <div class="case-art">${cover(c)}</div>
       <div class="case-body">
         <div class="case-meta" id="project-${i}"><span aria-hidden="true">${String(i+1).padStart(2,"0")}</span><div class="meta-parts">${c.meta.map(part=>`<span>${esc(part)}</span>`).join(" ")}</div></div>
         <h3 class="case-title" id="title-${i}">${typo(c.cardTitle || c.title)}</h3>
         <p class="case-desc">${typo(c.summary)}</p>
         <ul class="card-results">${c.results.map(r=>`<li class="case-outcome"><b>${esc(r.value)}</b><span>${typo(r.label)}</span></li>`).join("")}</ul>
-        ${c.hideDetails ? "" : `<span class="case-cta">${c.presentationPending ? "Смотреть описание" : "Смотреть кейс"}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>`}
+        ${c.presentationPending ? `<button type="button" class="case-cta" disabled aria-disabled="true">Смотреть описание<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>` : `<span class="case-cta">Смотреть кейс<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>`}
       </div>
-    </${c.hideDetails ? "article" : "a"}>`;
+    </${c.presentationPending ? "article" : "a"}>`;
 
   const B = P.badge || {};
   const T = D.titles || {};
@@ -421,7 +421,7 @@
         <div class="proj-result"><p><b>Результат</b> — ${typo(pr.result)}</p></div>
         <p class="proj-problem"><b>Проблема</b> — ${typo(pr.problem)}</p>
         <p class="proj-solution"><b>Решение</b> — ${typo(pr.solution)}</p>
-        ${pr.caseId ? `<a class="exp-detail" href="case-${pr.caseId}.html">Открыть кейс ${pr.caseId==="bakery"?"«Ешь булки»":"Fine Craft"} ↗</a>` : ""}
+        ${pr.caseId && D.cases.some(c=>c.id===pr.caseId && !c.presentationPending) ? `<a class="exp-detail" href="case-${pr.caseId}.html">Открыть кейс ${pr.caseId==="bakery"?"«Ешь булки»":"Fine Craft"} ↗</a>` : ""}
       </article>`;
     const exp = D.experience.map((e) => `
       <li class="exp">
@@ -658,8 +658,8 @@
     document.body.dataset.project = c.id;
     const next = list[(idx + 1) % list.length];
     document.title = `${c.title} — ${P.fullName}`;
-    // Hide the unfinished Teriberka article from public navigation without discarding its source.
-    if (c.hideDetails) {
+    // Pending portfolio articles cannot be opened, including by legacy case URLs.
+    if (c.presentationPending || c.hideDetails) {
       if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `${topbar(back)}<main class="container not-found"><h1 class="h2">${typo(c.title)}</h1><p>Кейс в процессе оформления</p><a class="btn btn--dark" href="index.html#work-${esc(c.id)}">К списку кейсов</a></main>${contactsBlock()}`;
       return;
     }
