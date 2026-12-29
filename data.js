@@ -103,7 +103,7 @@ window.PORTFOLIO = {
       "value": "+20%",
       "label": "Конверсия в заказ в интернет-магазине пекарни",
       "context": "Ешь булки",
-      "href": "case.html?id=bakery"
+      "href": "case-bakery.html"
     },
     {
       "value": "+38%",
@@ -1715,7 +1715,7 @@ window.PORTFOLIO = {
       ],
       "color": "#dfcbb1",
       "colorSoft": "#f6f0e7",
-      "pattern": "waves",
+      "pattern": "craftWaves",
       "results": [
         {
           "value": "17",

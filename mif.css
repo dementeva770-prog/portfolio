@@ -2,8 +2,8 @@
 .mi-cover{display:block;width:100%;--c1:#abc4fa;--c2:#e7eeff;container-type:inline-size}
 .mi-cover img,.mi-screen img{display:block;width:100%;height:auto}
 .mi-monitor,.mi-phone{display:block;position:absolute;overflow:hidden;background:white;box-shadow:0 2cqw 6cqw -1cqw #182a6145}
-.mi-monitor{left:12%;top:19%;width:70%;aspect-ratio:1.48;border-radius:1.6cqw}
-.mi-phone{right:11%;bottom:13%;width:19%;aspect-ratio: .48;border:.7cqw solid #1c1c22;border-radius:2.6cqw;transition:translate .5s var(--ease)}
+.mi-monitor{left:11%;top:20%;width:70%;height:58%;min-height:0;max-height:58%;border-radius:1.6cqw}
+.mi-phone{right:11%;bottom:12%;width:17%;height:45%;min-height:0;max-height:45%;border:.7cqw solid #1c1c22;border-radius:2.4cqw;transition:translate .5s var(--ease)}
 .case-card:hover .mi-phone{translate:0 -2cqw}
 @media(prefers-reduced-motion:reduce){.case-card:hover .mi-phone{translate:none}}
 
@@ -165,3 +165,4 @@
 .mif .mi-compare .mi-screen{align-self:start}
 .mif .mi-compare .mi-screen img{width:100%;height:auto}
 .mif .mi-map [data-node=ready]{margin-top:12px}
+.mi-cover .mi-monitor img,.mi-cover .mi-phone img {position:absolute;inset:0 auto auto 0;display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:top left;}

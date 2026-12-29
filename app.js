@@ -82,6 +82,7 @@
     rays: [{ k: "rays", x: 50, y: 50, s: 150, r: 0, spin: 1 }],
     blobs: [{ k: "flower", x: 82, y: 42, s: 78, r: 8, spin: 1 }, { k: "flower", x: 12, y: 70, s: 58, r: 25 }, { k: "flower", x: 20, y: 12, s: 26, r: 10, spin: 1 }],
     waves: [{ k: "rainbow", x: 24, y: 92, s: 120, r: 0 }, { k: "rainbow", x: 88, y: 24, s: 46, r: 180 }],
+    craftWaves: [{ k: "rainbow", x: 24, y: 108, s: 120, r: 0 }, { k: "rainbow", x: 88, y: -8, s: 52, r: 180 }],
     stripes: [{ k: "burst", x: 80, y: 34, s: 66, r: 8, spin: 1 }, { k: "burst", x: 14, y: 74, s: 44, r: -12 }, { k: "burst", x: 26, y: 16, s: 18, r: 0 }],
   };
   const halftone = (pattern) =>
@@ -150,7 +151,7 @@
     const count=tiles.length, secondsPerCard=6.5;
     const toggle=$('#ui [data-playback]');
     let active=0, frame, drag, moved=false, hovering=false, keyboard=false;
-    let visible=false, autoplay=!motion.matches, position=0, pitch=1;
+    let visible=false, autoplay=!motion.matches && !(navigator.connection && (navigator.connection.saveData || /(^|-)2g|3g/.test(navigator.connection.effectiveType||""))), position=0, pitch=1;
     let raf=0, prev=0, delay=0, waitUntil=0, tween=null, wheelTimer=0;
     const mod=x=>((x%count)+count)%count;
     function paint(){
@@ -290,7 +291,7 @@
   }
 
   const caseCard = (c, i = 0) => `
-    <${c.hideDetails ? "article" : "a"} class="case-card${c.hideDetails ? " case-card--unpublished" : ""}" id="work-${esc(c.id)}" ${c.hideDetails ? "" : `href="case.html?id=${encodeURIComponent(c.id)}"`} style="--d:${(i % 2) * 90}ms" aria-labelledby="project-${i} title-${i}">
+    <${c.hideDetails ? "article" : "a"} class="case-card${c.hideDetails ? " case-card--unpublished" : ""}" id="work-${esc(c.id)}" ${c.hideDetails ? "" : `href="case-${encodeURIComponent(c.id)}.html"`} style="--d:${(i % 2) * 90}ms" aria-labelledby="project-${i} title-${i}">
       <div class="case-art">${cover(c)}</div>
       <div class="case-body">
         <div class="case-meta" id="project-${i}"><span aria-hidden="true">${String(i+1).padStart(2,"0")}</span><div class="meta-parts">${c.meta.map(part=>`<span>${esc(part)}</span>`).join(" ")}</div></div>
@@ -384,64 +385,29 @@
   // ---------- главная ----------
   // Пружинит только большой бейдж, сама прокрутка остаётся нативной.
   function initCover(cover, pass) {
-    if (matchMedia("(max-width: 720px)").matches) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const clamp = t => Math.min(1, Math.max(0, t));
-    const rim = $(".pass-punches", pass);
-    let rimHeight, lastRim = -1;
-    let frame = 0, time = 0, previousY = scrollY;
-    let offset = 0, speed = 0, applied = 0;
-    function update(now) {
-      frame = 0;
-      const dt = time ? Math.min(.034, Math.max(.001, (now - time) / 1000)) : 1 / 60;
-      const delta = scrollY - previousY;
-      previousY = scrollY;
-      const top = pass.getBoundingClientRect().top - applied;
-      if (!motion.matches && top > 0 && top < innerHeight) {
-        const target = Math.min(12, innerHeight * .014) * Math.tanh(delta / (dt * 480));
-        const steps = Math.ceil(dt * 120), step = dt / steps;
-        for (let i = 0; i < steps; i++) {
-          speed += ((target - offset) * 225 - speed * 14) * step;
-          offset += speed * step;
-        }
-        if (Math.abs(offset) > .025 || Math.abs(speed) > .25) {
-          frame = requestAnimationFrame(update);
-        }
+    if (!cover || !pass || matchMedia("(max-width: 720px)").matches) return;
+    const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    const rim=$(".pass-punches",pass);
+    let rimHeight=1, frame=0, last=-1;
+    const update=()=>{
+      frame=0;
+      const top=pass.getBoundingClientRect().top;
+      const v=Math.min(1,Math.max(0,1+top/rimHeight));
+      if(Math.abs(v-last)>.005){last=v;pass.style.setProperty("--rim-opacity",v*v*(3-2*v));}
+      if(cover.classList.contains("intro-screen")){
+        const hidden=!motion.matches&&top<=0;
+        if(cover.inert!==hidden)cover.inert=hidden;
       }
-      if (!frame) offset = speed = 0;
-      time = frame ? now : 0;
-      // У краёв экрана гасим отклик, чтобы не смещать карточки и якорные ссылки.
-      const edge = clamp(Math.min(top, innerHeight - top) / (innerHeight * .14));
-      const shift = offset * edge * edge * (3 - 2 * edge);
-      if (shift !== applied) {
-        applied = shift;
-        pass.style.translate = shift ? `0 ${shift}px` : "";
-      }
-      // Пока верхняя кромка выходит из кадра, растворяются и боковые швы.
-      const remaining = clamp(1 + (top + shift) / rimHeight);
-      if (remaining !== lastRim) {
-        lastRim = remaining;
-        pass.style.setProperty("--rim-opacity", remaining * remaining * (3 - 2 * remaining));
-      }
-      if (cover.classList.contains("intro-screen")) {
-        const hidden = !motion.matches && top + shift <= 0;
-        if (cover.inert !== hidden) cover.inert = hidden;
-      }
-    }
-    function measure() {
-      cancelAnimationFrame(frame);
-      rimHeight = Math.max(1, rim.offsetHeight);
-      time = speed = offset = 0;
-      previousY = scrollY;
-      cover.style.setProperty("--pin", Math.min(0, innerHeight - cover.offsetHeight) + "px");
-      update(performance.now());
-    }
-    new ResizeObserver(measure).observe(cover);
-    window.addEventListener("resize", measure);
-    motion.addEventListener("change", measure);
-    window.addEventListener("scroll", () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    }, {passive:true});
+    };
+    const measure=()=>{
+      rimHeight=Math.max(1,rim?.offsetHeight||1);
+      cover.style.setProperty("--pin",Math.min(0,innerHeight-cover.offsetHeight)+"px");
+      update();
+    };
+    if("ResizeObserver" in window)new ResizeObserver(measure).observe(cover);
+    addEventListener("resize",measure,{passive:true});
+    motion.addEventListener("change",measure);
+    addEventListener("scroll",()=>{if(!frame)frame=requestAnimationFrame(update)},{passive:true});
     measure();
   }
 
@@ -455,7 +421,7 @@
         <div class="proj-result"><p><b>Результат</b> — ${typo(pr.result)}</p></div>
         <p class="proj-problem"><b>Проблема</b> — ${typo(pr.problem)}</p>
         <p class="proj-solution"><b>Решение</b> — ${typo(pr.solution)}</p>
-        ${pr.caseId ? `<a class="exp-detail" href="case.html?id=${pr.caseId}">Открыть кейс ${pr.caseId==="bakery"?"«Ешь булки»":"Fine Craft"} ↗</a>` : ""}
+        ${pr.caseId ? `<a class="exp-detail" href="case-${pr.caseId}.html">Открыть кейс ${pr.caseId==="bakery"?"«Ешь булки»":"Fine Craft"} ↗</a>` : ""}
       </article>`;
     const exp = D.experience.map((e) => `
       <li class="exp">
@@ -483,7 +449,7 @@
       ["Ещё обо мне",`<ul class="facts">${a.facts.map((x) => `<li>${typo(x)}</li>`).join("")}</ul>`],
     ];
 
-    $("#app").innerHTML = `
+    if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `
       ${homeHeader()}
       <main>
         <div class="intro-track">
@@ -685,7 +651,7 @@
     const idx = list.findIndex((c) => c.id === id);
     const back = `<a class="back" href="index.html#${idx<0?"all-projects":"work-"+id}">← Все кейсы</a>`;
     if (idx === -1) {
-      $("#app").innerHTML = `${topbar(back)}<main class="container not-found"><h1 class="h2">Кейс не найден</h1><a class="btn btn--dark" href="index.html#cases">К списку кейсов</a></main>`;
+      if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `${topbar(back)}<main class="container not-found"><h1 class="h2">Кейс не найден</h1><a class="btn btn--dark" href="index.html#cases">К списку кейсов</a></main>`;
       return;
     }
     const c = list[idx];
@@ -694,11 +660,11 @@
     document.title = `${c.title} — ${P.fullName}`;
     // Hide the unfinished Teriberka article from public navigation without discarding its source.
     if (c.hideDetails) {
-      $("#app").innerHTML = `${topbar(back)}<main class="container not-found"><h1 class="h2">${typo(c.title)}</h1><p>Кейс в процессе оформления</p><a class="btn btn--dark" href="index.html#work-${esc(c.id)}">К списку кейсов</a></main>${contactsBlock()}`;
+      if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `${topbar(back)}<main class="container not-found"><h1 class="h2">${typo(c.title)}</h1><p>Кейс в процессе оформления</p><a class="btn btn--dark" href="index.html#work-${esc(c.id)}">К списку кейсов</a></main>${contactsBlock()}`;
       return;
     }
     if (c.id === "mif") {
-      window.renderMif({ c, nav: caseNav, bar: topbar(back), footer: contactsBlock(), shapes: halftone(c.pattern), introCover: cover(c, { big: true, showResult: false }) });
+      window.renderMif({ c, nav: caseNav, bar: topbar(back), footer: contactsBlock(), shapes: halftone(c.pattern) });
       return initCaseNav();
     }
     if (c.id === "tours") return renderTours(c, back);
@@ -727,13 +693,12 @@
         </div>
       </section>`).join("");
 
-    $("#app").innerHTML = `
+    if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `
       ${topbar(back)}
       <main>
         ${caseHero(c)}
         <section class="container">
           ${caseResults(c.results)}
-          <div class="reveal">${cover(c, { big: true })}</div>
         </section>
         <div class="container case-layout">
           ${navItems.length ? caseNav(navItems) : ""}
@@ -808,7 +773,7 @@
   function renderTours(c, back) {
     const {status, note, sections} = c.article;
     const nav = [["problem", "Продуктовая проблема"], ["solutions", "Решения"], ["impact", "Результаты"]];
-    $("#app").innerHTML = `${topbar(back)}
+    if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `${topbar(back)}
       <main class="case-study case-article tours">
         <header class="container case-hero">
           <div class="label meta-parts">${[c.tag,c.company,c.duration,c.platforms.join(" и ")].map(part=>`<span>${esc(part)}</span>`).join(" ")}</div>
@@ -819,7 +784,6 @@
           ${caseResults(c.results)}
           <p class="tour-note">${typo(note)}</p>
         </header>
-        <div class="container study-images">${cover(c, { big: true, showResult: false })}</div>
         <div class="container case-layout">
           ${caseNav(nav)}
           <article class="case-content">
@@ -843,13 +807,12 @@
     const { intro, status, sections, link } = c.article;
     const navItems = [["problem", "Продуктовая проблема"], ["solutions", "Решения"], ["impact", "Результаты"]]
       .filter(([id]) => sections.some((section) => section.id === id));
-    $("#app").innerHTML = `
+    if (!$("#app").hasAttribute("data-static")) $("#app").innerHTML = `
       ${topbar(back)}
       <main class="case-study case-article">
         ${caseHero(c)}
         <section class="container study-opening">
           ${caseResults(c.results)}
-          <div class="study-images reveal">${cover(c, { big: true, showResult: false })}</div>
           <div class="prose study-intro">
             ${studyParagraphs(intro)}
             ${link ? `<p><a class="btn btn--dark" href="${esc(link.url)}" ${ext}>${typo(link.label)}</a></p>` : ""}
@@ -982,7 +945,6 @@
         <div><h3>Моя работа</h3><ul><li>Аудит сценария и анализ обращений</li><li>Макеты для веба и приложения</li><li>Проверка переходов перед релизом</li></ul></div>
         <div><h3>Результаты</h3><ul>${c.results.map(r=>`<li><strong>${esc(r.value)}</strong> ${typo(r.label)}</li>`).join("")}</ul></div>
       </div>
-      <div class="study-images intro-cover">${cover(c, { big: true, showResult: false })}</div>
       <div class="nova-layout">${caseNav(nav)}
       <article class="nova-body">
         ${sec('problem','Продуктовая проблема',`<div class="nova-pair nova-problems">${[
@@ -1332,7 +1294,7 @@
         io.unobserve(en.target);
       });
     }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
-    document.documentElement.classList.add("reveal-ready");
+    // text remains visible even if the device renders or loads scripts slowly
     els.forEach((el) => io.observe(el));
   }
 

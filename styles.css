@@ -1703,7 +1703,7 @@ body[data-page="home"] {overflow-x:clip; --contact-overlap:clamp(68px,12svh,144p
   content:"";position:absolute;pointer-events:none;inset:0;z-index:-2;
   border-radius:var(--corner) var(--corner) 0 0;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.69' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.15' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("assets/grain167.png"),
     repeating-linear-gradient(117deg,#b8c9df22 0,transparent 10vw,#fff5 16vw,#fff1 17vw,transparent 21vw,#b6c6df2a 37vw,#fff4 48vw,#fff2 49vw,transparent 59vw,#b8c9df22 78vw);
 }
 .project-pass .case-card:first-child .case-body {position:relative;isolation:isolate}
@@ -2037,7 +2037,7 @@ body[data-page=case] main .case-nav a {border-width:0 0 0 2px}
 /* v166: render the original plastic rim as eight PNG slices. This avoids
    border-image clipping/compositing differences in Safari while retaining the
    original texture, corners and seams. */
-.sleeve::before {
+:is(.project-pass,.profile-pass).sleeve::before {
   --frame-side:calc(var(--pass-width) * .0625);
   --frame-top:calc(var(--pass-width) * .1015625);
   content:""; position:absolute; pointer-events:none; z-index:2;
@@ -2065,4 +2065,24 @@ body[data-page=case] main .case-nav a {border-width:0 0 0 2px}
   opacity:.46;
   opacity:calc(.46 * var(--rim-opacity,1));
 }
-.sleeve .pass-punches {z-index:3;}
+:is(.project-pass,.profile-pass).sleeve .pass-punches {z-index:3;}
+
+/* v167: no grey frame over the footer; the black block is independent. */
+.contact-pass::before,.contact-pass::after{content:none!important;display:none!important;background:none!important;border:0!important}
+.contact-pass{background:#101012!important}
+/* Smooth exit of carousel cards: no frame around the carousel or abrupt crop. */
+#ui .shots-track {
+  border:0;box-shadow:none;background:none;
+  --edge-fade:clamp(14px,2.2vw,34px);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--edge-fade),#000 calc(100% - var(--edge-fade)),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 var(--edge-fade),#000 calc(100% - var(--edge-fade)),transparent 100%);
+}
+@media(max-width:720px){#ui .shots-track{--edge-fade:10px}}
+/* Don't conceal the introductory copy while waiting for scripts or fonts. */
+.hello span{opacity:1;transform:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .hero-badge{animation-duration:620ms;animation-name:badge-arrival-light}
+  @keyframes badge-arrival-light{0%{opacity:1;translate:0 -9%}70%{opacity:1;translate:0 1%}100%{opacity:1;translate:0 0}}
+}
+/* Keep the original text and images visible; decorative motion is non-blocking. */
+.reveal,html.reveal-ready .reveal:not(.is-in){opacity:1;transform:none}

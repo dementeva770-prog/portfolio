@@ -161,8 +161,8 @@
     <div><dt>нашли книгу в прототипе. В старой версии — 6 из 10</dt><dd>8 из 10</dd></div>
     <div><dt>на поиск в прототипе. В старой версии — 15 минут</dt><dd>1 мин</dd></div>
   </dl>`;
-  window.renderMif=({c,nav,bar,footer,introCover})=>{
-    document.getElementById('app').innerHTML=bar+`
+  window.renderMif=({c,nav,bar,footer})=>{
+    if (!document.getElementById('app').hasAttribute('data-static')) document.getElementById('app').innerHTML=bar+`
     <main class="case-study case-autobet whiteout container mif">
       <header class="wo-head">
         <div><h1>${c.title}</h1>
@@ -176,7 +176,6 @@
         <div><h3>Моя работа</h3><ul><li>UX/UI-аудит и анализ других сервисов</li><li>Сценарии, макеты и интерактивные прототипы</li><li>Сравнительное тестирование с 10 участниками</li></ul></div>
         <div><h3>Результаты тестирования</h3><ul><li>Книгу нашли 8 из 10 участников против 6 из 10</li><li>Поиск занял 1 минуту вместо 15 минут</li><li>В тестировании участвовали 10 человек</li></ul></div>
       </div>
-      <div class="study-images intro-cover">${introCover}</div>
       <div class="nova-layout">${nav([['problem','Продуктовая проблема'],['solutions','Решения'],['impact','Результаты']])}
       <article class="nova-body">
         <section class="nova-section" id="problem">

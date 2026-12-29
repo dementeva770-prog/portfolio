@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Развитие интерфейса сервиса для операторов после MVP — Настя Дементьева</title>
+<link rel="stylesheet" href="bundle-167.css">
+<script src="bundle-167.js" defer></script>
+</head>
+<body data-page="case" data-case-id="game-interface" data-project="game-interface" id="top">
+  <div id="app" data-static>
+      
+    <header class="topbar notch">
+      <a class="back" href="index.html#work-game-interface">← Все кейсы</a>
+      <nav class="topnav" aria-label="Разделы">
+<a href="index.html#cases">Проекты</a><a href="index.html#experience">Опыт</a><a href="index.html#about">Обо мне</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn--sm btn--lime" href="https://t.me/admstacy" target="_blank" rel="noopener">Написать</a>
+    </header>
+      <main class="case-study case-article">
+        <section class="container case-hero">
+      <span class="label">Проект под NDA</span>
+      <h1 class="case-h1 reveal">Развитие интерфейса сервиса для операторов после MVP</h1>
+      <dl class="meta-table reveal" style="--d:100ms"><dt>Проблема</dt><dd>В MVP пользователям было трудно проверить выбранную сумму, управлять текущим раундом и посмотреть результат прошлой ставки</dd><dt>Год</dt><dd>2026</dd><dt>Длительность</dt><dd>Около 2 месяцев</dd><dt>Моя роль</dt><dd>Доработала сценарии управления, коэффициенты и историю ставок, подготовила решения к релизу</dd><dt>Платформы</dt><dd><div class="tags"><span class="tag tag--lime">Веб</span><span class="tag tag--lime">Приложение</span><span class="tag tag--lime">Desktop</span><span class="tag tag--lime">Mobile</span></div></dd><dt>Статус проекта</dt><dd>Решения внедрены, игра прошла сертификацию. Проект под NDA</dd></dl>
+    </section>
+        <section class="container study-opening">
+          <div class="results-band">
+    <div class="rb reveal" style="--d:0ms">
+      <div class="hl-value" data-count="+6 п. п.">+6 п. п.</div>
+      <p>конверсия в первую принятую ставку</p>
+      <p class="label">62% → 68%</p>
+    </div><div class="rb reveal" style="--d:80ms">
+      <div class="hl-value" data-count="−3 п. п.">−3 п. п.</div>
+      <p>попытки настройки ставки с ошибкой</p>
+      <p class="label">8% → 5%</p>
+    </div>
+  </div>
+          <div class="prose study-intro">
+            
+            
+          </div>
+        </section>
+        <div class="container case-layout">
+          <aside class="case-nav">
+      <nav aria-label="Разделы кейса"><ul><li><a href="#problem">Продуктовая проблема</a></li><li><a href="#solutions">Решения</a></li><li><a href="#impact">Результаты</a></li></ul></nav>
+    </aside>
+          <article class="case-content">
+            
+    <section class="case-section" id="problem" aria-labelledby="problem-heading">
+      <h2 id="problem-heading">Продуктовая проблема</h2>
+      <div class="prose study-body"><p>MVP позволял пройти основной сценарий, но не давал достаточно информации, чтобы контролировать ставку и проверить результат. Для бизнеса это требования сертификации</p><div class="article-table-wrap" role="region" aria-label="Проблема — Причина — Направление доработки" tabindex="0">
+        <table class="article-table">
+          <thead><tr><th scope="col">Проблема</th><th scope="col">Причина</th><th scope="col">Направление доработки</th></tr></thead>
+          <tbody><tr><th scope="row">Выбранную сумму не проверить на мобильном</th><td>Сумма видна только в настройках</td><td>Вывести сумму на основной экран</td></tr><tr><th scope="row">Кнопка «Играть» смещается на десктопе</th><td>Появление «Забрать» меняет расположение</td><td>Закрепить места кнопок</td></tr><tr><th scope="row">Результат прошлой ставки не проверить</th><td>Нет истории операций</td><td>Добавить историю с подробностями</td></tr><tr><th scope="row">Игровому полю тесно на мобильном</th><td>Коэффициенты занимают боковую часть</td><td>Перенести коэффициенты наверх</td></tr></tbody>
+        </table>
+      </div></div>
+    </section>
+    <section class="case-section" id="discovery" aria-labelledby="discovery-heading">
+      <h2 id="discovery-heading">Исследования и UX-аудит</h2>
+      <div class="prose study-body"><p>Изучила требования и продуктовые метрики, прошла сценарии настройки, раунда и его завершения. Основные пользователи играют с мобильных устройств</p></div>
+    </section>
+    <section class="case-section" id="jobs" aria-labelledby="jobs-heading">
+      <h2 id="jobs-heading">Задачи пользователя (JTBD)</h2>
+      <div class="prose study-body"><h3>Управление раундом</h3><div class="study-jobs"><blockquote>Когда я настраиваю ставку и прохожу раунд, я хочу видеть выбранную сумму, коэффициенты и доступные действия, чтобы понимать состояние игры и принимать следующее решение</blockquote></div><h3>Проверка результата</h3><div class="study-jobs"><blockquote>Когда я хочу разобраться в результате ставки, я хочу найти операцию и посмотреть её подробности, чтобы понять, как изменился баланс</blockquote></div></div>
+    </section>
+    <section class="case-section" id="user-flow" aria-labelledby="user-flow-heading">
+      <h2 id="user-flow-heading">Путь пользователя</h2>
+      <div class="prose study-body"><h3>Настроить ставку и пройти раунд</h3><ol class="chain"><li>Выбрать сумму ставки</li><li>Проверить выбранное значение</li><li>Нажать «Играть»</li><li>Выбрать ячейку в строке игрового поля</li><li>Продолжить раунд или забрать выигрыш, когда действие доступно</li><li>Получить сообщение о результате</li></ol><h3>Проверить завершённую ставку</h3><ol class="chain"><li>Открыть историю через кнопку с иконкой часов</li><li>Найти нужную операцию в списке</li><li>Посмотреть время, сумму ставки, коэффициент и выигрыш</li><li>Раскрыть строку для просмотра дополнительных данных, включая баланс до и после операции</li></ol><p>Предусмотрела одновременное раскрытие нескольких строк, чтобы открытие следующей операции не закрывало уже выбранные подробности</p></div>
+    </section>
+    <section class="case-section" id="solutions" aria-labelledby="solutions-heading">
+      <h2 id="solutions-heading">Решения</h2>
+      <div class="prose study-body"><h3>Расположение управления</h3><div class="cmp cmp-text"><div><b>До</b><p>«Забрать» смещает «Играть»</p></div><div><b>После</b><p>Кнопки остаются на местах</p></div></div><p>Действие не меняет позицию по ходу раунда</p><h3>Сумма ставки</h3><div class="cmp cmp-text"><div><b>До</b><p>Видна только в настройках</p></div><div><b>После</b><p>Выведена на основной экран</p></div></div><p>Проверка без повторного открытия настроек</p><h3>Мобильная композиция</h3><div class="cmp cmp-text"><div><b>До</b><p>Коэффициенты сбоку</p></div><div><b>После</b><p>Коэффициенты наверху</p></div></div><p>Игровое поле встало по центру</p><h3>Точность коэффициентов</h3><div class="cmp cmp-text"><div><b>До</b><p>Плашки не рассчитаны на длинные значения</p></div><div><b>После</b><p>Помещаются 3 знака после запятой</p></div></div><p>Значение читается на разных экранах</p><h3>Обратная связь</h3><div class="cmp cmp-text"><div><b>До</b><p>Состояние раунда неочевидно</p></div><div><b>После</b><p>Баннеры: нужна ставка, выигрыш, проигрыш</p></div></div><p>Понятно, что произошло и что делать дальше</p><h3>История ставок</h3><div class="cmp cmp-text"><div><b>До</b><p>Истории нет</p></div><div><b>После</b><p>Список и раскрываемые подробности</p></div></div><p>Видно, как изменился баланс</p></div>
+    </section>
+    <section class="case-section" id="impact" aria-labelledby="impact-heading">
+      <h2 id="impact-heading">Результаты</h2>
+      <div class="prose study-body"><p>Все разработанные решения вошли в релиз. После доработок игра прошла сертификацию</p><p>Обновлённую версию сравнили с MVP за 4 недели до и 4 недели после релиза</p><div class="article-table-wrap" role="region" aria-label="Метрика — MVP — После обновления — Изменение" tabindex="0">
+        <table class="article-table">
+          <thead><tr><th scope="col">Метрика</th><th scope="col">MVP</th><th scope="col">После обновления</th><th scope="col">Изменение</th></tr></thead>
+          <tbody><tr><th scope="row">Конверсия из открытия игры в первую принятую ставку</th><td>62%</td><td>68%</td><td>+6 п. п.</td></tr><tr><th scope="row">Доля попыток настройки ставки с ошибкой</th><td>8%</td><td>5%</td><td>−3 п. п.</td></tr></tbody>
+        </table>
+      </div><p>К ошибкам настройки относились попытки подтвердить ставку с пустым полем суммы или недопустимым значением</p><p>После обновления больше пользователей доходили до первой принятой ставки, а доля попыток настройки с ошибкой снизилась</p><p>Сравнение проводили до и после релиза, поэтому показатели отражают изменения после обновления в целом. Отдельный вклад конкретных дизайн-решений не измерялся</p></div>
+    </section>
+          </article>
+        </div>
+        <section class="container case-results-end" aria-label="Результаты">
+      <div class="label">Ключевые показатели</div>
+      <div class="results-band">
+    <div class="rb reveal" style="--d:0ms">
+      <div class="hl-value" data-count="+6 п. п.">+6 п. п.</div>
+      <p>конверсия в первую принятую ставку</p>
+      <p class="label">62% → 68%</p>
+    </div><div class="rb reveal" style="--d:80ms">
+      <div class="hl-value" data-count="−3 п. п.">−3 п. п.</div>
+      <p>попытки настройки ставки с ошибкой</p>
+      <p class="label">8% → 5%</p>
+    </div>
+  </div>
+    </section>
+      </main>
+      
+    <footer class="contacts" id="contacts">
+      
+      <div class="container">
+        <h2 class="contacts-h reveal" aria-label="Вы нашли дизайнера">Вы нашли <span class="hd-s hd-s--under">дизайнера<svg class='hd-under' viewBox='0 0 200 20' preserveAspectRatio='none' aria-hidden='true'><path d='M3 8c52-5 122-7 194-2'/><path d='M16 15c46-3 98-4 148-1'/></svg></span></h2>
+        <ul class="contact-list"><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d='M3.4 11.3 20.6 3.9 16.9 20.1 11.7 14.5 3.4 11.3Z'/><path d='M11.8 14.4 20.3 4.2'/></svg>Телеграм</span><div class="contact-value"><a href="https://t.me/admstacy" target="_blank" rel="noopener">@admstacy</a></div></li><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d='M3.5 6.3c5.4-.5 11.4-.6 17 0 .3 3.9.3 7.8 0 11.6-5.6.5-11.3.5-16.9.1-.3-4-.3-7.8-.1-11.7Z'/><path d='M4.1 7.2 12 13.1l7.9-5.9'/></svg>Почта</span><div class="contact-value"><a href="mailto:dementeva_00@mail.ru">dementeva_00@mail.ru</a><button class="copy" type="button" aria-label="Копировать почту" data-copy="dementeva_00@mail.ru" data-copy-message="Почта скопирована" title="Копировать адрес почты"><span class="copy-face" aria-hidden="true"><svg viewBox='0 0 60 60' aria-hidden='true'><circle cx='21' cy='24' r='3.6'/><circle cx='39' cy='24' r='3.6'/><path d='M17 35c7 9 19 9 26 0' fill='none' stroke-width='3.6' stroke-linecap='round'/></svg></span><span class="copy-text">Копировать</span></button></div></li></ul>
+        <div class="contact-links">
+          <a class="chip-link chip-link--accent" href="assets/resume.pdf" download="Анастасия Дементьева — резюме.pdf"><span class="wide-caption">Скачать резюме в PDF</span><span class="short-caption">Скачать PDF</span><svg class="footer-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="chip-link chip-link--accent" href="assets/resume.pdf" target="_blank" rel="noopener"><span class="wide-caption">Открыть резюме</span><span class="short-caption">Открыть PDF</span><svg class="footer-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="chip-link" href="https://hh.ru/resume/92e30412ff0d0074d20039ed1f4f765978616b" target="_blank" rel="noopener">HeadHunter<svg class="footer-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="chip-link" href="https://www.linkedin.com/in/anastasia-dementeva-609300374" target="_blank" rel="noopener">LinkedIn<svg class="footer-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="container foot-bottom">
+        <span>© Настя Дементьева 2026</span>
+        <a href="#top">Наверх<svg class="footer-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </footer></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
