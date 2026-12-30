@@ -1,0 +1,17 @@
+/* Matching independently animated cover layers; one shared rim from polish-171.css. */
+#cases .case-art .cover--layered { position:relative; isolation:isolate; overflow:hidden; padding:0; container-type:inline-size; background:#e9edf4; }
+#cases .case-art .cover--layered.kamikaze-layered {background:#edf4f2}
+.cover--layered .cover-scene { position:absolute; inset:0; pointer-events:none; }
+.cover--layered.autobet-layered .cover-scene { transform:scale(1.04); transform-origin:center; }
+.cover--layered .cover-layer {position:absolute; display:block; left:var(--x); top:var(--y); width:var(--w); height:var(--h); max-width:none; object-fit:fill; border:0; border-radius:0; pointer-events:none;}
+.cover--layered .cover-bg {z-index:0}
+.cover--layered .cover-phone {z-index:1;transition:translate .5s var(--ease)}
+.cover--layered .cover-motion-tag {z-index:2}
+.cover--layered .cover-sticker {z-index:3;transition:rotate .5s var(--ease), scale .5s var(--ease);transform-origin:center}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .case-card:hover .cover--layered .cover-phone, .case-card:focus-visible .cover--layered .cover-phone {translate:0 -2cqw;}
+ .case-card:hover .cover--layered .cover-sticker, .case-card:focus-visible .cover--layered .cover-sticker {rotate:4deg;scale:1.05;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .cover--layered .cover-phone,.cover--layered .cover-sticker {transition:none;translate:none;rotate:none;scale:none}
+}
