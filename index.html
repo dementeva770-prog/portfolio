@@ -11,6 +11,16 @@
 <link rel="stylesheet" href="pending-168.css">
 <link rel="stylesheet" href="polish-171.css">
 <link rel="stylesheet" href="cover-motion-176.css">
+<style>
+/* Fade the hidden hero CTA once the projects sleeve fully covers it.
+   This removes its dark ghost near the cases heading while preserving the glass. */
+@media screen and (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .intro-screen .hero-cta .btn--dark {
+    transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast),transform var(--t-fast) var(--ease),opacity .24s ease;
+  }
+  .intro-screen[inert] .hero-cta .btn--dark {opacity:0}
+}
+</style>
 </head>
 <body data-page="home" id="top">
   <div id="app" data-static>
